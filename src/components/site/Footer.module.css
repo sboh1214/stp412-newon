@@ -1,0 +1,53 @@
+.footer {
+  margin-top: 72px;
+  border-top: 2px solid var(--ink);
+  background: var(--card);
+}
+
+.inner {
+  padding-top: 28px;
+  padding-bottom: 96px;
+}
+
+.disclaimer {
+  margin: 0 0 22px;
+  padding: 14px 16px;
+  border-left: 4px solid var(--teal);
+  background: var(--bg);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.disclaimer strong {
+  margin-right: 8px;
+  color: var(--deep);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 28px;
+}
+
+.logo:hover {
+  text-decoration: none;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  color: var(--soft);
+}
+
+.small {
+  margin: 18px 0 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--soft);
+}

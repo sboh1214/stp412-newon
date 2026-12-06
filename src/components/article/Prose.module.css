@@ -1,0 +1,191 @@
+.prose {
+  max-width: 42em;
+  font-size: 18px;
+  line-height: 1.85;
+}
+
+.flush {
+  max-width: none;
+  font-size: 17px;
+  line-height: 1.75;
+}
+
+.serif {
+  font-family: var(--font-serif);
+  font-size: 18.5px;
+  line-height: 1.95;
+}
+
+.prose p {
+  margin: 0 0 1.1em;
+}
+
+.prose h2 {
+  margin: 2em 0 0.7em;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.flush h2 {
+  margin-top: 0.4em;
+}
+
+.prose h3 {
+  margin: 1.6em 0 0.5em;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.serif h2,
+.serif h3 {
+  font-family: var(--font-serif);
+}
+
+.prose > :first-child {
+  margin-top: 0;
+}
+
+.prose blockquote {
+  margin: 1.4em 0;
+  padding: 2px 0 2px 18px;
+  border-left: 3px solid var(--teal);
+  font-size: 1.15em;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.prose blockquote p {
+  margin: 0;
+}
+
+.prose blockquote cite {
+  display: block;
+  margin-top: 6px;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  color: var(--soft);
+}
+
+.prose ul {
+  margin: 0 0 1.1em;
+  padding-left: 1.2em;
+}
+
+.prose li {
+  margin-bottom: 0.5em;
+}
+
+.prose :global(.fn) {
+  font-size: 0.7em;
+  line-height: 0;
+}
+
+.prose :global(.fn) a {
+  padding: 0 2px;
+  color: var(--deep);
+  font-weight: 700;
+}
+
+.note {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--soft);
+}
+
+.image {
+  margin: 1.6em 0;
+}
+
+.image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+}
+
+.image figcaption,
+.tableWrap figcaption {
+  margin-top: 6px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--soft);
+}
+
+.tableWrap {
+  margin: 1.4em 0;
+  font-family: var(--font-sans);
+}
+
+.tableScroll {
+  overflow-x: auto;
+}
+
+.tableWrap table {
+  width: 100%;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.tableWrap th,
+.tableWrap td {
+  padding: 9px 8px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.tableWrap thead th {
+  border-bottom: 2px solid var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--soft);
+}
+
+.tableWrap tbody th {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .prose {
+    font-size: 17px;
+  }
+
+  .serif {
+    font-size: 17.5px;
+  }
+
+  .tableWrap thead {
+    display: none;
+  }
+
+  .tableWrap tr {
+    display: grid;
+    padding-block: 10px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .tableWrap th,
+  .tableWrap td {
+    display: flow-root;
+    padding: 3px 0;
+    border: 0;
+  }
+
+  .tableWrap td {
+    padding-inline-start: 6.5em;
+    font-size: 14px;
+  }
+
+  .tableWrap td::before {
+    content: attr(data-label);
+    float: inline-start;
+    width: 6em;
+    margin-inline-start: -6.5em;
+    font-size: 12px;
+    color: var(--soft);
+  }
+}

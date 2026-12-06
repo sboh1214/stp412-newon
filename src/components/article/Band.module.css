@@ -1,0 +1,30 @@
+.band {
+  margin: clamp(36px, 5vw, 64px) 0;
+}
+
+.kicker {
+  margin-bottom: 4px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--deep);
+}
+
+.title {
+  margin: 0 0 6px;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.desc {
+  max-width: 52em;
+  margin: 0 0 16px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--soft);
+}
+
+.card {
+  padding: clamp(18px, 3vw, 36px);
+  border-radius: var(--radius);
+  background: var(--card);
+}

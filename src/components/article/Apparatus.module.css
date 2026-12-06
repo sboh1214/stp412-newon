@@ -1,0 +1,91 @@
+.apparatus {
+  max-width: 920px;
+  margin: clamp(40px, 6vw, 72px) auto 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.apparatus section {
+  margin-top: 28px;
+}
+
+.apparatus h2 {
+  margin-bottom: 6px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.lead {
+  margin: 0 0 10px;
+  color: var(--soft);
+}
+
+.scroll {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  min-width: 620px;
+  margin-bottom: 14px;
+}
+
+.table th,
+.table td {
+  padding: 8px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.table thead th {
+  border-bottom: 2px solid var(--ink);
+  font-size: 13px;
+  color: var(--soft);
+  white-space: nowrap;
+}
+
+.table tbody th {
+  width: 3em;
+  font-weight: 700;
+}
+
+.table tr:target {
+  background: var(--wash);
+}
+
+.table a,
+.refs a {
+  color: var(--deep);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  word-break: break-all;
+}
+
+.real,
+.fict {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.real {
+  background: var(--card);
+  color: var(--soft);
+  border: 1px solid var(--line);
+}
+
+.fict {
+  background: var(--wash);
+  color: var(--deep);
+}
+
+.refs {
+  margin: 0;
+  padding-left: 1.2em;
+}

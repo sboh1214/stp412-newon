@@ -1,0 +1,105 @@
+.article {
+  padding-top: clamp(24px, 4vw, 44px);
+}
+
+.head {
+  max-width: 1000px;
+}
+
+.kicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-bottom: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--soft);
+}
+
+.rank,
+.sec {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 10px;
+  border-radius: 14px;
+  background: var(--wash);
+  color: var(--deep);
+  font-weight: 700;
+}
+
+.rank b {
+  font-size: 16px;
+  font-weight: 900;
+}
+
+.title {
+  font-size: clamp(30px, 4.4vw, 48px);
+  font-weight: 800;
+  line-height: 1.16;
+  letter-spacing: -0.02em;
+}
+
+.opinion .title {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.deck {
+  max-width: 40em;
+  margin: 14px 0 0;
+  font-size: 19px;
+  line-height: 1.6;
+  color: var(--soft);
+}
+
+.by {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 2px solid var(--ink);
+  font-size: 14px;
+  color: var(--soft);
+}
+
+.by span {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.cover {
+  margin: 22px 0 0;
+}
+
+.cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 72vh;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+.cover figcaption {
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--soft);
+}
+
+.body {
+  padding-top: clamp(24px, 4vw, 40px);
+}
+
+.body > :global(div:first-child) {
+  margin-inline: auto;
+}
+
+.ad {
+  max-width: 920px;
+  margin: 40px auto 0;
+}

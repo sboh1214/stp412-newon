@@ -1,0 +1,28 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+  line-height: 1;
+}
+
+.colon {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.2em;
+  margin: 0 0.1em;
+}
+
+.colon i {
+  display: block;
+  width: 0.19em;
+  height: 0.19em;
+  border-radius: 50%;
+  background: var(--teal);
+}
+
+.on {
+  color: var(--deep);
+}

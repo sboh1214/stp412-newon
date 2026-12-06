@@ -1,0 +1,110 @@
+.page {
+  padding-top: clamp(24px, 4vw, 44px);
+}
+
+.head {
+  padding-bottom: 20px;
+  border-bottom: 2px solid var(--ink);
+}
+
+.kicker {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--deep);
+}
+
+.head h1 {
+  font-size: clamp(40px, 7vw, 76px);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+
+.head h1 span {
+  color: var(--deep);
+}
+
+.head p {
+  max-width: 44em;
+  margin: 12px 0 0;
+  font-size: 18px;
+  line-height: 1.7;
+  color: var(--soft);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: clamp(24px, 4vw, 56px);
+  margin-top: 24px;
+}
+
+.h2 {
+  margin-bottom: 12px;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.aside {
+  display: grid;
+  gap: 24px;
+  align-content: start;
+}
+
+.timeline {
+  margin: 0;
+  padding: 0 0 0 16px;
+  border-left: 2px solid var(--line);
+  list-style: none;
+}
+
+.timeline li {
+  position: relative;
+  padding: 0 0 16px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.timeline li::before {
+  content: "";
+  position: absolute;
+  left: -22px;
+  top: 7px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--teal);
+}
+
+.timeline time {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--deep);
+}
+
+.timeline b {
+  display: inline-block;
+  margin-left: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--soft);
+  white-space: nowrap;
+}
+
+.note {
+  margin: 4px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--soft);
+}
+
+.poll {
+  margin-top: 48px;
+}
+
+@media (max-width: 960px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
