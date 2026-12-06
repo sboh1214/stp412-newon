@@ -1,0 +1,473 @@
+/*
+ * 오피니언 칼럼 장식(special-high-schools 와 같은 결). 본문 단(Prose: 42em × 18.5px)과 같은 폭에 맞춘다.
+ * 큰 인용은 본문 문장을 한 번 더 보여 주는 장식이라 화면 낭독기에는 숨긴다(aria-hidden).
+ */
+.pull {
+  max-width: 777px;
+  margin: 2.2em auto 2.4em;
+  padding: 22px 0 24px;
+  border-top: 3px solid var(--teal);
+  border-bottom: 1px solid var(--line);
+}
+
+.pull p {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(21px, 2.5vw, 27px);
+  font-weight: 700;
+  line-height: 1.6;
+  letter-spacing: -0.01em;
+  color: var(--deep);
+  text-wrap: balance;
+}
+
+/* 칼럼 끝 독자 투표와 삽화 구획. 기사 하단 광고 칸(920px)과 폭을 맞춘다. */
+.poll,
+.figure,
+.tail {
+  max-width: 920px;
+  margin-inline: auto;
+}
+
+.poll {
+  margin-top: clamp(40px, 6vw, 64px);
+}
+
+.tail {
+  margin-top: 48px;
+}
+
+/* 삽화 구획은 고딕. 명조 본문과 구분되게 옅은 바탕 상자(Band tone="card") 안에 둔다. */
+.figure {
+  font-family: var(--font-sans);
+}
+
+.colhead {
+  margin-bottom: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--deep);
+}
+
+.src {
+  grid-column: 1 / -1;
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--soft);
+}
+
+/* 실제 / 가상 / 주장 구분 표시. 실제는 실선, 가상은 점선으로 갈라 색에만 기대지 않는다. */
+.kind {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 1px 7px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+  white-space: nowrap;
+  color: var(--soft);
+  background: var(--bg);
+}
+
+.kind.real {
+  border-color: var(--deep);
+  color: var(--deep);
+}
+
+.kind.fiction {
+  border-style: dashed;
+  border-color: var(--amber);
+  color: var(--amber);
+}
+
+.fact {
+  margin: 6px 0 0;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--ink);
+}
+
+/* ───────── 삽화 1: 사진 한 장이 사는 곳 ───────── */
+
+.where {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 20px clamp(20px, 3.5vw, 40px);
+  align-items: start;
+}
+
+.steps {
+  display: grid;
+  gap: 8px;
+}
+
+.steps .colhead {
+  margin-bottom: 2px;
+}
+
+.step {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1px solid var(--mute);
+  border-radius: var(--radius);
+  background: var(--bg);
+  font: inherit;
+  font-size: 15px;
+  line-height: 1.45;
+  text-align: left;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.step small {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--soft);
+}
+
+.step[aria-checked="true"] {
+  border-color: var(--deep);
+  background: var(--wash);
+}
+
+.step[aria-checked="true"] small {
+  color: var(--deep);
+}
+
+.box {
+  position: relative;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  border: 1.5px solid var(--soft);
+  border-radius: 3px;
+  background: var(--bg);
+}
+
+.step[aria-checked="true"] .box {
+  border-color: var(--deep);
+  background: var(--deep);
+}
+
+.step[aria-checked="true"] .box::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 1px;
+  width: 5px;
+  height: 10px;
+  border: solid var(--bg);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.quick button,
+.reset {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--mute);
+  border-radius: var(--radius);
+  background: var(--bg);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--deep);
+  cursor: pointer;
+}
+
+.reset:disabled {
+  color: var(--mute);
+  cursor: default;
+}
+
+.summary {
+  min-height: 3.2em;
+  margin: 6px 0 0;
+  padding: 8px 12px;
+  border-left: 3px solid var(--teal);
+  background: var(--bg);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.places {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.place {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg);
+}
+
+.place[data-state="left"] {
+  border-left: 3px solid var(--warn);
+}
+
+.place[data-state="done"] {
+  border-left: 3px solid var(--teal);
+}
+
+.place[data-state="none"] {
+  border-style: dashed;
+  border-color: var(--mute);
+}
+
+.icon {
+  width: 44px;
+  height: 36px;
+  margin-top: 2px;
+}
+
+.phead {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 16px;
+}
+
+.chip {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.chip.left {
+  background: var(--warn);
+  color: var(--bg);
+}
+
+.chip.done {
+  background: var(--wash);
+  color: var(--deep);
+}
+
+.chip.none {
+  border: 1px dashed var(--soft);
+  color: var(--soft);
+}
+
+/* ───────── 삽화 2: 유년 기록 반환제 ───────── */
+
+.flowwrap {
+  display: grid;
+  gap: 18px;
+}
+
+.flow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.flow li {
+  position: relative;
+  padding: 12px 12px 14px;
+  border-top: 3px solid var(--teal);
+  background: var(--bg);
+}
+
+.flow strong {
+  display: block;
+  margin: 6px 0 4px;
+  font-size: 16px;
+}
+
+.flow p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.num {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--deep);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--bg);
+}
+
+.try {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  gap: 20px clamp(20px, 3.5vw, 40px);
+  align-items: start;
+}
+
+.record {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px 12px;
+  align-items: center;
+  margin: 0 0 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg);
+}
+
+.rname {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.proposal {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--soft);
+}
+
+.seg {
+  display: flex;
+  justify-self: end;
+}
+
+.seg label {
+  position: relative;
+  cursor: pointer;
+}
+
+.seg input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.seg span {
+  display: grid;
+  place-items: center;
+  min-width: 60px;
+  min-height: 40px;
+  padding: 0 10px;
+  margin-left: -1px;
+  border: 1px solid var(--mute);
+  background: var(--bg);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--soft);
+}
+
+.seg label:first-child span {
+  margin-left: 0;
+  border-radius: var(--radius) 0 0 var(--radius);
+}
+
+.seg label:last-child span {
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+.seg input:checked + span {
+  position: relative;
+  border-color: var(--deep);
+  background: var(--deep);
+  color: var(--bg);
+}
+
+.seg input:focus-visible + span {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.receipt {
+  padding: 16px 18px 18px;
+  border: 1px dashed var(--soft);
+  border-radius: var(--radius);
+  background: var(--bg);
+}
+
+.rtitle {
+  padding-bottom: 8px;
+  border-bottom: 1px dashed var(--mute);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.rempty,
+.rnote {
+  margin: 10px 0 0;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--soft);
+}
+
+.ritem {
+  padding: 10px 0;
+  border-bottom: 1px dashed var(--mute);
+  font-size: 15px;
+}
+
+.ritem ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  color: var(--soft);
+}
+
+@media (max-width: 760px) {
+  .where,
+  .try {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .flow {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .record {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .seg {
+    justify-self: stretch;
+  }
+
+  .seg label {
+    flex: 1;
+  }
+}
