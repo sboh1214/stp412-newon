@@ -148,8 +148,8 @@
 }
 
 .tableWrap tbody th {
+  min-width: 6.5em;
   font-weight: 700;
-  white-space: nowrap;
 }
 
 @media (max-width: 600px) {
