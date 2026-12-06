@@ -543,13 +543,30 @@ function BudgetChart({ size, oxygenDays, waterDays }: { size: Size; oxygenDays: 
               {label}
             </text>
             <rect x={lw} y={y} width={Math.max(2, X(v) - lw)} height={bh} rx={3} fill={hot ? "var(--teal)" : "var(--mute)"} />
-            <text x={X(v) + 8} y={y + bh / 2 + 5} fontSize={15} fontWeight={700} fill="var(--ink)">
-              {days(v)}
-            </text>
           </g>
         );
       })}
       <line x1={X(182)} x2={X(182)} y1={H * 0.12} y2={H * 0.86} stroke="var(--deep)" strokeDasharray="5 4" />
+      {/* 값 라벨은 점선 뒤에 그리고 바탕색 테두리를 둘러, 막대가 짧을 때 점선이 글자를 가로지르지 않게 한다. */}
+      {bars.map(([label, v], i) => {
+        const y = H * 0.22 + i * H * 0.32;
+        const bh = Math.min(46, H * 0.18);
+        return (
+          <text
+            key={label}
+            x={X(v) + 8}
+            y={y + bh / 2 + 5}
+            fontSize={15}
+            fontWeight={700}
+            fill="var(--ink)"
+            stroke="var(--card)"
+            strokeWidth={5}
+            paintOrder="stroke"
+          >
+            {days(v)}
+          </text>
+        );
+      })}
       <text x={X(182)} y={H * 0.95} textAnchor="middle" fontSize={12} fontWeight={700} fill="var(--deep)">
         교대 주기 6개월(182일)
       </text>
@@ -569,15 +586,15 @@ export function IceCalculator() {
       <div className={styles.ctl}>
         <label>
           캐낸 물 얼음 <output>{ice.toLocaleString("ko-KR")} kg</output>
-          <input type="range" min={100} max={5000} step={100} value={ice} onChange={(e) => setIce(Number(e.target.value))} />
+          <input type="range" aria-label="캐낸 물 얼음(kg)" min={100} max={5000} step={100} value={ice} onChange={(e) => setIce(Number(e.target.value))} />
         </label>
         <label>
           산소로 바꿀 비율 <output>{split}%</output>
-          <input type="range" min={0} max={100} step={5} value={split} onChange={(e) => setSplit(Number(e.target.value))} />
+          <input type="range" aria-label="산소로 바꿀 비율(%)" min={0} max={100} step={5} value={split} onChange={(e) => setSplit(Number(e.target.value))} />
         </label>
         <label>
           기지 상주 인원 <output>{crew}명</output>
-          <input type="range" min={2} max={8} step={1} value={crew} onChange={(e) => setCrew(Number(e.target.value))} />
+          <input type="range" aria-label="기지 상주 인원(명)" min={2} max={8} step={1} value={crew} onChange={(e) => setCrew(Number(e.target.value))} />
         </label>
       </div>
       <div>

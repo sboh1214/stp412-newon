@@ -727,12 +727,14 @@ function search(text: string): SearchAnswer {
   // 기사 제목을 그대로 물은 경우(관련 기사 칩 등)에는 낱말을 되뇌지 않는다.
   const asked = compactOf(text);
   const byTitle = asked.length >= 8 && chosen.some((r) => compactOf(r.doc.title).startsWith(asked));
+  // 찾은 기사가 모두 원고 준비 중이면 보여 줄 문장이 없으므로 '근거 문장' 안내를 붙이지 않는다(문구만 다르고 판정은 같다).
+  const evidence = cards.every((c) => c.pending) ? "" : " 근거가 된 문장을 함께 보여 드릴게요.";
   const lead =
     level !== "found"
       ? "꼭 맞는 기사는 지면에서 찾지 못했어요. 가장 가까운 기사를 권해 드릴게요."
       : byTitle
-        ? "그 제목의 기사를 지면에서 찾았어요. 근거가 된 문장을 함께 보여 드릴게요."
-        : `${topic} 맞는 기사를 지면에서 ${cards.length}건 찾았어요. 근거가 된 문장을 함께 보여 드릴게요.`;
+        ? `그 제목의 기사를 지면에서 찾았어요.${evidence}`
+        : `${topic} 맞는 기사를 지면에서 ${cards.length}건 찾았어요.${evidence}`;
   const first = cards[0];
   const say = `${lead} ${first.title}. ${first.pending ? "이 기사는 원고 준비 중입니다." : (first.excerpts[0] ?? "")}`;
 
@@ -1161,7 +1163,7 @@ function shorten(title: string, max: number): string {
 const DEFAULT_CHIPS: Chip[] = [
   { label: "연금런이 뭐야?", query: "연금런이 뭐야?", mode: "search" },
   { label: "달기지에는 몇 명이 있어?", query: "달기지에는 몇 명이 있어?", mode: "search" },
-  { label: "팩트체크: 유령 국민은 31만 명이다", query: "유령 국민은 31만 명이다", mode: "fact" },
+  { label: "팩트체크: 태양폭풍으로 데이터센터가 3시간 멈췄다", query: "태양폭풍으로 데이터센터가 3시간 멈췄다", mode: "fact" },
   { label: "태양폭풍 때 무슨 일이 있었어?", query: "태양폭풍 때 무슨 일이 있었어?", mode: "search" },
 ];
 

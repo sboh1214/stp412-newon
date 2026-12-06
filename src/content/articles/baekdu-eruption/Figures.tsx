@@ -680,7 +680,7 @@ export function AshSimulator() {
           <span>
             풍속 <output>{speed} km/h</output>
           </span>
-          <input type="range" min={5} max={80} step={1} value={speed} onChange={(e) => setSpeed(Number(e.target.value))} />
+          <input type="range" aria-label="풍속(km/h)" min={5} max={80} step={1} value={speed} onChange={(e) => setSpeed(Number(e.target.value))} />
         </label>
         <div role="group" aria-labelledby="bd-vei-label">
           <div id="bd-vei-label" className={styles.glabel}>

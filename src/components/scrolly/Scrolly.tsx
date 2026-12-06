@@ -41,6 +41,7 @@ export function Scrolly({ steps, figures, footnotes = false }: ScrollyProps) {
   const [figRef, size] = useElementSize<HTMLDivElement>();
   const stepRefs = useRef<(HTMLElement | null)[]>([]);
   const chipRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const figwrapRef = useRef<HTMLDivElement>(null);
   const lockUntil = useRef(0);
   const selected = useRef<Element | null>(null);
   const curRef = useRef(0);
@@ -57,8 +58,17 @@ export function Scrolly({ steps, figures, footnotes = false }: ScrollyProps) {
       chipRefs.current[i]?.scrollIntoView({ block: "nearest", inline: "nearest" });
       if (scroll) {
         lockUntil.current = performance.now() + 900;
-        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        stepRefs.current[i]?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+        const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+        const step = stepRefs.current[i];
+        const wrap = figwrapRef.current;
+        if (step && wrap && window.matchMedia("(max-width: 760px)").matches) {
+          // 좁은 화면에서는 그래프가 화면 위쪽에 붙어 있으므로, 글이 그래프 바로 아래에서 시작하도록 맞춘다.
+          // (가운데 정렬로 옮기면 글이 고정된 그래프 뒤로 숨는다.)
+          const top = step.getBoundingClientRect().top + window.scrollY - wrap.offsetHeight + 10;
+          window.scrollTo({ top, behavior });
+        } else {
+          step?.scrollIntoView({ behavior, block: "center" });
+        }
       }
     },
     [figures.length],
@@ -107,6 +117,7 @@ export function Scrolly({ steps, figures, footnotes = false }: ScrollyProps) {
       </div>
 
       <div
+        ref={figwrapRef}
         className={styles.figwrap}
         onKeyDown={(e) => {
           if (e.key === "ArrowLeft") {

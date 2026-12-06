@@ -50,9 +50,11 @@ export function ArticleChrome({ meta, body, children }: { meta: ArticleMeta; bod
       <div className={`wrap ${styles.body}`}>
         {children}
         <Apparatus body={body} />
-        <div className={styles.ad}>
-          <AdSlot slot="article" pageKey={meta.slug} />
-        </div>
+        {meta.status === "published" ? (
+          <div className={styles.ad}>
+            <AdSlot slot="article" pageKey={meta.slug} />
+          </div>
+        ) : null}
         <RelatedList ids={meta.related} />
       </div>
     </article>

@@ -100,7 +100,7 @@ function ItemList({ sectionId }: { sectionId: string }) {
     <div className={styles.items}>
       {ordered.map((item) => {
         const article = item.articleSlug ? ARTICLES.find((a) => a.slug === item.articleSlug) : undefined;
-        const refs = resolveRefs(article ? article.related : (item.related ?? []));
+        const refs = resolveRefs(article ? article.related : (item.related ?? [])).filter((r) => !r.pending);
         return (
           <article key={item.id} id={item.id} className={`${styles.item} ${article ? styles.lead : ""}`}>
             {article ? (

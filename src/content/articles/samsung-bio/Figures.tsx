@@ -156,6 +156,7 @@ export function CapRace() {
           step={1}
           value={idx}
           onChange={(e) => setIdx(Number(e.target.value))}
+          aria-label="시점 고르기"
           aria-valuetext={when}
         />
       </label>

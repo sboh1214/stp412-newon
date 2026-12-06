@@ -17,6 +17,7 @@ export const meta: ArticleMeta = {
   },
   related: [
     "society-brain-headband",
+    "society-pet-rights",
     "digital-death",
     "memory-evidence"
   ],

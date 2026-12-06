@@ -247,7 +247,8 @@ function BreakEvenChart({ size, years, life }: { size: Size; years: number; life
   const { width: W, height: H } = size;
   const { share, start, age } = breakEven(years);
   const a0 = 60;
-  const a1 = 95;
+  // 계산기에서는 예상 수명을 100세까지 고를 수 있으므로 가로축을 100세까지 넓힌다(본문 그래프는 95세까지).
+  const a1 = life ? 100 : 95;
   const X = (a: number) => 40 + ((a - a0) / (a1 - a0)) * (W - 60);
   const ym = a1 - 65;
   const Y = (v: number) => H - 28 - (v / ym) * (H - 60);
@@ -262,7 +263,7 @@ function BreakEvenChart({ size, years, life }: { size: Size; years: number; life
           </text>
         </g>
       ))}
-      {[60, 70, 80, 90].map((a) => (
+      {(life ? [60, 70, 80, 90, 100] : [60, 70, 80, 90]).map((a) => (
         <text key={a} x={X(a)} y={H - 8} textAnchor="middle" fontSize={12} fill="var(--soft)">
           {a}세
         </text>
@@ -281,18 +282,38 @@ function BreakEvenChart({ size, years, life }: { size: Size; years: number; life
         strokeWidth={5}
         data-tip={`${start}세 조기 수령: 연금액 ${Math.round(years * 6)}% 감액(평생 ${Math.round(share * 100)}%만 받음). ${age.toFixed(1)}세까지는 누적액이 더 많다.`}
       />
+      {/* 예상 수명 세로선은 라벨들보다 먼저 그려, 손익분기 라벨 글자 위로 선이 지나가지 않게 한다. */}
+      {life ? <line x1={X(life)} x2={X(life)} y1={Y(0)} y2={Y(ym)} stroke="var(--deep)" strokeWidth={1} /> : null}
       {age <= a1 ? (
         <>
           <line x1={X(age)} x2={X(age)} y1={Y(0)} y2={24} stroke="var(--soft)" strokeDasharray="4 4" />
-          <text x={Math.min(X(age) + 6, W - 110)} y={36} fontSize={13} fontWeight={700} fill="var(--ink)">
+          <text
+            x={Math.min(X(age) + 6, W - 110)}
+            y={36}
+            fontSize={13}
+            fontWeight={700}
+            fill="var(--ink)"
+            stroke={life ? "var(--card)" : "none"}
+            strokeWidth={4}
+            paintOrder="stroke"
+          >
             손익분기 {age.toFixed(1)}세
           </text>
         </>
       ) : null}
       {life ? (
         <>
-          <line x1={X(life)} x2={X(life)} y1={Y(0)} y2={Y(ym)} stroke="var(--deep)" strokeWidth={1} />
-          <text x={X(life) - 6} y={Y(ym) + 12} textAnchor="end" fontSize={12} fill="var(--deep)">
+          {/* 위쪽은 손익분기·65세 정상 라벨과 겹치므로, 두 선 아래 빈 곳(가로축 바로 위)에 둔다. */}
+          <text
+            x={X(life) + 68 <= W - 20 ? X(life) + 6 : X(life) - 6}
+            y={Y(0) - 7}
+            textAnchor={X(life) + 68 <= W - 20 ? "start" : "end"}
+            fontSize={12}
+            fill="var(--deep)"
+            stroke="var(--card)"
+            strokeWidth={4}
+            paintOrder="stroke"
+          >
             예상 수명
           </text>
         </>
@@ -300,7 +321,18 @@ function BreakEvenChart({ size, years, life }: { size: Size; years: number; life
       <text x={W - 20} y={Y(cum(65, 1, a1)) - 8} textAnchor="end" fontSize={12} fill="var(--soft)">
         65세 정상
       </text>
-      <text x={W - 20} y={Y(cum(start, share, a1)) + 34} textAnchor="end" fontSize={12} fontWeight={700} fill="var(--deep)">
+      {/* 선이 오른쪽 위로 올라가므로, 라벨 폭(약 54px)만큼 왼쪽에서의 선 높이보다 아래에 둬야 선과 겹치지 않는다. */}
+      <text
+        x={W - 26}
+        y={Y(cum(start, share, a1)) + ((((H - 60) / ym) * share) / ((W - 60) / (a1 - a0))) * 60 + 16}
+        textAnchor="end"
+        fontSize={12}
+        fontWeight={700}
+        fill="var(--deep)"
+        stroke={life ? "var(--card)" : "none"}
+        strokeWidth={4}
+        paintOrder="stroke"
+      >
         {start}세 조기
       </text>
     </>
@@ -379,18 +411,18 @@ export function PensionCalculator() {
       <div className={styles.ctl}>
         <label>
           65세에 받을 월 연금액 <output>{amount}만 원</output>
-          <input type="range" min={40} max={250} step={5} value={amount} onChange={(e) => setAmount(Number(e.target.value))} />
+          <input type="range" aria-label="65세에 받을 월 연금액(만 원)" min={40} max={250} step={5} value={amount} onChange={(e) => setAmount(Number(e.target.value))} />
         </label>
         <label>
           앞당겨 받을 기간{" "}
           <output>
             {years}년 ({start}세부터)
           </output>
-          <input type="range" min={1} max={5} step={1} value={years} onChange={(e) => setYears(Number(e.target.value))} />
+          <input type="range" aria-label="앞당겨 받을 기간(년)" min={1} max={5} step={1} value={years} onChange={(e) => setYears(Number(e.target.value))} />
         </label>
         <label>
           예상 수명 <output>{life}세</output>
-          <input type="range" min={70} max={100} step={1} value={life} onChange={(e) => setLife(Number(e.target.value))} />
+          <input type="range" aria-label="예상 수명(세)" min={70} max={100} step={1} value={life} onChange={(e) => setLife(Number(e.target.value))} />
         </label>
       </div>
       <div>

@@ -334,7 +334,16 @@ export function UnderwritingSim() {
           <span>
             ‘고위험’ 기준선 <output>{cut}점</output>
           </span>
-          <input type="range" min={50} max={70} step={1} value={cut} onChange={(e) => setCut(Number(e.target.value))} />
+          <input
+            type="range"
+            min={50}
+            max={70}
+            step={1}
+            value={cut}
+            onChange={(e) => setCut(Number(e.target.value))}
+            aria-label="‘고위험’ 기준선"
+            aria-valuetext={`${cut}점`}
+          />
           <small>기준선을 어디에 둘지는 보험사가 정한다. 1점만 올려도 결과가 달라지는지 확인해 보자.</small>
         </label>
       </div>
