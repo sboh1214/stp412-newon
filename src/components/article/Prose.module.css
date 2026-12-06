@@ -1,11 +1,14 @@
+/* 일반 본문은 가운데 정렬된 한 단. flush 는 부모 폭을 그대로 쓴다. */
 .prose {
   max-width: 42em;
+  margin-inline: auto;
   font-size: 18px;
   line-height: 1.85;
 }
 
 .flush {
   max-width: none;
+  margin-inline: 0;
   font-size: 17px;
   line-height: 1.75;
 }
