@@ -341,10 +341,10 @@ function Panel({ open, onClose }: { open: boolean; onClose: (restoreFocus: boole
     onClose(restoreFocus);
   };
 
-  const submit = (raw: string, askMode: Mode) => {
+  const submit = (raw: string, askMode: Mode, strict = false) => {
     const question = raw.replace(/\s+/g, " ").trim();
     if (!question || !engine) return;
-    const answer = engine.ask(question, askMode);
+    const answer = engine.ask(question, askMode, strict);
     const id = nextId.current;
     nextId.current += 1;
     setTurns((prev) => [...prev, { id, question, mode: askMode, answer }]);
@@ -586,7 +586,7 @@ function Panel({ open, onClose }: { open: boolean; onClose: (restoreFocus: boole
                       className={styles.chip}
                       onClick={() => {
                         setMode(chip.mode);
-                        submit(chip.query, chip.mode);
+                        submit(chip.query, chip.mode, true);
                       }}
                     >
                       {chip.label}

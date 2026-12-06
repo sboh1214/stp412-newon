@@ -318,11 +318,18 @@ const REFERENCE: [string, number][] = [
 /** 한 사람의 노랫소리(데시벨) */
 const SOLO_DB = 70;
 
-const fmtPeople = (n: number) => (n >= 10000 ? `${Math.round(n / 1000) / 10}만` : Math.round(n).toLocaleString("ko-KR"));
+/** 사람 수 표기. 1만 이상은 "2.3만 명", 그 아래는 "300명" */
+const fmtPeople = (n: number) =>
+  n >= 10000 ? `${Math.round(n / 1000) / 10}만 명` : `${Math.round(n).toLocaleString("ko-KR")}명`;
 
 export function SoundCalculator() {
-  /* 시안의 첫 화면(슬라이더 4.36 ≈ 2.3만 명)과 같은 야구장 만원 관중에서 시작한다 */
-  const [n, setN] = useState(23000);
+  /*
+   * 슬라이더 위치(log10 N)를 상태로 둔다. 사람 수를 상태로 두면 적은 인원에서는 한 칸(0.01)을
+   * 움직여도 반올림한 사람 수가 그대로라 슬라이더가 제자리로 돌아가, 화살표 키로 움직일 수 없다.
+   * 시안의 첫 화면(슬라이더 4.36 ≈ 2.3만 명)과 같은 야구장 만원 관중에서 시작한다.
+   */
+  const [pos, setPos] = useState(Math.log10(23000));
+  const n = Math.max(1, Math.round(10 ** pos));
 
   /* 같은 크기의 목소리 N개를 더하면 10×log10(N) 데시벨 커진다 */
   const db = SOLO_DB + 10 * Math.log10(n);
@@ -339,13 +346,13 @@ export function SoundCalculator() {
         <div>
           <div className={styles.presets}>
             {PRESETS.map(([name, count]) => (
-              <button key={name} type="button" aria-pressed={count === n} onClick={() => setN(count)}>
-                {name} {fmtPeople(count)}명
+              <button key={name} type="button" aria-pressed={count === n} onClick={() => setPos(Math.log10(count))}>
+                {name} {fmtPeople(count)}
               </button>
             ))}
           </div>
           <label htmlFor="ttechang-n">
-            함께 부르는 사람 <output htmlFor="ttechang-n">{fmtPeople(n)}명</output>
+            함께 부르는 사람 <output htmlFor="ttechang-n">{fmtPeople(n)}</output>
           </label>
           <input
             id="ttechang-n"
@@ -353,9 +360,9 @@ export function SoundCalculator() {
             min={0}
             max={5}
             step={0.01}
-            value={Math.log10(n)}
-            aria-valuetext={`${fmtPeople(n)}명`}
-            onChange={(e) => setN(Math.max(1, Math.round(10 ** Number(e.target.value))))}
+            value={pos}
+            aria-valuetext={fmtPeople(n)}
+            onChange={(e) => setPos(Number(e.target.value))}
           />
           <div className={styles.big}>
             {db.toFixed(0)}
@@ -439,13 +446,18 @@ function StepChart({ W, H, sel, onSelect }: { W: number; H: number; sel: number;
   const nextYear = (i: number) => (i < STEPS.length - 1 ? STEPS[i + 1].y : 2041);
   const last = STEPS.length - 1;
 
-  /* 2026년까지(실제)는 한 덩어리 계단, 이후(가정)는 해마다 옅은 막대 */
+  /*
+   * 2026년까지(실제)는 한 덩어리 계단, 이후(가정)는 해마다 옅은 막대.
+   * 시안은 실제 계단을 2027년에서 끊어 2027~2028년이 빈칸으로 보였다. 누적 건수는 그사이에도
+   * 24건이므로 다음 등재 해(2028년)까지 이어 그린다.
+   */
+  const realEnd = STEPS.find((k) => k.v)?.y ?? 2041;
   let real = `M${X(2000)} ${b}`;
   STEPS.forEach((k, i) => {
     if (k.v) return;
-    real += `L${X(k.y)} ${Y(i ? STEPS[i - 1].c : 0)}L${X(k.y)} ${Y(k.c)}L${X(Math.min(nextYear(i), 2027))} ${Y(k.c)}`;
+    real += `L${X(k.y)} ${Y(i ? STEPS[i - 1].c : 0)}L${X(k.y)} ${Y(k.c)}L${X(Math.min(nextYear(i), realEnd))} ${Y(k.c)}`;
   });
-  real += `L${X(2027)} ${b}Z`;
+  real += `L${X(realEnd)} ${b}Z`;
 
   const sk = STEPS[sel];
   const sx = X(sk.y);
