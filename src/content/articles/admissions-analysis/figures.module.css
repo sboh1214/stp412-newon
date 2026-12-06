@@ -1,0 +1,542 @@
+/* 2041학년도 대학별 자율심층평가 분석: 준비 부담 도구 · 평가 달력 */
+
+.tool {
+  /* 날짜 겹침 표시용 옅은 경고 바탕. 이 모듈에서만 쓴다. */
+  --clash-bg: #f8e9e8;
+  display: grid;
+  gap: 18px;
+}
+
+/* ── 대학 고르기 ── */
+
+.picker {
+  display: grid;
+  gap: 8px;
+}
+
+.pickHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 16px;
+}
+
+.pickLabel {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.pickLabel b {
+  color: var(--deep);
+}
+
+.presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 4px;
+}
+
+.presets button {
+  min-height: 40px;
+  padding: 0 8px;
+  border: 0;
+  background: none;
+  font-size: 13px;
+  color: var(--deep);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.chips {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.chip {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 1px;
+  min-height: 52px;
+  padding: 6px 4px;
+  border: 1.5px solid var(--mute);
+  border-radius: var(--radius);
+  background: var(--bg);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.chip small {
+  font-size: 11.5px;
+  font-weight: 400;
+  color: var(--soft);
+  white-space: nowrap;
+}
+
+.chip[aria-pressed="true"] {
+  border-color: var(--teal);
+  background: var(--teal);
+  color: var(--on-teal);
+}
+
+.chip[aria-pressed="true"] small {
+  color: var(--on-teal);
+}
+
+/* ── 숫자 요약 ── */
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.kpis div {
+  padding-top: 8px;
+  border-top: 2px solid var(--line);
+}
+
+.kpis span {
+  display: block;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--soft);
+}
+
+.kpis strong {
+  font-size: 24px;
+  white-space: nowrap;
+}
+
+.kpis small {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--soft);
+}
+
+.warn {
+  color: var(--warn);
+}
+
+/* 요구 건수를 네모 하나씩으로 */
+.units {
+  display: grid;
+  gap: 6px;
+}
+
+.unitRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.unitOn,
+.unitSaved {
+  display: inline-block;
+  width: 26px;
+  height: 26px;
+  border-radius: 2px;
+}
+
+.unitOn {
+  background: var(--teal);
+}
+
+.unitSaved {
+  border: 1.5px dashed var(--mute);
+  background: var(--bg);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  font-size: 13px;
+  color: var(--soft);
+}
+
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend i {
+  width: 14px;
+  height: 14px;
+}
+
+.verdict {
+  margin: 0;
+  padding: 10px 14px;
+  border-left: 3px solid var(--teal);
+  background: var(--bg);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.verdict + .verdict {
+  margin-top: 8px;
+}
+
+.verdictWarn {
+  border-left-color: var(--warn);
+}
+
+.verdictWarn b {
+  margin-right: 4px;
+  color: var(--warn);
+}
+
+/* ── 유형별 줄 ── */
+
+.rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 2px solid var(--ink);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 5fr) 7.5em;
+  align-items: center;
+  gap: 6px 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.rowName strong {
+  display: block;
+  font-size: 16px;
+}
+
+.rowName span {
+  display: block;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--soft);
+}
+
+.rowUnis {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tagOn,
+.tagOff {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  border: 1.5px solid var(--teal);
+  border-radius: 14px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+.tagOn {
+  background: var(--teal);
+  color: var(--on-teal);
+}
+
+.tagOff {
+  border-color: var(--mute);
+  border-style: dashed;
+  background: transparent;
+  font-weight: 400;
+  color: var(--soft);
+}
+
+.tagOn em,
+.tagOff em {
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 400;
+}
+
+.rowState {
+  font-size: 14px;
+  font-weight: 700;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.shared .rowState {
+  color: var(--deep);
+}
+
+.none .rowName strong,
+.none .rowState {
+  font-weight: 400;
+  color: var(--soft);
+}
+
+.src {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--soft);
+}
+
+/* ── 달력 ── */
+
+.calWrap {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  gap: clamp(18px, 3vw, 36px);
+  align-items: start;
+}
+
+.cal {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.dow {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+  color: var(--soft);
+}
+
+.dow span {
+  padding: 4px 0;
+}
+
+.week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  row-gap: 3px;
+  padding-bottom: 5px;
+  border-top: 1px solid var(--line);
+}
+
+.day {
+  grid-row: 1 / -1;
+  margin-bottom: -5px;
+  padding: 3px 6px;
+  font-size: 12px;
+  line-height: 20px;
+  color: var(--soft);
+}
+
+.day b {
+  font-weight: 400;
+}
+
+.weekend {
+  background: var(--card);
+}
+
+.today b {
+  display: inline-block;
+  min-width: 20px;
+  padding: 0 4px;
+  border-radius: 10px;
+  background: var(--deep);
+  font-weight: 700;
+  text-align: center;
+  color: var(--bg);
+}
+
+.mark {
+  align-self: center;
+  justify-self: center;
+  z-index: 1;
+  padding: 1px 7px;
+  border: 1px solid var(--mute);
+  border-radius: 10px;
+  background: var(--bg);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--soft);
+}
+
+.evt {
+  z-index: 1;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  margin: 0 3px;
+  padding: 2px;
+  border: 1.5px dashed var(--mute);
+  border-radius: var(--radius);
+  background: var(--bg);
+  font-size: 12px;
+  line-height: 1.25;
+  color: var(--soft);
+  overflow: hidden;
+}
+
+.evt b {
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.evt span {
+  white-space: nowrap;
+}
+
+.evtLong {
+  grid-auto-flow: column;
+  justify-content: center;
+  gap: 6px;
+  align-items: baseline;
+}
+
+.evtOn {
+  border-style: solid;
+  border-color: var(--teal);
+  background: var(--teal);
+  color: var(--on-teal);
+}
+
+.evtOn.evtClash {
+  border-color: var(--warn);
+  background: var(--clash-bg);
+  color: var(--ink);
+}
+
+.evtActive {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+
+.keyOn {
+  border-radius: 2px;
+  background: var(--teal);
+}
+
+.keyOff {
+  border: 1.5px dashed var(--mute);
+  border-radius: 2px;
+  background: var(--bg);
+}
+
+.keyClash {
+  border: 1.5px solid var(--warn);
+  border-radius: 2px;
+  background: var(--clash-bg);
+}
+
+.calWrap .legend {
+  margin-top: 8px;
+}
+
+.side {
+  display: grid;
+  gap: 14px;
+}
+
+.detail {
+  min-height: 168px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.detail h4 {
+  font-size: 16px;
+}
+
+.detail p {
+  margin: 4px 0 0;
+}
+
+.detail b {
+  margin-right: 4px;
+  color: var(--deep);
+}
+
+.when {
+  font-weight: 700;
+  color: var(--deep);
+}
+
+.idle {
+  color: var(--soft);
+}
+
+.detailBtn {
+  min-height: 40px;
+  margin-top: 10px;
+  padding: 0 14px;
+  border: 1.5px solid var(--deep);
+  border-radius: var(--radius);
+  background: var(--bg);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--deep);
+}
+
+/* 본문 단 폭에 맞춘 단독 그래프 */
+.inline {
+  max-width: 42em;
+  margin: 1.6em auto 2em;
+}
+
+@media (max-width: 860px) {
+  .calWrap {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .detail {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .chips {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .rowName {
+    grid-column: 1 / -1;
+  }
+
+  .kpis strong {
+    font-size: 21px;
+  }
+
+  .evt {
+    margin: 0 1px;
+    padding: 1px;
+  }
+
+  .evt b {
+    font-size: 11.5px;
+    letter-spacing: -0.04em;
+  }
+
+  /* 하루짜리 일정은 칸이 좁아 대학 이름만 보인다. 평가 이름은 누르면 아래에 나온다. */
+  .evt:not(.evtLong) span {
+    display: none;
+  }
+
+  .day {
+    padding: 3px 3px;
+  }
+
+  .mark {
+    padding: 1px 4px;
+    font-size: 11px;
+  }
+}

@@ -1,0 +1,455 @@
+/*
+ * 재선 기사 그림 전용 스타일. 팀 시안의 배치를 지면 토큰으로 옮겼다.
+ * 지면 토큰 밖의 색은 두 가지만 쓴다: 현 야당·전임 정부(보라), 기타 의석·과반 미달 막대(회색).
+ */
+.root {
+  --vio: #6b55a3;
+  --oth: #b3bcc0;
+}
+
+/* ── 공통: SVG 틀, 전환 단추, 범례 ── */
+
+.fig {
+  position: relative;
+}
+
+.fig > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.fig :global(text) {
+  font-family: var(--font-sans);
+  paint-order: stroke;
+  stroke: var(--bg);
+  stroke-width: 4px;
+  pointer-events: none;
+}
+
+.sw {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 4px;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg);
+}
+
+.sw button {
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--soft);
+}
+
+.sw button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.note {
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--soft);
+}
+
+.key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin-top: 10px;
+  font-size: 14px;
+  color: var(--soft);
+}
+
+.key i {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 6px;
+  border: 3px solid;
+  border-radius: 50%;
+  vertical-align: -1px;
+}
+
+/* 선 그래프용 범례: 실선·점선 토막 */
+.key i.solid,
+.key i.dash {
+  width: 22px;
+  height: 0;
+  border-width: 3px 0 0;
+  border-radius: 0;
+  vertical-align: 4px;
+}
+
+.key i.dash {
+  border-top-style: dashed;
+}
+
+/* ── 의석 반원 ── */
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  gap: clamp(20px, 4vw, 48px);
+  align-items: center;
+}
+
+.hemi {
+  height: clamp(240px, 30vw, 380px);
+  margin-top: 6px;
+}
+
+.leg {
+  display: grid;
+  gap: 12px;
+}
+
+.leg div {
+  padding-top: 6px;
+  border-top: 2px solid var(--line);
+}
+
+.leg strong {
+  display: block;
+  font-size: clamp(28px, 3.4vw, 40px);
+  font-weight: 800;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.leg span {
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--soft);
+}
+
+.leg i {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 6px;
+  border-radius: 50%;
+  vertical-align: baseline;
+}
+
+/* ── 인포그래픽 1: 선거 시계 ── */
+
+.track {
+  position: relative;
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.track::before {
+  content: "";
+  position: absolute;
+  top: 22px;
+  right: 0;
+  left: 0;
+  height: 2px;
+  background: var(--mute);
+}
+
+.track li {
+  flex: 1 1 0;
+}
+
+.track button {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 6px 8px;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+.dot {
+  position: relative;
+  display: block;
+  width: 16px;
+  height: 16px;
+  margin: 15px 0 10px;
+  border: 3px solid var(--vio);
+  border-radius: 50%;
+  background: var(--bg);
+  transition: transform 0.2s;
+}
+
+.g2 .dot {
+  border-color: var(--teal);
+}
+
+.nx .dot {
+  border-style: dashed;
+  border-color: var(--soft);
+}
+
+.yr {
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.lb {
+  display: block;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--soft);
+}
+
+.track button[aria-pressed="true"] .dot {
+  border-color: var(--ink);
+  border-style: solid;
+  background: var(--ink);
+  transform: scale(1.3);
+}
+
+.detail {
+  min-height: 104px;
+  margin-top: 16px;
+  padding: 18px 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg);
+}
+
+.detail h3 {
+  margin: 0 0 4px;
+  font-size: 18px;
+}
+
+.detail p {
+  margin: 0;
+}
+
+/* ── 인포그래픽 2: 지지율 비교 ── */
+
+.agrid {
+  display: grid;
+  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  gap: clamp(20px, 4vw, 48px);
+  align-items: center;
+  margin-top: 12px;
+}
+
+.afig {
+  height: 340px;
+}
+
+.rd strong {
+  display: block;
+  font-size: clamp(34px, 4.4vw, 52px);
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+.when {
+  margin: 4px 0 14px;
+  font-size: 14px;
+  color: var(--soft);
+}
+
+.rd p {
+  margin: 0;
+  font-size: 15px;
+  color: var(--soft);
+}
+
+/* ── 인포그래픽 3: 역대 총선 ── */
+
+.hhead,
+.hr {
+  display: grid;
+  /* 머리줄과 본문 줄의 글자 크기가 달라 칸 너비는 px 로 고정한다 */
+  grid-template-columns: 63px 135px 69px minmax(0, 1fr) 51px;
+  gap: 12px;
+}
+
+.hhead {
+  padding: 0 15px;
+  font-size: 13px;
+  color: var(--soft);
+}
+
+.right {
+  text-align: right;
+}
+
+.hrows {
+  display: grid;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.hr {
+  align-items: center;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg);
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.hr.f {
+  border-style: dashed;
+  border-color: var(--teal);
+}
+
+.y {
+  font-weight: 800;
+}
+
+.p {
+  font-weight: 600;
+}
+
+.p small {
+  display: block;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--soft);
+}
+
+.n {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.n.two {
+  color: var(--deep);
+}
+
+.b {
+  position: relative;
+  height: 16px;
+  border-radius: 2px;
+  background: var(--line);
+}
+
+.b i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  border-radius: 2px;
+  background: var(--oth);
+}
+
+.b i.win {
+  background: var(--soft);
+}
+
+/* 과반(151석) 점선 */
+.b::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  left: 50.33%;
+  border-left: 2px dashed var(--ink);
+}
+
+.s {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* ── 기사 조립(Article.tsx) ── */
+
+.top {
+  margin-bottom: clamp(28px, 4vw, 44px);
+}
+
+.polls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 3vw, 32px);
+  align-items: start;
+}
+
+@media (max-width: 860px) {
+  .track {
+    flex-direction: column;
+  }
+
+  .track::before {
+    top: 0;
+    right: auto;
+    bottom: 0;
+    left: 7px;
+    width: 2px;
+    height: auto;
+  }
+
+  .track button {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr);
+    column-gap: 10px;
+    padding: 4px 0;
+  }
+
+  .dot {
+    grid-row: 1 / 3;
+    margin: 6px 0 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .hero,
+  .agrid,
+  .polls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .leg {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .leg strong {
+    font-size: 24px;
+  }
+
+  .afig {
+    height: 260px;
+  }
+}
+
+@media (max-width: 640px) {
+  .hhead,
+  .hr {
+    grid-template-columns: 50px minmax(0, 1fr) 60px 45px;
+    gap: 8px;
+  }
+
+  /* 좁은 화면에서는 의석 막대를 각 줄 아래로 내린다 */
+  .bh {
+    display: none;
+  }
+
+  .b {
+    grid-column: 1 / -1;
+    order: 1;
+    margin: 2px 0 4px;
+  }
+
+  .sw button {
+    padding: 8px 14px;
+  }
+}

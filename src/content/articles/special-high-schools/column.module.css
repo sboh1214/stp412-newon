@@ -1,0 +1,28 @@
+/*
+ * 오피니언 칼럼 장식. 본문 단(Prose: 42em × 18.5px)과 같은 폭에 맞춘다.
+ * 큰 인용은 본문 문장을 한 번 더 보여 주는 장식이라 화면 낭독기에는 숨긴다(aria-hidden).
+ */
+.pull {
+  max-width: 777px;
+  margin: 2.2em auto 2.4em;
+  padding: 22px 0 24px;
+  border-top: 3px solid var(--teal);
+  border-bottom: 1px solid var(--line);
+}
+
+.pull p {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(21px, 2.5vw, 27px);
+  font-weight: 700;
+  line-height: 1.6;
+  letter-spacing: -0.01em;
+  color: var(--deep);
+  text-wrap: balance;
+}
+
+/* 칼럼 끝 독자 투표. 기사 하단 광고 칸(920px)과 폭을 맞춘다. */
+.poll {
+  max-width: 920px;
+  margin: clamp(40px, 6vw, 64px) auto 0;
+}

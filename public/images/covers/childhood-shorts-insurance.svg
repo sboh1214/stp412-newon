@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="휴대전화 속 우는 아이의 영상이 점선을 따라 보험 심사 서류의 위험도 계기판으로 이어지는 그림">
+  <!-- NEW:ON 제작 그래픽. 세 살 때의 쇼츠가 15년 뒤 보험 심사로 흘러가는 모습 -->
+  <rect width="1600" height="900" fill="#E6F6F7"/>
+  <rect y="770" width="1600" height="130" fill="#F6F8F9"/>
+  <circle cx="800" cy="430" r="300" fill="#F6F8F9" opacity="0.6"/>
+
+  <!-- 휴대전화: 2025년의 쇼츠 -->
+  <g>
+    <rect x="170" y="110" width="340" height="660" rx="48" fill="#12191B"/>
+    <rect x="188" y="128" width="304" height="624" rx="32" fill="#F6F8F9"/>
+    <path d="M188 560 H492 V720 a32 32 0 0 1 -32 32 H220 a32 32 0 0 1 -32 -32 Z" fill="#C4CBCE" opacity="0.45"/>
+    <rect x="300" y="142" width="80" height="14" rx="7" fill="#12191B"/>
+
+    <!-- 우는 아이 -->
+    <g>
+      <!-- 다리 -->
+      <rect x="236" y="600" width="104" height="44" rx="22" fill="#0E5A5F" transform="rotate(-14 288 622)"/>
+      <rect x="340" y="600" width="104" height="44" rx="22" fill="#0E5A5F" transform="rotate(14 392 622)"/>
+      <ellipse cx="234" cy="640" rx="24" ry="17" fill="#12191B"/>
+      <ellipse cx="446" cy="640" rx="24" ry="17" fill="#12191B"/>
+      <!-- 팔 -->
+      <path d="M300 520 L246 452" stroke="#F3D2B3" stroke-width="30" stroke-linecap="round" fill="none"/>
+      <path d="M380 520 L434 452" stroke="#F3D2B3" stroke-width="30" stroke-linecap="round" fill="none"/>
+      <!-- 몸 -->
+      <rect x="284" y="486" width="112" height="138" rx="44" fill="#58BFC5"/>
+      <!-- 머리 -->
+      <circle cx="340" cy="408" r="74" fill="#F3D2B3"/>
+      <path d="M268 392 a74 74 0 0 1 144 0 q-30 -34 -72 -30 q-42 -4 -72 30 Z" fill="#12191B"/>
+      <path d="M340 336 q10 -26 30 -22" stroke="#12191B" stroke-width="9" stroke-linecap="round" fill="none"/>
+      <!-- 감은 눈 -->
+      <path d="M296 410 q14 -14 28 0" stroke="#12191B" stroke-width="7" stroke-linecap="round" fill="none"/>
+      <path d="M356 410 q14 -14 28 0" stroke="#12191B" stroke-width="7" stroke-linecap="round" fill="none"/>
+      <!-- 벌린 입 -->
+      <ellipse cx="340" cy="448" rx="20" ry="16" fill="#C0504D"/>
+      <!-- 눈물 -->
+      <path d="M292 424 q-12 20 0 30 q12 -10 0 -30 Z" fill="#58BFC5"/>
+      <path d="M388 424 q-12 20 0 30 q12 -10 0 -30 Z" fill="#58BFC5"/>
+      <path d="M270 462 q-9 15 0 23 q9 -8 0 -23 Z" fill="#58BFC5"/>
+      <path d="M410 462 q-9 15 0 23 q9 -8 0 -23 Z" fill="#58BFC5"/>
+    </g>
+
+    <!-- 얼굴 인식 테두리 -->
+    <g stroke="#C0504D" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M244 344 V312 H276"/>
+      <path d="M404 312 H436 V344"/>
+      <path d="M436 468 V500 H404"/>
+      <path d="M276 500 H244 V468"/>
+    </g>
+
+    <!-- 쇼츠 화면 단추 -->
+    <g fill="#C4CBCE">
+      <circle cx="458" cy="196" r="14"/>
+      <circle cx="458" cy="238" r="14"/>
+      <circle cx="458" cy="280" r="14"/>
+    </g>
+    <rect x="216" y="716" width="248" height="8" rx="4" fill="#C4CBCE"/>
+    <rect x="216" y="716" width="150" height="8" rx="4" fill="#58BFC5"/>
+    <circle cx="366" cy="720" r="9" fill="#0E5A5F"/>
+    <rect x="216" y="682" width="120" height="12" rx="6" fill="#C4CBCE"/>
+    <rect x="216" y="660" width="70" height="12" rx="6" fill="#C4CBCE"/>
+  </g>
+
+  <!-- 15년: 영상이 흘러가는 길 (점 15개) -->
+  <g>
+    <path d="M436 406 H560" stroke="#C0504D" stroke-width="5" stroke-dasharray="2 14" stroke-linecap="round" fill="none"/>
+    <g fill="#0E5A5F">
+      <circle cx="590" cy="406" r="7"/>
+      <circle cx="622" cy="404" r="7"/>
+      <circle cx="654" cy="400" r="7"/>
+      <circle cx="686" cy="395" r="7"/>
+      <circle cx="718" cy="390" r="11"/>
+      <circle cx="750" cy="386" r="7"/>
+      <circle cx="782" cy="383" r="7"/>
+      <circle cx="814" cy="382" r="7"/>
+      <circle cx="846" cy="383" r="7"/>
+      <circle cx="878" cy="386" r="11"/>
+      <circle cx="910" cy="391" r="7"/>
+      <circle cx="942" cy="397" r="7"/>
+      <circle cx="974" cy="404" r="7"/>
+      <circle cx="1006" cy="412" r="7"/>
+      <circle cx="1034" cy="420" r="11" fill="#C0504D"/>
+    </g>
+    <!-- 따라 흘러가는 작은 영상 조각 -->
+    <g>
+      <rect x="600" y="300" width="64" height="52" rx="8" fill="#F6F8F9" stroke="#C4CBCE" stroke-width="4"/>
+      <path d="M624 314 v24 l20 -12 Z" fill="#58BFC5"/>
+      <rect x="742" y="280" width="52" height="42" rx="7" fill="#F6F8F9" stroke="#C4CBCE" stroke-width="4"/>
+      <path d="M762 291 v20 l16 -10 Z" fill="#58BFC5"/>
+      <rect x="868" y="292" width="40" height="32" rx="6" fill="#F6F8F9" stroke="#C4CBCE" stroke-width="4"/>
+      <path d="M883 300 v16 l12 -8 Z" fill="#58BFC5"/>
+      <rect x="968" y="318" width="28" height="24" rx="5" fill="#C4CBCE"/>
+    </g>
+  </g>
+
+  <!-- 보험 심사 서류: 2040년 -->
+  <g transform="translate(-14 0)">
+    <rect x="1066" y="158" width="372" height="592" rx="16" fill="#C4CBCE" opacity="0.5" transform="translate(12 12)"/>
+    <rect x="1066" y="158" width="372" height="592" rx="16" fill="#FFFFFF"/>
+    <rect x="1066" y="158" width="372" height="592" rx="16" fill="none" stroke="#C4CBCE" stroke-width="4"/>
+    <!-- 머리 -->
+    <rect x="1102" y="198" width="150" height="20" rx="6" fill="#0E5A5F"/>
+    <rect x="1102" y="232" width="96" height="12" rx="6" fill="#C4CBCE"/>
+    <!-- 방패(보험) -->
+    <path d="M1378 190 l30 12 v26 c0 20 -14 34 -30 40 c-16 -6 -30 -20 -30 -40 v-26 Z" fill="#E6F6F7" stroke="#58BFC5" stroke-width="6" stroke-linejoin="round"/>
+    <!-- 위험도 계기판 -->
+    <g fill="none" stroke-width="34">
+      <path d="M1142 470 A110 110 0 0 1 1197 374.7" stroke="#58BFC5"/>
+      <path d="M1203 371.6 A110 110 0 0 1 1301 371.6" stroke="#C4CBCE"/>
+      <path d="M1307 374.7 A110 110 0 0 1 1362 470" stroke="#C0504D"/>
+    </g>
+    <path d="M1252 470 L1326 404" stroke="#12191B" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="1252" cy="470" r="18" fill="#12191B"/>
+    <!-- 근거 목록 -->
+    <g>
+      <rect x="1102" y="528" width="18" height="18" rx="4" fill="#C0504D"/>
+      <rect x="1134" y="531" width="210" height="12" rx="6" fill="#12191B"/>
+      <rect x="1102" y="564" width="18" height="18" rx="4" fill="#C4CBCE"/>
+      <rect x="1134" y="567" width="170" height="12" rx="6" fill="#C4CBCE"/>
+      <rect x="1102" y="600" width="18" height="18" rx="4" fill="#C4CBCE"/>
+      <rect x="1134" y="603" width="190" height="12" rx="6" fill="#C4CBCE"/>
+    </g>
+    <!-- 보험료: 표준과 할증 -->
+    <g>
+      <rect x="1102" y="676" width="150" height="34" rx="6" fill="#E6F6F7"/>
+      <rect x="1102" y="676" width="150" height="34" rx="6" fill="none" stroke="#58BFC5" stroke-width="4"/>
+      <rect x="1264" y="676" width="46" height="34" rx="6" fill="#C0504D"/>
+      <path d="M1344 706 v-26 m-12 12 l12 -12 l12 12" stroke="#C0504D" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </g>
+  </g>
+
+  <!-- 성인이 된 당사자 -->
+  <g transform="translate(-24 0)">
+    <ellipse cx="1508" cy="776" rx="62" ry="10" fill="#C4CBCE" opacity="0.6"/>
+    <rect x="1484" y="640" width="22" height="136" rx="11" fill="#12191B"/>
+    <rect x="1512" y="640" width="22" height="136" rx="11" fill="#12191B"/>
+    <rect x="1466" y="486" width="86" height="190" rx="36" fill="#0E5A5F"/>
+    <path d="M1474 520 L1452 610" stroke="#0E5A5F" stroke-width="24" stroke-linecap="round" fill="none"/>
+    <circle cx="1504" cy="440" r="42" fill="#F3D2B3"/>
+    <path d="M1463 432 a42 42 0 0 1 83 -4 q-18 -18 -42 -16 q-24 -2 -41 20 Z" fill="#12191B"/>
+    <path d="M1506 399 q6 -15 18 -13" stroke="#12191B" stroke-width="6" stroke-linecap="round" fill="none"/>
+  </g>
+</svg>

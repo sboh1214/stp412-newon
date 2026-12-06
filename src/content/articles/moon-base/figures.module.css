@@ -1,0 +1,99 @@
+/* 지면 토큰에 없는 색은 지구 그림의 두 가지(바다·땅)뿐이다. */
+.space {
+  --earth: #2d6cb0;
+  --land: #6f9a5a;
+}
+
+/* 신호 점: 달에서 지구까지 1.28초(실제 편도 지연)에 건너간다. --dx 는 그림에서 넘겨받는 이동 거리. */
+@keyframes signal {
+  0% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+
+  92% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateX(var(--dx));
+    opacity: 0;
+  }
+}
+
+.signal {
+  animation: signal 1.28s linear infinite;
+}
+
+/* 햇빛 점선이 기지 쪽으로 흐른다 (점선 주기 12px 의 배수만큼 이동) */
+@keyframes flow {
+  to {
+    stroke-dashoffset: -36;
+  }
+}
+
+.ray {
+  animation: flow 2s linear infinite;
+}
+
+.calc {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  gap: clamp(20px, 4vw, 48px);
+  align-items: start;
+}
+
+.ctl {
+  display: grid;
+  gap: 18px;
+}
+
+.ctl label {
+  display: grid;
+  gap: 4px;
+  font-size: 15px;
+}
+
+.ctl output {
+  font-weight: 700;
+  color: var(--deep);
+}
+
+.ctl input[type="range"] {
+  width: 100%;
+  height: 44px;
+  accent-color: var(--teal);
+}
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.kpis div {
+  padding-top: 8px;
+  border-top: 2px solid var(--line);
+}
+
+.kpis span {
+  display: block;
+  font-size: 13px;
+  color: var(--soft);
+}
+
+.kpis strong {
+  font-size: 22px;
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  .calc {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .kpis {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
