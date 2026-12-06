@@ -19,14 +19,14 @@ export default function Article() {
   const [lead, growth, ...rest] = splitAtHeadings(body.blocks);
   return (
     <>
-      <Prose blocks={lead} footnotes />
+      <Prose blocks={lead} />
       <CapRace />
-      <Prose blocks={growth ?? []} footnotes />
+      <Prose blocks={growth ?? []} />
       <GrowthFactors />
       {/* 고령화 → 삼성전자 → 주도 업종 교체 */}
-      <Prose blocks={rest.flat()} footnotes />
+      <Prose blocks={rest.flat()} />
       <SectorShare />
-      <Prose blocks={body.tail ?? []} footnotes />
+      <Prose blocks={body.tail ?? []} />
       <Poll poll={samsungBioPoll} />
     </>
   );

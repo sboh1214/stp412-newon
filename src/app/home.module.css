@@ -2,17 +2,48 @@
   padding-top: clamp(18px, 3vw, 32px);
 }
 
-.front {
+/*
+ * 1면 틀: 왼쪽은 지면(주요 화면), 오른쪽 바깥은 '많이 본 기사'.
+ * '많이 본 기사'는 지면 바깥 단에 두고, 스크롤하면 따라온다.
+ */
+.shell {
   display: grid;
-  grid-template-columns: minmax(0, 6fr) minmax(0, 4fr) minmax(0, 3fr);
-  gap: clamp(20px, 2.6vw, 36px);
+  grid-template-columns: minmax(0, 1fr) 236px;
+  column-gap: clamp(24px, 2.6vw, 40px);
   align-items: start;
 }
 
+/* 톱기사를 가운데에, 양옆에 (경제·사회) / (정치·사회) 기사를 둔다. */
+.front {
+  grid-column: 1;
+  grid-row: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 6fr) minmax(0, 3fr);
+  gap: clamp(18px, 2vw, 30px);
+  align-items: start;
+}
+
+.lead {
+  grid-column: 2;
+  grid-row: 1;
+  padding-inline: clamp(18px, 2vw, 30px);
+  border-inline: 1px solid var(--line);
+}
+
+.sideLeft {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.sideRight {
+  grid-column: 3;
+  grid-row: 1;
+}
+
 .lead h2 {
-  font-size: clamp(28px, 3.4vw, 44px);
+  font-size: clamp(26px, 2.7vw, 40px);
   font-weight: 800;
-  line-height: 1.2;
+  line-height: 1.22;
   letter-spacing: -0.02em;
 }
 
@@ -38,28 +69,46 @@
   color: #2c373a;
 }
 
-.subs {
+.leadRel {
+  margin: 16px 0 0;
+  padding: 12px 0 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+}
+
+.leadRel li {
+  position: relative;
+  padding: 4px 0 4px 14px;
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.leadRel li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.82em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--teal);
+}
+
+.leadRel b {
+  margin-right: 4px;
+  font-size: 13px;
+  color: var(--deep);
+}
+
+.side {
   display: grid;
-  border-left: 1px solid var(--line);
-  padding-left: clamp(20px, 2.6vw, 36px);
+  gap: 0;
 }
 
 .sub {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 104px;
-  gap: 14px;
-  align-items: start;
-  padding: 16px 0;
+  padding: 18px 0;
   border-bottom: 1px solid var(--line);
-}
-
-.subThumb {
-  order: 2;
-  display: block;
-  aspect-ratio: 16 / 10;
-  margin-top: 4px;
-  overflow: hidden;
-  border-radius: var(--radius);
 }
 
 .sub:first-child {
@@ -67,7 +116,16 @@
 }
 
 .sub:last-child {
+  padding-bottom: 0;
   border-bottom: 0;
+}
+
+.subThumb {
+  display: block;
+  aspect-ratio: 16 / 10;
+  margin-bottom: 10px;
+  overflow: hidden;
+  border-radius: var(--radius);
 }
 
 .cat {
@@ -78,9 +136,9 @@
 
 .sub h2 {
   margin-top: 2px;
-  font-size: 19px;
+  font-size: 18px;
   font-weight: 700;
-  line-height: 1.4;
+  line-height: 1.42;
 }
 
 .sub p {
@@ -88,22 +146,34 @@
   margin: 6px 0 0;
   overflow: hidden;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
   font-size: 14.5px;
   line-height: 1.6;
   color: var(--soft);
 }
 
 .rail {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: stretch;
+}
+
+.railInner {
+  position: sticky;
+  top: 16px;
   display: grid;
-  gap: 18px;
-  padding: 16px;
+  gap: 16px;
+}
+
+.popularBox {
+  padding: 14px 16px;
   background: var(--card);
   border-top: 3px solid var(--teal);
 }
 
 .railHead {
+  margin-bottom: 8px;
   font-size: 17px;
   font-weight: 800;
 }
@@ -116,13 +186,21 @@
 
 .popular a {
   display: grid;
-  grid-template-columns: 1.6em minmax(0, 1fr);
+  grid-template-columns: 1.4em minmax(0, 1fr);
   gap: 6px;
-  padding: 9px 0;
+  padding: 7px 0;
   border-top: 1px solid var(--line);
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 600;
-  line-height: 1.45;
+  line-height: 1.42;
+}
+
+.popular a span {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
 }
 
 .popular li:first-child a {
@@ -131,10 +209,28 @@
 }
 
 .popular b {
-  font-size: 19px;
+  white-space: nowrap;
+  letter-spacing: -0.06em;
+  font-size: 18px;
   font-weight: 900;
   line-height: 1.15;
   color: var(--deep);
+}
+
+/* 따라오는 단이 화면보다 길어지지 않도록, 옆단 광고는 화면이 충분히 높을 때만 싣는다. */
+.railAd {
+  display: none;
+}
+
+@media (min-height: 1040px) {
+  .railAd {
+    display: block;
+  }
+}
+
+.rest {
+  grid-column: 1;
+  grid-row: 2;
 }
 
 .block {
@@ -308,13 +404,22 @@
   line-height: 1.45;
 }
 
-@media (max-width: 1080px) {
-  .front {
-    grid-template-columns: minmax(0, 6fr) minmax(0, 4fr);
+@media (max-width: 1180px) {
+  /* 좁은 화면: 바깥 단이 지면 안으로 들어와 톱기사 묶음 아래에 놓인다(따라오지 않는다). */
+  .shell {
+    display: block;
   }
 
   .rail {
-    grid-column: 1 / -1;
+    margin-top: 28px;
+  }
+
+  .railInner {
+    position: static;
+  }
+
+  .railAd {
+    display: none;
   }
 
   .popular {
@@ -326,7 +431,7 @@
   }
 
   .popular li:first-child a {
-    padding-top: 9px;
+    padding-top: 7px;
   }
 
   .top10 {
@@ -345,19 +450,66 @@
   }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 900px) {
+  /* 톱기사를 위에 크게, 나머지 네 건을 그 아래 두 단으로 */
+  .front {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lead {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    padding-inline: 0;
+    padding-bottom: 20px;
+    border-inline: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .sideLeft {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .sideRight {
+    grid-column: 2;
+    grid-row: 2;
+  }
+}
+
+@media (max-width: 600px) {
   .front {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .subs {
-    padding-left: 0;
-    border-left: 0;
-    border-top: 1px solid var(--line);
+  .sideLeft,
+  .sideRight {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .sideLeft .sub:last-child {
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .sub {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 104px;
+    gap: 14px;
+    align-items: start;
   }
 
   .sub:first-child {
-    padding-top: 16px;
+    padding-top: 18px;
+  }
+
+  .sideLeft .sub:first-child {
+    padding-top: 0;
+  }
+
+  .subThumb {
+    order: 2;
+    margin: 4px 0 0;
   }
 
   .popular {

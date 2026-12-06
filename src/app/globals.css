@@ -107,6 +107,11 @@ table {
   border-collapse: collapse;
 }
 
+/* 1면은 지면 바깥에 '많이 본 기사' 단을 두므로 머리글·바닥글까지 함께 넓힌다. */
+body:has([data-wide]) {
+  --wrap: 1500px;
+}
+
 .wrap {
   max-width: var(--wrap);
   margin: 0 auto;

@@ -56,6 +56,32 @@
   align-items: start;
 }
 
+/* 그림이 딸린 기사(본문 페이지는 없음): 1면 기사와 같은 배치 */
+.pictured {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.figure {
+  margin: 0;
+}
+
+.figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+}
+
+.figure figcaption {
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--soft);
+}
+
 .lead h2 {
   font-size: 27px;
   font-weight: 800;
@@ -225,6 +251,7 @@
 
 @media (max-width: 600px) {
   .lead,
+  .pictured,
   .opinions {
     grid-template-columns: minmax(0, 1fr);
   }

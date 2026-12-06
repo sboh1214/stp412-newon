@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import { AdArt } from "./AdArt";
 import { CREATIVES, type AdId } from "./creatives";
 import styles from "./ads.module.css";
@@ -47,7 +50,8 @@ function pick(slot: AdSlotName, pageKey?: string): AdId {
  * 가상 광고 자리. 2040년 세계관에 맞춘 가상 광고 4종(입시 학원·손편지·개인 AI 비서·AI 사주)을 싣는다.
  *
  * - 모든 광고 모서리에 "광고" 표시를, 아래에 작은 글씨로 "가상 광고"를 붙인다.
- * - 광고는 읽기만 하는 그림과 글이다. 링크·버튼이 없어 눌러도 어디로도 이동하지 않는다(지면은 30쪽 그대로).
+ * - 광고는 읽기만 하는 그림과 글이다. 눌러도 어디로도 이동하지 않는다(지면은 30쪽 그대로).
+ * - 오른쪽 위의 작은 [X]를 누르면 광고가 사라진다.
  * - 판형은 놓인 자리의 폭에 따라 정해진다. 넓은 자리에서는 가로 띠, 좁은 자리에서는 상자가 된다.
  * - pageKey(선택): 섹션 id 나 기사 slug 를 넘기면 페이지마다 다른 광고를 고정 배정한다. 넘기지 않아도 동작한다.
  */
@@ -56,6 +60,9 @@ export function AdSlot({ slot, pageKey }: { slot: AdSlotName; pageKey?: string }
   const spaced = slot === "home-top" || slot === "home-mid";
   // 1면 옆단은 폭이 240px 안팎이라 짧은 제목과 접은 문구를 쓴다.
   const compact = slot === "home-rail";
+  // 독자가 [X]를 누르면 이 자리의 광고를 지운다(이 화면에서만. 새로 열면 다시 나온다).
+  const [closed, setClosed] = useState(false);
+  if (closed) return null;
   return (
     <aside
       aria-label="광고"
@@ -65,6 +72,11 @@ export function AdSlot({ slot, pageKey }: { slot: AdSlotName; pageKey?: string }
     >
       <div className={`${styles.ad} ${styles[ad.id]} ${compact ? styles.compact : ""}`}>
         <span className={styles.tag}>광고</span>
+        <button type="button" className={styles.close} aria-label={`${ad.brand} 광고 닫기`} onClick={() => setClosed(true)}>
+          <svg viewBox="0 0 12 12" aria-hidden="true" focusable="false">
+            <path d="M2 2l8 8M10 2l-8 8" />
+          </svg>
+        </button>
 
         <div className={styles.art}>
           <AdArt id={ad.id} />

@@ -55,7 +55,7 @@
 .tag {
   position: absolute;
   top: 8px;
-  right: 8px;
+  right: 36px;
   z-index: 1;
   padding: 4px 7px;
   border: 1px solid var(--mute);
@@ -286,4 +286,35 @@
     grid-template-columns: 6.4em minmax(0, 1fr);
     gap: 8px;
   }
+}
+
+/* 광고 지우기 [X] */
+.close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid var(--mute);
+  border-radius: 2px;
+  background: var(--bg);
+  color: var(--soft);
+}
+
+.close:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.close svg {
+  width: 10px;
+  height: 10px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
 }

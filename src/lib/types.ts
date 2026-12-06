@@ -106,6 +106,8 @@ export interface SectionItem {
   summary: string;
   articleSlug?: string;
   related?: string[];
+  /** 섹션 인덱스에서 기사 옆에 싣는 그림 (public/ 기준 경로) */
+  image?: { src: string; alt: string; caption: string; width: number; height: number };
 }
 
 export interface PollOption {

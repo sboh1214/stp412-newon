@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-label="뉴 호라이즌 블루 색상 견본">
+  <rect width="1600" height="1000" fill="#58BFC5"/>
+  <!-- 수평선과 떠오르는 원: 바다와 우주로 넓어지는 생활권 -->
+  <circle cx="1180" cy="430" r="150" fill="#FFFFFF" opacity="0.22"/>
+  <g fill="none" stroke="#FFFFFF" stroke-width="3" opacity="0.6" transform="rotate(-14 1180 430)">
+    <ellipse cx="1180" cy="430" rx="330" ry="96"/>
+    <ellipse cx="1180" cy="430" rx="480" ry="142" stroke-dasharray="6 14"/>
+  </g>
+  <rect y="640" width="1600" height="360" fill="#0E5A5F" opacity="0.16"/>
+  <line x1="0" x2="1600" y1="640" y2="640" stroke="#FFFFFF" stroke-width="4" opacity="0.85"/>
+  <g font-family="'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif" fill="#06292B">
+    <text x="96" y="776" font-size="104" font-weight="800" letter-spacing="-3">New Horizon Blue</text>
+    <text x="100" y="858" font-size="50" font-weight="600">뉴 호라이즌 블루 · 2041년의 색</text>
+    <text x="100" y="924" font-size="40" font-weight="500" opacity="0.8">#58BFC5</text>
+  </g>
+</svg>

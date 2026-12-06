@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ARTICLES, OPINIONS, TOP10 } from "@/content/articles";
 import { SECTIONS, getSection, itemsOf } from "@/content/sections";
 import { articleHref, resolveRefs } from "@/lib/refs";
+import { asset } from "@/lib/site";
 import { AdSlot } from "@/components/ads/AdSlot";
 import { Thumb } from "@/components/cards/Thumb";
 import { EconomyIndicators } from "@/components/site/EconomyIndicators";
@@ -102,7 +103,24 @@ function ItemList({ sectionId }: { sectionId: string }) {
         const article = item.articleSlug ? ARTICLES.find((a) => a.slug === item.articleSlug) : undefined;
         const refs = resolveRefs(article ? article.related : (item.related ?? [])).filter((r) => !r.pending);
         return (
-          <article key={item.id} id={item.id} className={`${styles.item} ${article ? styles.lead : ""}`}>
+          <article
+            key={item.id}
+            id={item.id}
+            className={`${styles.item} ${article ? styles.lead : ""} ${item.image ? styles.pictured : ""}`}
+          >
+            {item.image ? (
+              <figure className={styles.figure}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={asset(item.image.src)}
+                  alt={item.image.alt}
+                  width={item.image.width}
+                  height={item.image.height}
+                  loading="lazy"
+                />
+                <figcaption>{item.image.caption}</figcaption>
+              </figure>
+            ) : null}
             {article ? (
               <Link href={articleHref(article.slug)} className={styles.thumb} tabIndex={-1} aria-hidden="true">
                 <Thumb article={article} />
