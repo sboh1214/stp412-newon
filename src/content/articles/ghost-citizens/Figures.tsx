@@ -51,7 +51,16 @@ export function GhostHero() {
     { text: "세대주와의 관계", at: 860 / 1200 },
   ];
   const headSize = Math.max(15, 11 / scale);
-  const sealX = Math.min(VW - 75, VW * (905 / 1200));
+  const seatX = (i: number) => x0 + i * step + (i % 2 ? 6 : 0);
+  // 인장은 시안의 자리(폭의 905/1200)에서 가장 가까운 점선 사람 위에 찍는다.
+  // 속이 찬 사람 위에 찍히면 붉은 글자가 묻혀 읽기 어렵다.
+  const sealTarget = Math.min(VW - 75, VW * (905 / 1200));
+  const ghostXs = Array.from({ length: count }, (_, i) => i)
+    .filter((i) => GHOST_SEATS.includes(i % 14) && seatX(i) >= 62 && seatX(i) <= VW - 62)
+    .map(seatX);
+  const sealX = ghostXs.length
+    ? ghostXs.reduce((best, x) => (Math.abs(x - sealTarget) < Math.abs(best - sealTarget) ? x : best))
+    : sealTarget;
 
   return (
     <div className={styles.hero}>
@@ -93,7 +102,7 @@ export function GhostHero() {
             {Array.from({ length: count }, (_, i) => (
               <Person
                 key={i}
-                x={x0 + i * step + (i % 2 ? 6 : 0)}
+                x={seatX(i)}
                 y={282 + (i % 3) * 2}
                 ghost={GHOST_SEATS.includes(i % 14)}
                 tone={TONES[i % TONES.length]}

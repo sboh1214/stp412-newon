@@ -1,0 +1,798 @@
+/*
+ * 이 기사의 의미색 한 가지. 나머지는 지면 토큰(globals.css)을 쓴다.
+ *   --storm : 태양과 태양폭풍을 뜻하는 노랑(대표 그래픽과 같은 색)
+ */
+.vars {
+  --storm: #f2b45a;
+  --ok-soft: color-mix(in srgb, var(--teal) 45%, #fff);
+  --warn-soft: color-mix(in srgb, var(--warn) 10%, #fff);
+  --amber-soft: color-mix(in srgb, var(--amber) 14%, #fff);
+}
+
+.src {
+  margin: 12px 0 0;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--soft);
+}
+
+.narr {
+  margin: 16px 0 0;
+  padding: 12px 14px;
+  border-left: 3px solid var(--teal);
+  background: var(--bg);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+/* 둘 중 하나·셋 중 하나를 고르는 단추 묶음 */
+.toggle {
+  display: inline-flex;
+  max-width: 100%;
+  border: 1px solid var(--mute);
+  border-radius: var(--radius);
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.toggle button {
+  min-height: 44px;
+  padding: 4px 14px;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.toggle button + button {
+  border-left: 1px solid var(--mute);
+}
+
+.toggle button[aria-pressed="true"] {
+  background: var(--deep);
+  color: #fff;
+}
+
+.toggle button:focus-visible,
+.presets button:focus-visible {
+  outline: 2px solid var(--deep);
+  outline-offset: -4px;
+}
+
+.toggle button[aria-pressed="true"]:focus-visible,
+.presets button[aria-pressed="true"]:focus-visible {
+  outline-color: #fff;
+}
+
+/* ───────── 1. 9시간 경과 ───────── */
+
+.tlHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 14px;
+}
+
+.clockDay {
+  display: block;
+  font-size: 13px;
+  color: var(--soft);
+}
+
+.clock {
+  display: block;
+  font-size: clamp(28px, 5vw, 40px);
+  font-weight: 800;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+
+.badge[data-state="ok"] {
+  background: var(--wash);
+  color: var(--deep);
+}
+
+.badge[data-state="down"] {
+  background: var(--warn-soft);
+  color: var(--warn);
+}
+
+.presets {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.presets button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-height: 52px;
+  padding: 6px 12px;
+  border: 1px solid var(--mute);
+  border-radius: var(--radius);
+  background: var(--bg);
+  font: inherit;
+  line-height: 1.3;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.presets b {
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+.presets span {
+  font-size: 12.5px;
+  color: var(--soft);
+}
+
+.presets button[aria-pressed="true"] {
+  border-color: var(--deep);
+  background: var(--deep);
+  color: #fff;
+}
+
+.presets button[aria-pressed="true"] span {
+  color: #fff;
+}
+
+/* 눈금·막대가 같은 세로줄에 놓이도록 시각 조절 줄과 서비스 줄이 같은 격자를 쓴다 */
+.sliderRow,
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+  column-gap: 18px;
+}
+
+.sliderRow {
+  align-items: start;
+  margin-top: 18px;
+}
+
+.sliderLabel {
+  padding-top: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--soft);
+}
+
+.range {
+  display: block;
+  width: 100%;
+  height: 40px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.range::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--mute);
+}
+
+.range::-webkit-slider-thumb {
+  width: 24px;
+  height: 24px;
+  margin-top: -9px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: var(--deep);
+  box-shadow: 0 0 0 1px var(--deep);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.range::-moz-range-track {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--mute);
+}
+
+.range::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: var(--deep);
+  box-shadow: 0 0 0 1px var(--deep);
+}
+
+.range:focus-visible {
+  outline: 2px solid var(--deep);
+  outline-offset: 2px;
+}
+
+/* 손잡이 지름(24px)의 절반만큼 안으로 들여야 손잡이 중심과 눈금·막대가 맞는다 */
+.ticks,
+.barInner {
+  position: relative;
+  margin-inline: 12px;
+}
+
+.ticks {
+  height: 20px;
+  font-size: 12px;
+  line-height: 20px;
+  color: var(--soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.ticks span {
+  position: absolute;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.rows {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  grid-template-areas:
+    "name bar"
+    "text bar";
+  align-items: center;
+  row-gap: 2px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+
+.rowName {
+  grid-area: name;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.rowText {
+  grid-area: text;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--soft);
+}
+
+.chip {
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+.chip[data-state="ok"] {
+  background: var(--wash);
+  color: var(--deep);
+}
+
+.chip[data-state="down"] {
+  background: var(--warn);
+  color: #fff;
+}
+
+.chip[data-state="partial"] {
+  background: var(--amber-soft);
+  color: var(--amber);
+  box-shadow: inset 0 0 0 1px var(--amber);
+}
+
+.bar {
+  grid-area: bar;
+}
+
+.barInner {
+  height: 22px;
+  border-radius: 3px;
+  background: var(--ok-soft);
+}
+
+.seg {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+
+.seg[data-state="down"],
+.legend i[data-state="down"] {
+  background: var(--warn);
+}
+
+.seg[data-state="partial"],
+.legend i[data-state="partial"] {
+  background: repeating-linear-gradient(
+    135deg,
+    var(--amber) 0 5px,
+    color-mix(in srgb, var(--amber) 45%, #fff) 5px 10px
+  );
+}
+
+.legend i[data-state="ok"] {
+  background: var(--ok-soft);
+}
+
+.cursor {
+  position: absolute;
+  top: -7px;
+  bottom: -7px;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--ink);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  font-size: 12.5px;
+  color: var(--soft);
+}
+
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend i {
+  display: inline-block;
+  width: 18px;
+  height: 10px;
+  border-radius: 2px;
+}
+
+/* ───────── 2. 데이터센터는 어디에 있나 ───────── */
+
+.sites {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+  margin-top: 16px;
+}
+
+.scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+}
+
+.space {
+  fill: var(--ink);
+}
+
+.star {
+  fill: var(--card);
+  opacity: 0.6;
+}
+
+.sun {
+  fill: var(--storm);
+}
+
+.wave {
+  fill: none;
+  stroke: var(--storm);
+  stroke-width: 4;
+  stroke-linecap: round;
+  opacity: 0.3;
+  transition: opacity 0.2s;
+}
+
+.wave[data-on="true"] {
+  opacity: 0.85;
+}
+
+.orbitLine {
+  fill: none;
+  stroke: var(--mute);
+  stroke-width: 1.5;
+  stroke-dasharray: 2 8;
+  stroke-linecap: round;
+  opacity: 0.6;
+}
+
+.sky {
+  fill: var(--wash);
+}
+
+.sea {
+  fill: color-mix(in srgb, var(--teal) 55%, #fff);
+}
+
+.land {
+  fill: var(--line);
+  stroke: var(--mute);
+  stroke-width: 1.5;
+}
+
+.site {
+  cursor: pointer;
+  opacity: 0.55;
+  transition: opacity 0.2s;
+}
+
+.site[data-on="true"] {
+  opacity: 1;
+}
+
+.halo {
+  fill: var(--teal);
+  opacity: 0;
+}
+
+.site[data-on="true"] .halo {
+  opacity: 0.28;
+}
+
+.box {
+  fill: var(--card);
+  stroke: var(--deep);
+  stroke-width: 2;
+}
+
+.panel {
+  fill: var(--teal);
+  stroke: var(--deep);
+  stroke-width: 1.5;
+}
+
+.strut {
+  fill: var(--mute);
+}
+
+.rack {
+  fill: none;
+  stroke: var(--deep);
+  stroke-width: 2;
+  stroke-linecap: round;
+  opacity: 0.6;
+}
+
+.tether {
+  fill: none;
+  stroke: var(--deep);
+  stroke-width: 2;
+  stroke-dasharray: 4 4;
+}
+
+.steam {
+  fill: none;
+  stroke: var(--soft);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.heat {
+  fill: none;
+  stroke: var(--warn);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.siteCard h3 {
+  margin: 0 0 10px;
+  font-size: 20px;
+}
+
+.siteCard dl {
+  margin: 0;
+}
+
+.siteCard dl > div {
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+
+.siteCard dt {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--deep);
+}
+
+.siteCard dd {
+  margin: 2px 0 0;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.iea {
+  margin: 28px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.iea figcaption {
+  margin-bottom: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.iea ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.iea li {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr) 84px;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ieaLabel {
+  color: var(--soft);
+}
+
+.ieaTrack {
+  display: block;
+  height: 18px;
+}
+
+.ieaBar {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--teal);
+}
+
+.ieaValue {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* ───────── 3. 무엇이 무엇에 기대고 있었나 ───────── */
+
+.ctl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  margin-bottom: 20px;
+}
+
+.ctlGroup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+
+.ctlLabel {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--soft);
+}
+
+.dep {
+  --gap: 12px;
+}
+
+.depSources {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--gap);
+}
+
+.depSources[data-plan="true"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.depSource {
+  display: flex;
+  flex-direction: column;
+}
+
+.depSource .node {
+  flex: 1;
+}
+
+.node {
+  padding: 10px 12px;
+  border: 2px solid var(--teal);
+  border-radius: var(--radius);
+  background: var(--bg);
+  text-align: center;
+  line-height: 1.35;
+}
+
+.node[data-end="true"] {
+  border-width: 1px;
+  background: var(--wash);
+}
+
+.node[data-state="down"] {
+  border-color: var(--warn);
+  background: var(--warn-soft);
+}
+
+.node[data-state="standby"] {
+  border-style: dashed;
+  border-color: var(--mute);
+}
+
+.nodeTier {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--soft);
+}
+
+.nodeName {
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.nodeState {
+  display: block;
+  margin-top: 3px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--deep);
+}
+
+.node[data-state="down"] .nodeState {
+  color: var(--warn);
+}
+
+.node[data-state="standby"] .nodeState {
+  color: var(--soft);
+}
+
+/* 이음줄: 살아 있으면 청록 실선, 끊기면 붉은 점선, 대기 중이면 회색 점선 */
+.link {
+  display: block;
+  width: 0;
+  height: 22px;
+  margin-inline: auto;
+  border-left: 3px solid var(--teal);
+}
+
+.link[data-state="down"] {
+  border-left: 3px dashed var(--warn);
+}
+
+.link[data-state="standby"] {
+  border-left: 3px dashed var(--mute);
+}
+
+/* 가로 모선: 세 갈래의 가운데를 잇는다 */
+.bus {
+  position: relative;
+  height: 3px;
+  margin-inline: calc((100% - 2 * var(--gap)) / 6);
+  background: var(--teal);
+}
+
+.bus[data-state="down"] {
+  height: 0;
+  border-top: 3px dashed var(--warn);
+  background: none;
+}
+
+.bus span {
+  position: absolute;
+  top: 50%;
+  left: 25%;
+  padding: 0 8px;
+  background: var(--card);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--deep);
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+}
+
+.bus[data-state="down"] span {
+  color: var(--warn);
+}
+
+.chains {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+}
+
+.chain {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 4;
+  row-gap: 0;
+}
+
+@media (max-width: 720px) {
+  .presets {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .sliderRow,
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sliderLabel {
+    padding-top: 0;
+  }
+
+  .row {
+    grid-template-areas:
+      "name"
+      "bar"
+      "text";
+    row-gap: 8px;
+  }
+
+  .rowName {
+    justify-content: space-between;
+  }
+
+  .sites {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .toggle button {
+    padding-inline: 10px;
+  }
+
+  .dep {
+    --gap: 6px;
+  }
+
+  .node {
+    padding: 8px 4px;
+  }
+
+  .nodeName {
+    font-size: 13.5px;
+  }
+
+  .nodeState {
+    font-size: 12px;
+  }
+
+  .iea li {
+    grid-template-columns: 84px minmax(0, 1fr) 78px;
+    gap: 8px;
+  }
+}

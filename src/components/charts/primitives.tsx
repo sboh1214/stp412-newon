@@ -204,7 +204,8 @@ export function Chain({ size, nodes, footer }: { size: Size; nodes: ChainNode[];
   } else {
     const bw = Math.min(260, W * 0.8);
     const bh = 46;
-    const gap = (H - bh * n) / n;
+    // 아래 설명글(footer)이 있으면 그 높이만큼 비워 마지막 상자와 겹치지 않게 한다.
+    const gap = ((footer ? H - 22 : H) - bh * n) / n;
     const x = W / 2 - bw / 2;
     nodes.forEach((b, i) => {
       const y = gap / 2 + i * (bh + gap);

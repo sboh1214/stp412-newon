@@ -63,7 +63,7 @@ export default async function SectionPage({ params }: PageProps<"/section/[id]">
               </ol>
             </section>
           ) : null}
-          <AdSlot slot="section" />
+          <AdSlot slot="section" pageKey={section.id} />
         </aside>
       </div>
 

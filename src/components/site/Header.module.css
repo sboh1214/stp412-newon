@@ -50,6 +50,10 @@
   display: none;
 }
 
+.list li {
+  flex: none;
+}
+
 .list a {
   display: block;
   padding: 11px 0 10px;

@@ -53,7 +53,7 @@ function projection({ width, height }: Size) {
   const ox = (width - (l1 - l0) * c * k) / 2;
   const oy = (height - (a1 - a0) * k) / 2;
   const P = (p: LngLat): [number, number] => [ox + (p[0] - l0) * c * k, oy + (a1 - p[1]) * k];
-  return { P, box: { x: ox, y: oy, w: (l1 - l0) * c * k, h: (a1 - a0) * k } };
+  return { P };
 }
 
 function pathOf(P: (p: LngLat) => [number, number], pts: LngLat[], close = true) {
@@ -102,7 +102,9 @@ function cone(b: number, len: number, half: number): LngLat[] {
 }
 
 function AshMap({ size, t, arrived, ordered }: { size: Size; t: number; arrived: boolean; ordered: boolean }) {
-  const { P, box } = projection(size);
+  const { P } = projection(size);
+  /* 지도 범위는 틀 안에 다 들어오게 맞추고, 남는 가장자리는 범위 밖의 땅과 바다로 채운다. */
+  const box = { x: 0, y: 0, w: size.width, h: size.height };
   const clip = useId();
   const { bearing, km } = frontAt(t);
   const bd = P(BAEKDU);
@@ -111,7 +113,7 @@ function AshMap({ size, t, arrived, ordered }: { size: Size; t: number; arrived:
   const dmzLabel = P([126.2, 38.42]);
   const area = P([127.75, 37.98]);
   const labels: [string, LngLat][] = [
-    ["중국", [126.4, 42.2]],
+    ["중국", [125.6, 41.55]],
     ["북한", [126.6, 40.0]],
     ["동해", [130.1, 39.4]],
   ];
@@ -224,7 +226,8 @@ export function EvacTimeline({ events }: { events: EvacEvent[] }) {
   const strip = ({ width: W, height: H }: Size) => {
     const padL = 52;
     const padR = 12;
-    const X = (h: number) => padL + (h / T_MAX) * (W - padL - padR);
+    /* 크기를 재는 첫 순간에는 폭이 아주 작을 수 있어 0 아래로 내려가지 않게 한다. */
+    const X = (h: number) => padL + (h / T_MAX) * Math.max(0, W - padL - padR);
     const yAsh = 46;
     const yGov = 86;
     const days: [string, number, number][] = [
@@ -285,17 +288,18 @@ export function EvacTimeline({ events }: { events: EvacEvent[] }) {
 
   return (
     <div className={styles.root}>
+      {/* 좁은 화면에서는 손잡이 → 지도 → 설명 순서로 놓아, 손잡이를 끄는 동안 지도가 보이게 한다. */}
       <div className={styles.evac}>
-        <div>
+        <div className={styles.map}>
           <FigureFrame
-            height={390}
+            height={420}
             ariaLabel={`${clockLabel(t)} 화산재 범위 개념도. ${arrived ? "화산재가 휴전선 이남에 유입됐다." : "화산재가 아직 휴전선 북쪽에 있다."}`}
             source="개념도 · 가상 설정(백두산·풍계리의 위치는 실제). 화산재 범위와 지역 경계는 단순화했으며 실제 확산 예측이 아닙니다."
             render={(size) => <AshMap size={size} t={t} arrived={arrived} ordered={ordered} />}
           />
         </div>
 
-        <div className={styles.panel}>
+        <div className={styles.ctl}>
           <div className={styles.kpis}>
             <div>
               <span>분화 뒤</span>
@@ -329,7 +333,9 @@ export function EvacTimeline({ events }: { events: EvacEvent[] }) {
               onChange={(e) => setT(Number(e.target.value))}
             />
           </label>
+        </div>
 
+        <div className={styles.info}>
           <div className={styles.now} role="status">
             <div className={styles.nowHead}>
               <b>{clockLabel(t)}</b>

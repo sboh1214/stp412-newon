@@ -263,14 +263,16 @@ function FactorChart({ size, on }: { size: Size; on: Record<FactorKey, boolean> 
             stroke="var(--soft)"
             strokeDasharray="4 4"
           />
-          <text x={S(REVENUE_2040)} y={y2 + bh + 18} textAnchor="end" fontSize={12} fill="var(--soft)">
-            올해 매출 {REVENUE_2040}조
+          {/* 점선 칸은 올해 실제 매출까지의 빈자리. 금액은 오른쪽 여백에 옅게 적는다(아래 합계 글자와 겹치지 않게). */}
+          <text x={S(REVENUE_2040) + 8} y={y2 + bh / 2 + 5} fontSize={14} fill="var(--soft)">
+            {REVENUE_2040}조
           </text>
         </>
       )}
       <text
-        x={full ? S(REVENUE_2040) + 8 : Math.min(S(total) + 8, S(REVENUE_2040) - 44)}
+        x={full ? S(REVENUE_2040) + 8 : S(total)}
         y={full ? y2 + bh / 2 + 5 : y2 + bh + 18}
+        textAnchor={full ? "start" : "end"}
         fontSize={14}
         fontWeight={700}
         fill="var(--ink)"
@@ -340,8 +342,8 @@ export function SectorShare() {
   return (
     <section className={styles.figure}>
       <FigureFrame
-        caption="반도체 비중은 절반으로, 바이오는 두 배로"
-        sub="코스피 시가총액에서 차지하는 비중(%). 2030년 말과 2040년 12월 20일"
+        caption="반도체 비중은 절반 가까이 줄고, 바이오는 두 배로"
+        sub="코스피 시가총액에서 반도체와 바이오·헬스케어 업종이 차지하는 비중(%). 2030년 말과 2040년 12월 20일"
         source={FICTION}
         height={230}
         render={(size) => (

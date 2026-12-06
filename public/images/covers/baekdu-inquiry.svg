@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="화산재가 내려앉는 접경 마을과 국정조사 결과보고서">
+  <rect width="1600" height="900" fill="#E6F6F7"/>
+
+  <!-- 먼 백두산과 분화구 -->
+  <path d="M40 560L262 306L300 322L346 300L398 316L640 560Z" fill="#0E5A5F"/>
+  <path d="M300 322L346 300L398 316L372 338L322 340Z" fill="#C0504D"/>
+
+  <!-- 화산재 구름: 왼쪽 위 분화구에서 오른쪽(남쪽)으로 흘러 내려온다 -->
+  <path d="M316 322C304 256 258 220 248 162C236 98 300 46 382 52C432 18 522 22 562 60C642 30 762 50 802 96C902 70 1042 96 1092 150C1202 130 1342 160 1402 220C1482 210 1572 240 1600 270L1600 420C1500 372 1400 384 1330 350C1240 360 1120 338 1060 298C960 308 840 286 780 240C700 254 600 234 550 198C500 216 440 206 412 178C398 224 388 270 384 322Z" fill="#8C837E"/>
+  <path d="M332 300C326 250 290 214 286 168C280 118 330 84 392 90C440 62 510 66 546 98C620 76 720 92 766 132C860 112 990 136 1040 184C1140 170 1270 196 1330 248C1400 242 1500 262 1600 300L1600 372C1510 336 1420 344 1350 314C1260 322 1150 302 1090 264C990 272 880 252 816 208C736 220 640 202 590 168C536 182 470 172 436 146C400 190 372 250 368 300Z" fill="#A9A19C"/>
+  <path d="M420 120C470 100 520 106 548 128C620 110 706 124 748 158C836 144 944 164 992 204C1080 194 1190 214 1250 256C1170 250 1090 240 1030 232C940 236 850 220 796 190C720 198 640 184 596 156C540 166 470 156 420 120Z" fill="#C4CBCE"/>
+
+  <!-- 능선 세 겹 -->
+  <path d="M0 566C200 506 380 546 560 526C760 502 900 566 1100 536C1300 506 1460 546 1600 516L1600 900L0 900Z" fill="#C4CBCE"/>
+  <path d="M0 650C220 610 420 660 640 630C860 600 1040 670 1240 640C1400 616 1520 650 1600 640L1600 900L0 900Z" fill="#8FCFD3"/>
+  <!-- 휴전선: 가운데 능선을 따라가는 점선 -->
+  <path d="M0 676C220 636 420 686 640 656C860 626 1040 696 1240 666C1400 642 1520 676 1600 666" fill="none" stroke="#12191B" stroke-width="4" stroke-dasharray="20 16" opacity=".55"/>
+  <path d="M0 752C300 708 700 742 1000 726C1250 712 1450 742 1600 730L1600 900L0 900Z" fill="#0E5A5F"/>
+
+  <!-- 접경 마을 -->
+  <g>
+    <rect x="820" y="668" width="96" height="62" fill="#F6F8F9"/>
+    <path d="M810 668L868 633.9L926 668Z" fill="#12191B"/>
+    <path d="M810 668L868 633.9L926 668L910 668L868 646.9L826 668Z" fill="#8C837E"/>
+    <rect x="839.2" y="686.6" width="21.1" height="21.1" fill="#58BFC5"/>
+    <rect x="877.6" y="694" width="19.2" height="36" fill="#0E5A5F"/>
+  </g>
+  <g>
+    <rect x="960" y="646" width="128" height="82" fill="#F6F8F9"/>
+    <path d="M950 646L1024 600.9L1098 646Z" fill="#12191B"/>
+    <path d="M950 646L1024 600.9L1098 646L1082 646L1024 613.9L966 646Z" fill="#8C837E"/>
+    <rect x="985.6" y="670.6" width="28.2" height="27.9" fill="#58BFC5"/>
+    <rect x="1036.8" y="680.4" width="25.6" height="47.6" fill="#0E5A5F"/>
+  </g>
+  <g>
+    <rect x="1128" y="672" width="88" height="56" fill="#F6F8F9"/>
+    <path d="M1118 672L1172 641.2L1226 672Z" fill="#12191B"/>
+    <path d="M1118 672L1172 641.2L1226 672L1210 672L1172 654.2L1134 672Z" fill="#8C837E"/>
+    <rect x="1145.6" y="688.8" width="19.4" height="19" fill="#58BFC5"/>
+    <rect x="1180.8" y="695.5" width="17.6" height="32.5" fill="#0E5A5F"/>
+  </g>
+  <g>
+    <rect x="1250" y="652" width="116" height="76" fill="#F6F8F9"/>
+    <path d="M1240 652L1308 610.2L1376 652Z" fill="#12191B"/>
+    <path d="M1240 652L1308 610.2L1376 652L1360 652L1308 623.2L1256 652Z" fill="#8C837E"/>
+    <rect x="1273.2" y="674.8" width="25.5" height="25.8" fill="#58BFC5"/>
+    <rect x="1319.6" y="683.9" width="23.2" height="44.1" fill="#0E5A5F"/>
+  </g>
+
+  <!-- 방사선 측정소: 기둥과 감지기, 퍼지는 고리 -->
+  <rect x="1466" y="560" width="8" height="172" fill="#12191B"/>
+  <rect x="1446" y="532" width="48" height="36" rx="4" fill="#12191B"/>
+  <circle cx="1470" cy="550" r="8" fill="#58BFC5"/>
+  <g fill="none" stroke="#0E5A5F" stroke-width="5" stroke-linecap="round">
+    <path d="M1420 520A56 56 0 0 1 1520 520"/>
+    <path d="M1396 502A88 88 0 0 1 1544 502" opacity=".6"/>
+    <path d="M1372 484A120 120 0 0 1 1568 484" opacity=".3"/>
+  </g>
+
+  <!-- 떨어지는 화산재 -->
+  <g fill="#6F6661" opacity=".55"><circle cx="1468.7" cy="598.6" r="5"/><circle cx="1417.1" cy="352.5" r="3.8"/><circle cx="1401.4" cy="606.8" r="4.8"/><circle cx="1557.2" cy="527.3" r="3.6"/><circle cx="1381" cy="541.8" r="4.7"/><circle cx="1437.5" cy="494.6" r="2.8"/><circle cx="1356.2" cy="446.4" r="2.6"/><circle cx="1267.4" cy="300.7" r="4.7"/><circle cx="1451.6" cy="478.6" r="4.8"/><circle cx="823.1" cy="426.8" r="2.5"/><circle cx="620.5" cy="459.4" r="5.2"/><circle cx="1033.4" cy="685.4" r="5"/><circle cx="770.4" cy="618.4" r="4.1"/><circle cx="1307.5" cy="459.1" r="5"/><circle cx="933.8" cy="458" r="4.4"/><circle cx="1220.7" cy="581.3" r="2.2"/><circle cx="1445.9" cy="613.3" r="4.6"/><circle cx="1437.7" cy="661.9" r="3.8"/><circle cx="1305.6" cy="473.7" r="2.4"/><circle cx="1361.9" cy="591.7" r="2.3"/><circle cx="1351.2" cy="481.1" r="2.4"/><circle cx="1370.7" cy="534.6" r="3.3"/><circle cx="1284.9" cy="553.8" r="2.3"/><circle cx="1456" cy="562.3" r="3.4"/><circle cx="1255.5" cy="524.4" r="4.8"/><circle cx="1437.9" cy="432.7" r="2.3"/><circle cx="904.9" cy="563.4" r="4.6"/><circle cx="1322.1" cy="476.9" r="3.3"/><circle cx="878.5" cy="388.2" r="4.2"/><circle cx="1465.9" cy="574.3" r="3.5"/><circle cx="876.4" cy="585.8" r="3.1"/><circle cx="1412.5" cy="379" r="3"/><circle cx="981.5" cy="301.7" r="4.5"/><circle cx="1446.4" cy="343.3" r="3.2"/><circle cx="1134.8" cy="615.7" r="3.5"/><circle cx="1135.7" cy="686.5" r="2.3"/><circle cx="1458.1" cy="446.6" r="4.2"/><circle cx="1320.3" cy="308.7" r="2.8"/><circle cx="1478.5" cy="338.4" r="3.9"/><circle cx="1535.2" cy="370.3" r="4.7"/><circle cx="1587.1" cy="495.8" r="3.7"/><circle cx="1507.5" cy="678.9" r="3.4"/><circle cx="1244.5" cy="689.9" r="3.2"/><circle cx="1019.6" cy="564" r="3.7"/><circle cx="1281.9" cy="667.4" r="2.5"/><circle cx="1428.6" cy="409.6" r="3.2"/><circle cx="1493.6" cy="589.8" r="2.7"/><circle cx="1008.4" cy="474.2" r="4.1"/><circle cx="1456.4" cy="536.1" r="4.7"/><circle cx="909.2" cy="483.3" r="3.5"/><circle cx="1467.3" cy="342.2" r="5"/><circle cx="660.8" cy="559.8" r="5.2"/><circle cx="1470.6" cy="346.7" r="3"/><circle cx="1303.2" cy="580.8" r="2.7"/><circle cx="1429.6" cy="498.5" r="4.3"/><circle cx="1169" cy="449.4" r="4.4"/><circle cx="1202.6" cy="473.8" r="5"/><circle cx="695.1" cy="461.5" r="3"/><circle cx="1470.7" cy="674.3" r="3.4"/><circle cx="1506.5" cy="365" r="4.9"/><circle cx="963.9" cy="370.3" r="2.3"/><circle cx="1453" cy="672.7" r="5.1"/><circle cx="1165.7" cy="515.8" r="4.7"/><circle cx="1169.9" cy="521.4" r="4.3"/><circle cx="1542.4" cy="449.8" r="2.5"/><circle cx="1383.4" cy="506.4" r="5"/><circle cx="1229.7" cy="308.3" r="4.4"/><circle cx="1032.7" cy="669.5" r="5.1"/><circle cx="979.1" cy="445.1" r="3.8"/><circle cx="1348.7" cy="421.7" r="2.9"/><circle cx="701.6" cy="421.6" r="3.2"/><circle cx="1519.8" cy="453" r="3.6"/><circle cx="1570.7" cy="688" r="3.9"/><circle cx="1428.8" cy="651.9" r="3.8"/><circle cx="1306.2" cy="485.1" r="4"/><circle cx="1243.7" cy="545.9" r="2.7"/><circle cx="1578.7" cy="453.7" r="3.4"/><circle cx="1120.5" cy="615.6" r="4.9"/><circle cx="1356.8" cy="486.8" r="4.8"/><circle cx="896.6" cy="641.2" r="4.5"/><circle cx="1545.8" cy="412.8" r="3.1"/><circle cx="1252.5" cy="649.7" r="4.4"/><circle cx="1024.5" cy="489.6" r="3.7"/><circle cx="1231.9" cy="458.1" r="3.9"/><circle cx="1279.1" cy="335.6" r="4.7"/><circle cx="1445.7" cy="483.3" r="2.9"/><circle cx="1438.7" cy="559.6" r="3.4"/><circle cx="1556.9" cy="437.7" r="4.8"/><circle cx="1304.8" cy="492.3" r="4.8"/><circle cx="1041.9" cy="572" r="2.6"/><circle cx="1172.4" cy="599" r="4.1"/><circle cx="1396.7" cy="494.8" r="4.7"/><circle cx="692.9" cy="492.1" r="4.4"/><circle cx="1404.7" cy="509.6" r="3.3"/><circle cx="883.1" cy="677.6" r="5.1"/><circle cx="1166.5" cy="495.3" r="4"/><circle cx="955.1" cy="606.2" r="3.8"/><circle cx="1578.8" cy="438.4" r="2.9"/><circle cx="1024.1" cy="557.6" r="3.5"/><circle cx="1357" cy="628" r="4.5"/><circle cx="1339.8" cy="317" r="5.2"/><circle cx="1522.2" cy="674.7" r="3"/><circle cx="1472.2" cy="404.1" r="2.8"/><circle cx="1029.1" cy="338.8" r="3.6"/><circle cx="1324" cy="538.9" r="2.4"/><circle cx="1347" cy="469" r="4.1"/><circle cx="1552" cy="375.9" r="3.3"/><circle cx="1150.1" cy="596.9" r="3.3"/><circle cx="1400.6" cy="452.3" r="4.6"/><circle cx="838.9" cy="519.9" r="4.1"/><circle cx="1383" cy="490.1" r="3"/><circle cx="1166.6" cy="361.3" r="3.9"/><circle cx="1065.1" cy="397.3" r="5.1"/><circle cx="1519.1" cy="360.7" r="3.7"/><circle cx="1150.1" cy="654.5" r="4"/><circle cx="1321.8" cy="616.3" r="2.2"/><circle cx="1414" cy="368.2" r="5.1"/><circle cx="1429.3" cy="636.3" r="3.3"/><circle cx="1452.9" cy="460.9" r="3.6"/><circle cx="1558.5" cy="645.2" r="2.8"/><circle cx="1199.6" cy="554.1" r="4.2"/><circle cx="1319.2" cy="390.5" r="3.8"/><circle cx="1339" cy="433.8" r="2.3"/><circle cx="1516.5" cy="510.1" r="2.6"/><circle cx="1512.7" cy="469" r="3.2"/><circle cx="1282.7" cy="380.9" r="3.4"/><circle cx="1576.4" cy="527.9" r="3.4"/><circle cx="1030.4" cy="608" r="3.6"/><circle cx="1112.1" cy="515.2" r="3.9"/><circle cx="1552" cy="342.3" r="5"/><circle cx="1587" cy="568" r="5.2"/><circle cx="1208.7" cy="470" r="5.2"/><circle cx="1434.4" cy="323.2" r="3.4"/><circle cx="1454.6" cy="615.3" r="4.1"/><circle cx="1287" cy="625.3" r="3.9"/><circle cx="1240.9" cy="674" r="3.6"/><circle cx="1226" cy="313.1" r="3.4"/><circle cx="1261.6" cy="659.6" r="4.9"/><circle cx="1571.5" cy="624.2" r="3.6"/><circle cx="1426.4" cy="639.1" r="2.7"/><circle cx="1058" cy="619.3" r="4.3"/><circle cx="1398.6" cy="671.3" r="3.4"/><circle cx="1294.4" cy="571.8" r="4.5"/><circle cx="1120.6" cy="369.9" r="3.7"/><circle cx="709.2" cy="424.8" r="4.1"/><circle cx="828.8" cy="622.3" r="3.7"/><circle cx="1488.6" cy="506.7" r="4.6"/><circle cx="708.3" cy="320.6" r="4.3"/><circle cx="1192.4" cy="446" r="3.8"/><circle cx="1024.8" cy="340.4" r="5"/></g>
+
+  <!-- 국정조사 결과보고서 -->
+  <g transform="translate(168 452) rotate(-7)">
+    <rect x="34" y="30" width="400" height="540" fill="#12191B" opacity=".2"/>
+    <rect x="14" y="-12" width="400" height="540" fill="#C4CBCE" transform="rotate(5 200 260)"/>
+    <rect width="400" height="540" fill="#FFFFFF"/>
+    <rect x="40" y="44" width="210" height="24" fill="#0E5A5F"/>
+    <rect x="40" y="76" width="120" height="8" fill="#58BFC5"/>
+    <rect x="40" y="104" width="320" height="10" fill="#C4CBCE"/>
+    <rect x="40" y="130" width="300" height="10" fill="#C4CBCE"/>
+    <rect x="40" y="156" width="320" height="10" fill="#C4CBCE"/>
+    <rect x="40" y="182" width="250" height="10" fill="#C4CBCE"/>
+    <rect x="40" y="208" width="320" height="10" fill="#C4CBCE"/>
+    <rect x="40" y="234" width="180" height="10" fill="#C4CBCE"/>
+    <!-- 시간표: 화산재가 들어온 뒤 명령이 내려지기까지 -->
+    <rect x="232" y="276" width="76" height="60" fill="#8C837E" opacity=".35"/>
+    <path d="M40 306H360" stroke="#12191B" stroke-width="4"/>
+    <circle cx="48" cy="306" r="9" fill="#C0504D"/>
+    <circle cx="112" cy="306" r="8" fill="#58BFC5"/>
+    <circle cx="172" cy="306" r="8" fill="#58BFC5"/>
+    <circle cx="232" cy="306" r="9" fill="#8C837E"/>
+    <circle cx="308" cy="306" r="10" fill="#0E5A5F"/>
+    <rect x="40" y="362" width="320" height="10" fill="#C4CBCE"/>
+    <rect x="40" y="388" width="280" height="10" fill="#C4CBCE"/>
+    <rect x="40" y="414" width="320" height="10" fill="#C4CBCE"/>
+  </g>
+</svg>

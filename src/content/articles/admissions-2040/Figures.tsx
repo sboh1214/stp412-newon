@@ -3,7 +3,7 @@
 import { useState } from "react";
 import type { Block } from "@/lib/types";
 import type { Size } from "@/lib/useElementSize";
-import { Chain, HBars, VTimeline, type ChainNode } from "@/components/charts/primitives";
+import { ArrowDef, Chain, HBars, VTimeline, WrapText, type ChainNode } from "@/components/charts/primitives";
 import { Scrolly, type ScrollyFigure } from "@/components/scrolly/Scrolly";
 import styles from "./figures.module.css";
 
@@ -285,19 +285,60 @@ function Matrix({ size, hot }: { size: Size; hot: number[] }) {
 }
 
 /**
- * 흐름도. 공용 Chain 은 폭 520px 부터 상자를 가로로 놓는데, 스크롤리 그림 칸(540~580px)에서는
- * 상자가 너무 좁아 긴 라벨이 테두리에 닿는다. 720px 미만이면 가운데 480px 폭만 써서 세로로 놓는다.
+ * 흐름도. 공용 Chain 을 그림 칸 폭에 맞춰 쓴다.
+ * - 720px 이상: Chain 그대로(가로).
+ * - 520~720px(데스크톱 스크롤리 그림 칸): Chain 은 520px 부터 상자를 가로로 놓는데 이 폭에서는 상자가 너무 좁아
+ *   긴 라벨이 테두리에 닿는다. 가운데 480px 폭만 써서 세로로 놓는다.
+ * - 520px 미만(모바일): 그림 칸 높이가 230~260px 로 낮아 Chain 의 세로 배치로는 마지막 상자와 아래 설명 글이 겹친다.
+ *   설명 글 자리를 먼저 떼어 두고 남은 높이에 상자를 세로로 놓는다.
  */
 function FlowChain({ size, nodes, footer }: { size: Size; nodes: ChainNode[]; footer: string }) {
-  if (size.width >= 520 && size.width < 720) {
+  const { width: W, height: H } = size;
+  if (W >= 720) return <Chain size={size} nodes={nodes} footer={footer} />;
+  if (W >= 520) {
     const width = 480;
     return (
-      <g transform={`translate(${(size.width - width) / 2} 0)`}>
-        <Chain size={{ width, height: size.height }} nodes={nodes} footer={footer} />
+      <g transform={`translate(${(W - width) / 2} 0)`}>
+        <Chain size={{ width, height: H }} nodes={nodes} footer={footer} />
       </g>
     );
   }
-  return <Chain size={size} nodes={nodes} footer={footer} />;
+  const n = nodes.length;
+  const avail = H - 26; // 아래 설명 글 한 줄 자리
+  const bw = Math.min(260, W * 0.8);
+  const bh = Math.min(46, (avail - 2 - 14 * (n - 1)) / n);
+  const gap = (avail - 2 - bh * n) / (n - 1);
+  const x = W / 2 - bw / 2;
+  return (
+    <>
+      <ArrowDef />
+      {nodes.map((b, i) => {
+        const y = 1 + i * (bh + gap);
+        return (
+          <g key={b.label}>
+            <rect
+              data-tip={b.tip}
+              x={x}
+              y={y}
+              width={bw}
+              height={bh}
+              rx={6}
+              fill={b.hot ? "var(--teal)" : "var(--bg)"}
+              stroke={b.hot ? "var(--teal)" : "var(--soft)"}
+              strokeWidth={1.5}
+            />
+            <WrapText cx={W / 2} cy={y + bh / 2} text={b.label} width={bw - 16} fill={b.hot ? "var(--on-teal)" : "var(--ink)"} />
+            {i < n - 1 ? (
+              <line x1={W / 2} y1={y + bh + 2} x2={W / 2} y2={y + bh + gap - 3} stroke="var(--soft)" strokeWidth={1.5} markerEnd="url(#nw-arrow)" />
+            ) : null}
+          </g>
+        );
+      })}
+      <text x={W / 2} y={H - 6} textAnchor="middle" fontSize={13} fill="var(--soft)">
+        {footer}
+      </text>
+    </>
+  );
 }
 
 function Consult(size: Size) {

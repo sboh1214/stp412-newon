@@ -1,0 +1,1052 @@
+/*
+ * 그래픽으로 재현한 세 장면의 그림 스타일.
+ * 지면 토큰 밖의 색은 두 가지만 쓴다: 밤하늘(--night)과 태양빛(--flare).
+ * 움직임은 모두 CSS 애니메이션·전환이고, 멈췄을 때(동작 줄이기)에도 뜻이 통하는 자리에 그림이 놓이게
+ * 기본값을 정한다.
+ */
+
+.scene {
+  --night: #0b1d24;
+  --flare: #f3b54a;
+  --alert: color-mix(in srgb, var(--warn) 48%, white);
+
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(1.05);
+  transition:
+    opacity 0.6s ease,
+    transform 0.8s ease,
+    visibility 0s linear 0.6s;
+  font-family: var(--font-sans);
+}
+
+.scene[data-active="true"] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 0.6s ease,
+    transform 0.8s ease,
+    visibility 0s;
+}
+
+/* 보이지 않는 장면은 움직임을 쉬게 한다 */
+.scene[data-active="false"] * {
+  animation-play-state: paused !important;
+}
+
+.scene text {
+  user-select: none;
+}
+
+/* 시각에 따른 하늘과 거리의 빛: 06:42 는 해 뜨기 전, 출근 시간대는 아침, 15:40 은 낮 */
+.scene[data-moment="before"],
+.scene[data-moment="onset"] {
+  --sky: color-mix(in srgb, var(--night) 82%, var(--teal));
+  --glow-o: 0.34;
+  --glow-c: var(--flare);
+  --bld-far: color-mix(in srgb, var(--night) 72%, var(--teal));
+  --bld-near: color-mix(in srgb, var(--night) 93%, var(--teal));
+  --win: color-mix(in srgb, var(--night) 68%, var(--teal));
+  --win-lit: color-mix(in srgb, var(--flare) 72%, white);
+  --star-o: 0.7;
+  --lamp-o: 1;
+  --lamp-head: color-mix(in srgb, var(--flare) 60%, white);
+  --asphalt: color-mix(in srgb, var(--ink) 90%, var(--soft));
+  --walk: color-mix(in srgb, var(--ink) 58%, var(--soft));
+}
+
+.scene[data-moment="rush"] {
+  --sky: color-mix(in srgb, var(--teal) 30%, white);
+  --glow-o: 0.5;
+  --glow-c: var(--flare);
+  --bld-far: color-mix(in srgb, var(--deep) 32%, white);
+  --bld-near: color-mix(in srgb, var(--deep) 72%, white);
+  --win: color-mix(in srgb, var(--wash) 74%, var(--deep));
+  --win-lit: color-mix(in srgb, var(--wash) 92%, var(--deep));
+  --star-o: 0;
+  --lamp-o: 0;
+  --lamp-head: var(--mute);
+  --asphalt: color-mix(in srgb, var(--ink) 64%, var(--soft));
+  --walk: color-mix(in srgb, var(--soft) 45%, var(--mute));
+}
+
+.scene[data-moment="restore"] {
+  --sky: color-mix(in srgb, var(--teal) 50%, white);
+  --glow-o: 0.7;
+  --glow-c: var(--bg);
+  --bld-far: color-mix(in srgb, var(--deep) 32%, white);
+  --bld-near: color-mix(in srgb, var(--deep) 72%, white);
+  --win: color-mix(in srgb, var(--wash) 74%, var(--deep));
+  --win-lit: color-mix(in srgb, var(--wash) 92%, var(--deep));
+  --star-o: 0;
+  --lamp-o: 0;
+  --lamp-head: var(--mute);
+  --asphalt: color-mix(in srgb, var(--ink) 64%, var(--soft));
+  --walk: color-mix(in srgb, var(--soft) 45%, var(--mute));
+}
+
+/* 도로·집 안이 함께 쓰는 바깥 풍경 */
+.sky {
+  fill: var(--sky);
+  transition: fill 0.9s ease;
+}
+
+.glowTop {
+  stop-color: var(--glow-c);
+  stop-opacity: 0;
+}
+
+.glowBottom {
+  stop-color: var(--glow-c);
+  stop-opacity: var(--glow-o);
+}
+
+.dawnStar {
+  fill: var(--bg);
+  opacity: var(--star-o);
+  transition: opacity 0.9s ease;
+}
+
+.farBuilding {
+  fill: var(--bld-far);
+  transition: fill 0.9s ease;
+}
+
+.nearBuilding {
+  fill: var(--bld-near);
+  transition: fill 0.9s ease;
+}
+
+.window {
+  fill: var(--win);
+  transition: fill 0.9s ease;
+}
+
+.windowLit {
+  fill: var(--win-lit);
+  transition: fill 0.9s ease;
+}
+
+/* ------------------------------------------------------------------ 궤도 */
+
+.space {
+  fill: var(--night);
+}
+
+.star {
+  fill: var(--bg);
+  opacity: 0.5;
+}
+
+.starTwinkle {
+  fill: var(--bg);
+  opacity: 0.8;
+  animation: twinkle 3.4s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+.sunHalo3,
+.sunHalo2,
+.sunHalo1 {
+  fill: var(--flare);
+  transition: opacity 0.9s ease;
+}
+
+.sunHalo3 {
+  opacity: 0.05;
+}
+
+.sunHalo2 {
+  opacity: 0.09;
+}
+
+.sunHalo1 {
+  opacity: 0.2;
+}
+
+.sunCore {
+  fill: color-mix(in srgb, var(--flare) 62%, white);
+}
+
+.orbit[data-moment="onset"] .sunHalo3,
+.orbit[data-moment="rush"] .sunHalo3 {
+  opacity: 0.11;
+}
+
+.orbit[data-moment="onset"] .sunHalo2,
+.orbit[data-moment="rush"] .sunHalo2 {
+  opacity: 0.18;
+}
+
+.orbit[data-moment="onset"] .sunHalo1,
+.orbit[data-moment="rush"] .sunHalo1 {
+  opacity: 0.34;
+}
+
+.orbit[data-moment="onset"] .sun,
+.orbit[data-moment="rush"] .sun {
+  animation: sunPulse 2.6s ease-in-out infinite alternate;
+}
+
+@keyframes sunPulse {
+  from {
+    opacity: 0.82;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.air3 {
+  fill: var(--teal);
+  opacity: 0.07;
+}
+
+.air2 {
+  fill: var(--teal);
+  opacity: 0.16;
+}
+
+.earth {
+  fill: color-mix(in srgb, var(--deep) 70%, var(--night));
+}
+
+.air1 {
+  fill: none;
+  stroke: var(--teal);
+  stroke-width: 3;
+  opacity: 0.75;
+}
+
+.lat {
+  fill: none;
+  stroke: var(--teal);
+  stroke-width: 1.5;
+  opacity: 0.14;
+}
+
+.land {
+  fill: color-mix(in srgb, var(--teal) 34%, var(--deep));
+  opacity: 0.6;
+}
+
+.cityLight {
+  fill: var(--flare);
+  opacity: 0.85;
+}
+
+.groundBase {
+  fill: var(--mute);
+}
+
+.groundDish {
+  fill: none;
+  stroke: var(--bg);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+.groundPulse {
+  fill: none;
+  stroke: var(--teal);
+  stroke-width: 2;
+  opacity: 0.6;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ping 1.8s ease-out infinite;
+}
+
+@keyframes ping {
+  from {
+    transform: scale(0.5);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+.orbit[data-moment="onset"] .groundPulse,
+.orbit[data-moment="rush"] .groundPulse {
+  animation: none;
+  opacity: 0;
+}
+
+.links {
+  transition: opacity 0.7s ease;
+}
+
+.orbit[data-moment="onset"] .links,
+.orbit[data-moment="rush"] .links {
+  opacity: 0;
+}
+
+.link,
+.linkThin,
+.beamDown,
+.linkKept {
+  fill: none;
+  stroke: var(--teal);
+  stroke-linecap: round;
+  animation: flow 1.1s linear infinite;
+}
+
+.link {
+  stroke-width: 2.4;
+  stroke-dasharray: 3 9;
+}
+
+.linkThin,
+.linkKept {
+  stroke-width: 1.6;
+  stroke-dasharray: 2 10;
+  opacity: 0.6;
+}
+
+.beamDown {
+  stroke-width: 2.2;
+  stroke-dasharray: 5 7;
+  opacity: 0.85;
+}
+
+@keyframes flow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.truss {
+  stroke: var(--mute);
+  stroke-width: 3;
+}
+
+.panel {
+  fill: color-mix(in srgb, var(--deep) 62%, var(--night));
+  stroke: color-mix(in srgb, var(--teal) 70%, var(--night));
+  stroke-width: 1;
+}
+
+.panelGrid {
+  fill: none;
+  stroke: color-mix(in srgb, var(--teal) 55%, var(--night));
+  stroke-width: 0.8;
+}
+
+.satBody {
+  fill: color-mix(in srgb, var(--wash) 80%, var(--mute));
+  stroke: var(--night);
+  stroke-width: 1;
+}
+
+.slot {
+  fill: color-mix(in srgb, var(--night) 70%, var(--mute));
+}
+
+.antenna {
+  fill: none;
+  stroke: var(--mute);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.led {
+  fill: var(--teal);
+  transition: fill 0.5s ease;
+  animation: ledBlink 1.5s ease-in-out infinite;
+}
+
+@keyframes ledBlink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* 장애: 데이터센터와 일부 통신 위성의 표시등이 꺼진다 */
+.orbit[data-moment="onset"] .led,
+.orbit[data-moment="rush"] .led {
+  fill: var(--warn);
+  animation: none;
+}
+
+.orbit[data-moment="onset"] .commKeeps .led,
+.orbit[data-moment="rush"] .commKeeps .led {
+  fill: var(--teal);
+  animation: ledBlink 1.5s ease-in-out infinite;
+}
+
+.commStops {
+  transition: opacity 0.6s ease;
+}
+
+.orbit[data-moment="onset"] .commStops,
+.orbit[data-moment="rush"] .commStops {
+  opacity: 0.6;
+}
+
+.tint {
+  fill: var(--flare);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.9s ease;
+}
+
+.orbit[data-moment="onset"] .tint {
+  opacity: 0.1;
+}
+
+.orbit[data-moment="rush"] .tint {
+  opacity: 0.06;
+}
+
+/* 태양에서 퍼져 나가는 폭풍의 앞머리 */
+.front {
+  fill: none;
+  stroke: var(--flare);
+  stroke-width: 9;
+  opacity: 0;
+  transform-box: view-box;
+  transform-origin: -24px 150px;
+}
+
+.orbit[data-moment="onset"] .front {
+  animation: frontSweep 3.8s ease-out infinite;
+}
+
+@keyframes frontSweep {
+  0% {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(4.3);
+    opacity: 0;
+  }
+}
+
+.storm {
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+
+.orbit[data-moment="onset"] .storm {
+  opacity: 1;
+}
+
+.orbit[data-moment="rush"] .storm {
+  opacity: 0.5;
+}
+
+.streak {
+  stroke: color-mix(in srgb, var(--flare) 78%, white);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  opacity: 0.8;
+  animation-name: streakFly;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.orbit[data-moment="before"] .streak,
+.orbit[data-moment="restore"] .streak {
+  animation-play-state: paused;
+}
+
+@keyframes streakFly {
+  0% {
+    transform: translate(-150px, -37px);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.95;
+  }
+  82% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate(170px, 42px);
+    opacity: 0;
+  }
+}
+
+.label,
+.labelAlert {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  paint-order: stroke;
+  stroke: var(--night);
+  stroke-width: 6px;
+  stroke-linejoin: round;
+}
+
+.label {
+  fill: var(--bg);
+}
+
+.labelAlert {
+  fill: var(--alert);
+}
+
+/* --------------------------------------------------------------- 도심 도로 */
+
+.lampGlow {
+  opacity: var(--lamp-o);
+  transition: opacity 0.9s ease;
+}
+
+.lampGlowIn {
+  stop-color: var(--flare);
+  stop-opacity: 0.42;
+}
+
+.lampGlowOut {
+  stop-color: var(--flare);
+  stop-opacity: 0;
+}
+
+.lampPole {
+  fill: none;
+  stroke: color-mix(in srgb, var(--ink) 70%, var(--soft));
+  stroke-width: 4;
+}
+
+.lampHead {
+  fill: var(--lamp-head);
+  transition: fill 0.9s ease;
+}
+
+.signPole {
+  fill: color-mix(in srgb, var(--ink) 70%, var(--soft));
+}
+
+.signMast {
+  stroke: color-mix(in srgb, var(--ink) 70%, var(--soft));
+  stroke-width: 3;
+}
+
+.signBoard {
+  fill: var(--night);
+  stroke: color-mix(in srgb, var(--bg) 30%, var(--night));
+  stroke-width: 2;
+}
+
+.signDot {
+  fill: var(--teal);
+  transition: fill 0.4s ease;
+}
+
+.wave {
+  fill: none;
+  stroke: var(--teal);
+  stroke-width: 3;
+  stroke-linecap: round;
+  animation: wavePing 1.4s ease-in-out infinite;
+}
+
+@keyframes wavePing {
+  0%,
+  100% {
+    opacity: 0.15;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.road[data-moment="onset"] .signDot,
+.road[data-moment="rush"] .signDot {
+  fill: var(--warn);
+}
+
+.road[data-moment="onset"] .wave,
+.road[data-moment="rush"] .wave {
+  animation: none;
+  opacity: 0;
+}
+
+.signSmall {
+  fill: var(--mute);
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.signState,
+.signStateAlert {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.signState {
+  fill: var(--bg);
+}
+
+.signStateAlert {
+  fill: var(--alert);
+}
+
+.sidewalk {
+  fill: var(--walk);
+  transition: fill 0.9s ease;
+}
+
+.curb {
+  fill: var(--mute);
+}
+
+.asphalt {
+  fill: var(--asphalt);
+  transition: fill 0.9s ease;
+}
+
+.laneDash {
+  stroke: var(--bg);
+  stroke-width: 3;
+  stroke-dasharray: 28 24;
+  opacity: 0.7;
+}
+
+.laneSolid {
+  stroke: var(--bg);
+  stroke-width: 3;
+  opacity: 0.8;
+}
+
+.shoulderLabel {
+  fill: var(--bg);
+  font-size: 20px;
+  font-weight: 700;
+  opacity: 0.55;
+}
+
+/* 차량 */
+.carBody {
+  stroke: color-mix(in srgb, var(--ink) 55%, transparent);
+  stroke-width: 1.2;
+}
+
+.glass {
+  fill: color-mix(in srgb, var(--night) 72%, var(--teal));
+}
+
+.sensorBase {
+  fill: var(--soft);
+}
+
+.sensor {
+  fill: var(--teal);
+  animation: ledBlink 1.5s ease-in-out infinite;
+}
+
+.headLamp {
+  fill: color-mix(in srgb, var(--flare) 45%, white);
+}
+
+.tailLamp {
+  fill: var(--warn);
+}
+
+.headBeam {
+  fill: var(--flare);
+  opacity: calc(var(--lamp-o) * 0.2);
+  transition: opacity 0.9s ease;
+}
+
+.wheel {
+  fill: var(--ink);
+}
+
+.hub {
+  fill: var(--mute);
+}
+
+.hazard {
+  fill: var(--flare);
+  opacity: 0;
+}
+
+.carTag {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.carTag rect {
+  fill: var(--night);
+  stroke: var(--alert);
+  stroke-width: 2;
+}
+
+.carTag text {
+  fill: var(--bg);
+  font-size: 24px;
+  font-weight: 700;
+}
+
+/* 그대로 달리는 차량(먼 차로) */
+.freeCar {
+  transform: translate(var(--lx), 416px) scale(0.9);
+  animation: driveFar 9s linear var(--d) infinite;
+}
+
+@keyframes driveFar {
+  from {
+    transform: translate(-180px, 416px) scale(0.9);
+  }
+  to {
+    transform: translate(1000px, 416px) scale(0.9);
+  }
+}
+
+/* 관제망과 연결된 차량. 바깥 묶음: 차로(470) ↔ 갓길(530). 안쪽 묶음: 앞뒤 움직임. */
+.linkedCar {
+  transform: translateY(470px);
+}
+
+.carX {
+  transform: translateX(var(--lx));
+}
+
+.road[data-moment="before"] .carX {
+  animation: drive 7s linear var(--d1) infinite;
+}
+
+@keyframes drive {
+  from {
+    transform: translateX(-180px);
+  }
+  to {
+    transform: translateX(1000px);
+  }
+}
+
+/* 06:42 갓길로 물러나 멈춘다 */
+.road[data-moment="onset"] .linkedCar {
+  transform: translateY(530px);
+  transition: transform 1.5s cubic-bezier(0.45, 0, 0.3, 1) var(--in);
+}
+
+.road[data-moment="onset"] .carX {
+  transform: translateX(var(--px));
+  animation: stopAt 1.7s cubic-bezier(0.2, 0.7, 0.3, 1) var(--in) both;
+}
+
+@keyframes stopAt {
+  0% {
+    transform: translateX(calc(var(--px) - 300px));
+    opacity: 0;
+  }
+  14% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(var(--px));
+    opacity: 1;
+  }
+}
+
+.road[data-moment="onset"] .hazard {
+  opacity: 0.9;
+  animation: hazardBlink 1s steps(1, end) calc(var(--in) + 1.2s) infinite backwards;
+}
+
+.road[data-moment="onset"] .carTag {
+  opacity: 1;
+  transition: opacity 0.4s ease calc(var(--in) + 1.5s);
+}
+
+/* 출근 시간대: 멈춰 선 그대로 */
+.road[data-moment="rush"] .linkedCar {
+  transform: translateY(530px);
+}
+
+.road[data-moment="rush"] .carX {
+  transform: translateX(var(--px));
+}
+
+.road[data-moment="rush"] .hazard {
+  opacity: 0.9;
+  animation: hazardBlink 1s steps(1, end) infinite;
+}
+
+.road[data-moment="rush"] .carTag {
+  opacity: 1;
+}
+
+@keyframes hazardBlink {
+  0% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+.road[data-moment="onset"] .linkedCar .sensor,
+.road[data-moment="rush"] .linkedCar .sensor {
+  fill: var(--warn);
+  animation: none;
+}
+
+/* 15:40 다시 움직인다: 차로로 나와 떠난 뒤, 평소처럼 달리는 흐름으로 이어진다 */
+.road[data-moment="restore"] .linkedCar {
+  transition: transform 1.2s cubic-bezier(0.45, 0, 0.3, 1) var(--out);
+}
+
+.road[data-moment="restore"] .carX {
+  animation:
+    leave var(--od) cubic-bezier(0.5, 0, 0.9, 0.7) var(--out) both,
+    drive 7s linear var(--d2) infinite;
+}
+
+@keyframes leave {
+  from {
+    transform: translateX(var(--px));
+  }
+  to {
+    transform: translateX(1000px);
+  }
+}
+
+/* ------------------------------------------------------------------ 집 안 */
+
+.wall {
+  fill: color-mix(in srgb, var(--wash) 62%, var(--card));
+}
+
+.floor {
+  fill: color-mix(in srgb, var(--mute) 62%, var(--bg));
+}
+
+.baseboard {
+  stroke: var(--bg);
+  stroke-width: 7;
+}
+
+.rug {
+  fill: color-mix(in srgb, var(--teal) 32%, var(--bg));
+}
+
+.mullion {
+  fill: none;
+  stroke: color-mix(in srgb, var(--deep) 50%, var(--soft));
+  stroke-width: 6;
+}
+
+.windowFrame {
+  fill: none;
+  stroke: color-mix(in srgb, var(--deep) 50%, var(--soft));
+  stroke-width: 10;
+}
+
+.sill {
+  fill: color-mix(in srgb, var(--deep) 50%, var(--soft));
+}
+
+.screen {
+  fill: var(--night);
+  stroke: color-mix(in srgb, var(--ink) 60%, var(--soft));
+  stroke-width: 4;
+}
+
+.assistantDot {
+  fill: var(--teal);
+  transition: fill 0.4s ease;
+  animation: ledBlink 1.8s ease-in-out infinite;
+}
+
+.home[data-moment="onset"] .assistantDot,
+.home[data-moment="rush"] .assistantDot {
+  fill: var(--alert);
+  animation: none;
+}
+
+.screenTitle {
+  fill: var(--bg);
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.screenAlert {
+  fill: var(--alert);
+  font-size: 46px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.screenSub {
+  fill: var(--mute);
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.screenReply {
+  fill: var(--bg);
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.waveBar {
+  fill: var(--teal);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: barBeat 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes barBeat {
+  from {
+    transform: scaleY(0.35);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+.cabinet {
+  fill: color-mix(in srgb, var(--amber) 34%, var(--bg));
+}
+
+.cabinetLeg {
+  fill: color-mix(in srgb, var(--amber) 60%, var(--ink));
+}
+
+.cabinetLine {
+  fill: none;
+  stroke: color-mix(in srgb, var(--amber) 62%, var(--bg));
+  stroke-width: 2;
+}
+
+.cabinetKnob {
+  fill: none;
+  stroke: color-mix(in srgb, var(--amber) 70%, var(--ink));
+  stroke-width: 3.5;
+  stroke-linecap: round;
+}
+
+.shadow {
+  fill: var(--ink);
+  opacity: 0.14;
+}
+
+.hub2 {
+  fill: var(--ink);
+}
+
+.hubRing {
+  fill: none;
+  stroke: var(--teal);
+  stroke-width: 3;
+  transition: stroke 0.4s ease;
+  animation: ledBlink 1.8s ease-in-out infinite;
+}
+
+.home[data-moment="onset"] .hubRing,
+.home[data-moment="rush"] .hubRing {
+  stroke: var(--alert);
+  animation: none;
+}
+
+.bookA {
+  fill: var(--deep);
+}
+
+.bookB {
+  fill: var(--teal);
+}
+
+.leafA {
+  fill: color-mix(in srgb, var(--deep) 82%, var(--teal));
+}
+
+.leafB {
+  fill: color-mix(in srgb, var(--deep) 45%, var(--teal));
+}
+
+.pot {
+  fill: color-mix(in srgb, var(--warn) 52%, var(--bg));
+}
+
+.personBody {
+  fill: color-mix(in srgb, var(--deep) 78%, var(--ink));
+}
+
+.personNeck,
+.personHead {
+  fill: color-mix(in srgb, var(--ink) 90%, var(--deep));
+}
+
+.bubble path {
+  fill: var(--bg);
+  stroke: var(--mute);
+  stroke-width: 2;
+}
+
+.bubble text {
+  fill: var(--ink);
+  font-size: 24px;
+  font-weight: 600;
+}
+
+/* 좁은 화면: 그림이 작아지는 만큼 장면 속 글자를 키운다 */
+@media (max-width: 600px) {
+  .label,
+  .labelAlert {
+    font-size: 31px;
+    stroke-width: 8px;
+  }
+
+  .signSmall {
+    font-size: 22px;
+  }
+
+  .signState,
+  .signStateAlert {
+    font-size: 30px;
+  }
+
+  .shoulderLabel {
+    font-size: 26px;
+  }
+
+  .carTag text {
+    font-size: 27px;
+  }
+
+  .screenTitle {
+    font-size: 27px;
+  }
+
+  .screenSub {
+    font-size: 25px;
+  }
+
+  .screenReply {
+    font-size: 30px;
+  }
+
+  .bubble text {
+    font-size: 27px;
+  }
+}

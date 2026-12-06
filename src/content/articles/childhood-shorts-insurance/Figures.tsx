@@ -60,7 +60,7 @@ const JOURNEY: JourneyStep[] = [
   },
   {
     title: "수집",
-    when: "시점 확인 안 됨",
+    when: "2025~2040년 사이",
     from: 2025,
     to: 2040,
     unknown: true,

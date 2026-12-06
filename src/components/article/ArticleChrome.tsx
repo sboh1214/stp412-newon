@@ -51,7 +51,7 @@ export function ArticleChrome({ meta, body, children }: { meta: ArticleMeta; bod
         {children}
         <Apparatus body={body} />
         <div className={styles.ad}>
-          <AdSlot slot="article" />
+          <AdSlot slot="article" pageKey={meta.slug} />
         </div>
         <RelatedList ids={meta.related} />
       </div>

@@ -267,9 +267,19 @@ const STOPWORDS = new Set([
   "좀", "그", "이", "저", "것", "거", "수", "등", "및", "또", "더", "그리고", "그런데", "혹시", "요즘", "이번",
   "맞아", "맞나요", "맞지", "맞죠", "사실", "사실이야", "진짜", "정말", "팩트체크", "팩트", "체크", "사서", "사서님",
   "뜻", "의미", "정리해", "정리해줘", "요약", "요약해", "요약해줘", "하는", "하다", "이다", "인", "인지", "일까",
+  "였다", "이었다", "했다", "됐다", "한다", "된다", "있다", "없다", "였어", "이야", "이래", "이상", "이하", "정도", "동안",
 ]);
 
+/** '하다·되다' 꼴 서술어의 어미(긴 것부터). "분화했어" → "분화" */
+const VERB_ENDINGS = [
+  "했었어요", "했습니다", "됐습니다", "했어요", "했나요", "됐어요", "됐나요", "하나요", "했어", "했나", "했니", "했지",
+  "했다", "됐어", "됐나", "됐니", "됐다", "한다", "된다", "하니", "해요", "돼요",
+];
+
 function stripParticle(word: string): string {
+  for (const e of VERB_ENDINGS) {
+    if (word.length - e.length >= 2 && word.endsWith(e)) return word.slice(0, -e.length);
+  }
   for (const p of PARTICLES) {
     if (word.length - p.length >= 2 && word.endsWith(p)) return word.slice(0, -p.length);
   }
@@ -357,6 +367,15 @@ function keywordScore(an: Analysis, doc: Doc): number {
     if (an.stems.some((s) => s.length >= 2 && k.includes(s))) best = 0.5;
   }
   return best;
+}
+
+/** 질문의 낱말 가운데 이 기사의 키워드가 덮는 글자 비율(0~1) */
+function keywordShare(an: Analysis, doc: Doc): number {
+  const asked = an.stems.join("").length;
+  if (asked === 0) return 0;
+  let longest = 0;
+  for (const k of doc.keywords) if (k.length > longest && an.compact.includes(k)) longest = k.length;
+  return Math.min(1, longest / asked);
 }
 
 /* ───────────────────────── 수(숫자+단위) ───────────────────────── */
@@ -489,6 +508,16 @@ function relate(claim: number, paper: number, unit: string): "exact" | "rounded"
 
 /* ───────────────────────── 기사 추천 ───────────────────────── */
 
+/** 두 문장이 거의 같은가: 짧은 쪽의 글자 바이그램 대부분이 긴 쪽에 들어 있으면 같은 문장으로 본다. */
+function similar(a: string, b: string): boolean {
+  const [short, long] = a.length <= b.length ? [a, b] : [b, a];
+  if (long.includes(short)) return true;
+  if (short.length < 4) return false;
+  let hit = 0;
+  for (let i = 0; i < short.length - 1; i += 1) if (long.includes(short.slice(i, i + 2))) hit += 1;
+  return hit / (short.length - 1) >= 0.8;
+}
+
 const KIND_RANK: Record<UnitKind, number> = { title: 0, lead: 1, body: 2, heading: 3 };
 
 /** "몇 명", "얼마" 같은 물음에서 독자가 알고 싶어 하는 단위 */
@@ -498,6 +527,7 @@ function askedUnits(text: string): string[] {
   if (m) units.push(UNIT_ALIAS[m[1]] ?? m[1]);
   else if (/몇\s?사람/.test(text)) units.push("명");
   if (/얼마(?!나\s?(많|오래|자주))/.test(text)) units.push("원", "달러", "%", "명", "건");
+  if (/며칠/.test(text)) units.push("일");
   if (/언제/.test(text)) units.push("월", "일", "연도");
   if (/몇\s?(년|월|일)/.test(text) && !units.includes("연도")) units.push("연도");
   return units;
@@ -525,7 +555,11 @@ function josa(word: string, withFinal: string, withoutFinal: string): string {
 
 function search(text: string): SearchAnswer {
   const units = askedUnits(text);
-  const an = analyze(text.replace(/몇\s?[가-힣%]{1,4}/g, " ").replace(/얼마[가-힣]*/g, " "));
+  const an = analyze(
+    text
+      .replace(/몇\s?[가-힣%]{1,4}/g, " ")
+      .replace(/(얼마|며칠)[가-힣]*/g, " "),
+  );
   const terms = an.stems.filter((s) => s.length >= 2);
 
   if (an.features.length === 0) {
@@ -561,7 +595,10 @@ function search(text: string): SearchAnswer {
     const answers = units.length > 0 && quantitiesOf(unit).some((q) => units.includes(q.unit));
     if (answers) score += Math.min(1, cov + docCov[unit.doc]);
     // "~가 뭐야?"에는 그 말을 풀이하는 문장(○○은/는 …)을 앞세운다.
-    if (wantsDefinition && terms.some((t) => new RegExp(`^${t}(은|는|이란|란)`).test(unit.compact))) score += 0.3;
+    if (wantsDefinition) {
+      if (terms.some((t) => unit.compact.includes(`이른바${t}`))) score += 0.45;
+      else if (terms.some((t) => new RegExp(`^${t}(은|는|이란|란)`).test(unit.compact))) score += 0.3;
+    }
     byDoc[unit.doc].push({ unit, cov, score, answers });
   }
 
@@ -576,7 +613,8 @@ function search(text: string): SearchAnswer {
         list,
         score: list[0]?.score ?? 0,
         // 이 기사가 질문과 얼마나 맞는가: 문장·제목·키워드 가운데 가장 강한 근거
-        rel: Math.max(bestCov, docCov[i], kw[i] >= 1 ? 0.8 : 0),
+        // (키워드가 질문의 절반도 못 덮으면 — ‘우주 쓰레기’의 ‘우주’ — 키워드만으로 맞는 기사라 하지 않는다.)
+        rel: Math.max(bestCov, docCov[i], kw[i] >= 1 && keywordShare(an, doc) >= 0.5 ? 0.8 : 0),
       };
     })
     .filter((r) => r.score > 0)
@@ -600,24 +638,37 @@ function search(text: string): SearchAnswer {
   const floor = level === "found" ? 0.45 : 0.3;
   const chosen = ranked.filter((r) => r.rel >= floor && r.score >= 0.55 * top.score).slice(0, 3);
 
+  /** "몇 명?"에 답이 되는 수치. 발췌문에서 강조한다. */
+  const marks: string[] = [];
   const cards: Card[] = chosen.map(({ doc, list }) => {
     const excerpts: string[] = [];
+    const shown: string[] = [];
     if (!doc.pending) {
       const body = list.filter((s) => s.unit.kind !== "title" && (s.cov > 0 || s.answers));
       for (const s of body) {
         if (excerpts.length >= 2) break;
         if (excerpts.length === 1 && s.score < 0.7 * body[0].score) break;
+        // 요약과 본문에 같은 문장이 겹쳐 실린 경우 하나만 보여 준다.
+        if (shown.some((c) => similar(c, s.unit.compact))) continue;
+        shown.push(s.unit.compact);
         excerpts.push(s.unit.text);
+        if (s.answers) for (const q of quantitiesOf(s.unit)) if (units.includes(q.unit)) marks.push(q.raw);
       }
       if (excerpts.length === 0 && doc.fallback) excerpts.push(doc.fallback);
     }
     return { id: doc.id, title: doc.title, label: doc.label, href: doc.href, pending: doc.pending, excerpts };
   });
 
-  const topic = terms.length > 0 ? `‘${terms.slice(0, 3).join(" ")}’` : "말씀하신 내용";
+  // 조사는 따옴표 안 마지막 글자의 받침에 맞춘다(‘연금런’과, ‘달기지’와).
+  const foundText = chosen.map((r) => r.doc.head).join(" ") + compactOf(cards.flatMap((c) => c.excerpts).join(" "));
+  const words = terms
+    .filter((t) => foundText.includes(t))
+    .slice(0, 3)
+    .join(" ");
+  const topic = words ? `‘${words}’${josa(words, "과", "와").slice(words.length)}` : "말씀하신 내용과";
   const lead =
     level === "found"
-      ? `${josa(topic, "과", "와")} 맞는 기사를 지면에서 ${cards.length}건 찾았어요. 근거가 된 문장을 함께 보여 드릴게요.`
+      ? `${topic} 맞는 기사를 지면에서 ${cards.length}건 찾았어요. 근거가 된 문장을 함께 보여 드릴게요.`
       : "꼭 맞는 기사는 지면에서 찾지 못했어요. 가장 가까운 기사를 권해 드릴게요.";
   const first = cards[0];
   const say = `${lead} ${first.title}. ${first.pending ? "이 기사는 원고 준비 중입니다." : (first.excerpts[0] ?? "")}`;
@@ -628,14 +679,103 @@ function search(text: string): SearchAnswer {
     lead,
     cardsTitle: level === "found" ? "지면에서 찾은 기사" : "가까운 기사",
     cards,
-    terms,
+    terms: [...marks, ...terms],
     say,
   };
 }
 
 /* ───────────────────────── 팩트체크 ───────────────────────── */
 
-const BASIS = "판정은 NEW:ON 2040년 12월 20일자 지면 기준입니다.";
+/** 문장을 절로 나눈다(쉼표·쌍반점, '~했고/~으며/~지만' 뒤). 괄호 안은 앞 절에 붙인다. */
+function clauseSpans(text: string): [number, number][] {
+  const spans: [number, number][] = [];
+  let start = 0;
+  let depth = 0;
+  for (let i = 0; i < text.length; i += 1) {
+    const ch = text[i];
+    if (ch === "(") depth += 1;
+    else if (ch === ")") depth = Math.max(0, depth - 1);
+    if (depth > 0) continue;
+    // 수 안의 쉼표("2,000")와 수를 늘어놓는 쉼표("28%, 34%")에서는 나누지 않는다.
+    const comma = (ch === "," && !/^\s?(약\s?)?\d/.test(text.slice(i + 1, i + 5))) || ch === ";";
+    const connective = ch === " " && /(했고|됐고|었고|았고|였고|렸고|졌고|쳤고|으며|하며|지만)$/.test(text.slice(Math.max(0, i - 2), i));
+    if (comma || connective) {
+      if (i > start) spans.push([start, i]);
+      start = i + 1;
+    }
+  }
+  if (text.length > start) spans.push([start, text.length]);
+  return spans;
+}
+
+/** 수치를 늘어놓을 때 사이에 오는 말: "28%, 34%", "2명과 4명", "60~64세" */
+const LIST_GAP = /^\s?[,·~∼～\-–]?\s?(와|과|및|또는|에서|부터)?\s?(약\s?)?$/;
+
+interface Bound {
+  q: Quantity;
+  /** 주장의 낱말 바로 뒤에 붙은 수치(true)인지, 누구의 수치인지 알 수 없는 수치(false)인지 */
+  strong: boolean;
+}
+
+/**
+ * 문장 속 수치 가운데 주장의 대상과 견줄 수 있는 것을 고른다. 다른 대상에 붙은 수치는 버린다.
+ *   "야당은 158석을 얻었고, 여당은 … 41석"  → '여당' 주장: 41석(158석은 야당 절의 수치라 버린다)
+ *   "한국인 우주인 2명을 포함한 연구원 4명" → '한국인' 주장: 2명(그 뒤 4명은 '연구원'에 붙은 수치라 버린다)
+ *   "각각 28%, 34% 늘었다"                  → 늘어놓은 수치는 함께 쓴다
+ * 주장의 낱말보다 앞에 놓인 수치("월 4만 2,000원인 표준 보험료")와, 주장의 낱말이 어느 절에도
+ * 수치와 함께 나오지 않는 문장의 수치는 누구 것인지 가릴 수 없으므로 그대로 둔다(strong = false).
+ */
+function boundQuantities(an: Analysis, unit: Unit, wanted: (q: Quantity) => boolean): Bound[] {
+  const same = quantitiesOf(unit).filter(wanted);
+  // "300석 가운데 118석", "10명 중 4명"의 앞쪽 수는 전체(분모)다. 다른 수치가 있으면 견주지 않는다.
+  const parts = same.filter((q) => !/^\s?(가운데|중에서|중에|중\s)/.test(unit.text.slice(q.end)));
+  const all = parts.length > 0 ? parts : same;
+  if (all.length === 0) return [];
+  const lower = unit.text.toLowerCase();
+  const out: Bound[] = [];
+  const loose: Quantity[] = [];
+  let anchored = false;
+  for (const [from, to] of clauseSpans(unit.text)) {
+    const qs = all.filter((q) => q.start >= from && q.start < to);
+    if (qs.length === 0) continue;
+    // 이 절에서 주장의 낱말이 나온 자리
+    const hits: number[] = [];
+    for (const f of an.features) {
+      for (let at = lower.indexOf(f.s, from); at >= 0 && at + f.s.length <= to; at = lower.indexOf(f.s, at + 1)) hits.push(at);
+    }
+    if (hits.length === 0) {
+      loose.push(...qs);
+      continue;
+    }
+    const firstHit = Math.min(...hits);
+    let prev: Quantity | null = null;
+    let prevBound: boolean = false;
+    for (const q of qs) {
+      if (q.start < firstHit) {
+        out.push({ q, strong: false });
+        prev = q;
+        prevBound = false;
+        continue;
+      }
+      const since: number = prev ? prev.end : from;
+      const named: boolean = hits.some((h) => h >= since && h <= q.start);
+      const listed: boolean = prev !== null && prevBound && LIST_GAP.test(unit.text.slice(prev.end, q.start));
+      if (named || listed) {
+        out.push({ q, strong: true });
+        anchored = true;
+      }
+      prev = q;
+      prevBound = named || listed;
+    }
+  }
+  // 주장의 낱말이 없는 절의 수치: 다른 절에서 대상의 수치가 정해졌으면 버리고, 아니면 그대로 둔다.
+  if (!anchored) for (const q of loose) out.push({ q, strong: false });
+  return out;
+}
+
+/** 팩트체크 답변마다 붙이는 한 줄. 판정이 "이 지면 기준"임을 밝힌다. */
+export const BASIS =
+  "판정은 NEW:ON 2040년 12월 20일자 지면 기준입니다. 문장 속 수치를 견준 결과이니 근거 문장을 함께 확인해 주세요.";
 
 function evidenceOf(u: Unit): Evidence {
   const d = INDEX.docs[u.doc];
@@ -646,7 +786,12 @@ function factCheck(claim: string, auto: boolean): FactAnswer {
   const claimed = parseQuantities(claim);
   // 주제 = 주장에서 수를 뺀 나머지 말
   let topicText = claim;
-  for (const q of [...claimed].reverse()) topicText = `${topicText.slice(0, q.start)} ${topicText.slice(q.end)}`;
+  // 수에 붙은 조사·어미("2,000원인", "158석이다")도 함께 걷어 낸다.
+  for (const q of [...claimed].reverse()) {
+    topicText = `${topicText.slice(0, q.start)} ${topicText.slice(q.end).replace(/^[가-힣]+/, "")}`;
+  }
+  /** 지면 문장을 그대로 옮긴 주장인지 볼 때 쓰는 문자열 */
+  const quoted = compactOf(claim).length >= 8 ? compactOf(claim) : "\u0000";
   const an = analyze(topicText);
   const terms = an.stems.filter((s) => s.length >= 2);
 
@@ -694,13 +839,19 @@ function factCheck(claim: string, auto: boolean): FactAnswer {
     const cov = coverage(an, unit.compact);
     const dc = docCov[unit.doc];
     // 제목·부제·요약은 그 기사의 주제를 대표하므로, 기사가 주제와 맞으면 가산한다.
-    const topic = cov + 0.6 * dc + (unit.kind !== "body" && unit.kind !== "heading" && dc >= 0.5 ? 0.25 : 0);
+    // (요약 문장은 주장의 낱말을 되풀이하지 않아도 그 기사의 핵심 수치를 담고 있어 견줄 대상에 넣는다.)
+    const topic = cov + 0.6 * dc + (unit.kind !== "body" && unit.kind !== "heading" && dc >= 0.5 ? 0.45 : 0);
     if (topic > 0) scored.push({ unit, cov, topic });
   }
   scored.sort(
     (a, b) => b.topic - a.topic || KIND_RANK[a.unit.kind] - KIND_RANK[b.unit.kind] || a.unit.order - b.unit.order,
   );
-  const cands = scored.filter((c) => c.topic >= 0.75).slice(0, 60);
+  const cands = scored.filter((c) => c.topic >= 0.75 || c.unit.compact.includes(quoted)).slice(0, 60);
+  /** 가까운 문장 두 개. 제목보다 문장을 앞세운다. */
+  const sentencesOf = (list: Cand[]): Unit[] => {
+    const body = list.filter((c) => c.unit.kind !== "title");
+    return (body.length > 0 ? body : list).slice(0, 2).map((c) => c.unit);
+  };
   const nearby = scored.filter((c) => c.cov >= 0.4).slice(0, 2).map((c) => c.unit);
 
   if (cands.length === 0) {
@@ -725,7 +876,7 @@ function factCheck(claim: string, auto: boolean): FactAnswer {
       "저는 문장 속 수치를 견주어 판정하는데, 이 주장에는 견줄 수치가 없어요. 같은 주제를 다룬 지면의 문장을 보여 드릴 테니 직접 견주어 보세요.",
       [],
       "판정 근거는 아니지만 가장 가까운 문장",
-      cands.slice(0, 2).map((c) => c.unit),
+      sentencesOf(cands),
     );
   }
 
@@ -740,13 +891,15 @@ function factCheck(claim: string, auto: boolean): FactAnswer {
   let differed = 0;
 
   for (const cq of numbered) {
-    const pairs: { c: Cand; q: Quantity; rel: ReturnType<typeof relate> }[] = [];
+    const pairs: { c: Cand; q: Quantity; strong: boolean; rel: ReturnType<typeof relate> }[] = [];
+    // 단위를 말하지 않은 수는 값이 같은 지면 수치만 찾는다.
+    const wanted = (x: Quantity) => cq.unit === "" || x.unit === cq.unit;
     for (const c of cands) {
-      for (const q of quantitiesOf(c.unit)) {
-        // 단위를 말하지 않은 수는 값이 같은 지면 수치만 찾는다.
-        if (cq.unit !== "" && q.unit !== cq.unit) continue;
-        pairs.push({ c, q, rel: relate(cq.value, q.value, q.unit) });
-      }
+      // 지면 문장을 그대로 옮긴 주장이면 그 문장의 수치를 모두 견준다.
+      const bound = c.unit.compact.includes(quoted)
+        ? quantitiesOf(c.unit).filter(wanted).map((q) => ({ q, strong: true }))
+        : boundQuantities(an, c.unit, wanted);
+      for (const { q, strong } of bound) pairs.push({ c, q, strong, rel: relate(cq.value, q.value, q.unit) });
     }
     /** 같은 기사에서 q 를 더 자세히 적은 수치(예: 제목 "14만 명" → 본문 "14만 2천여 명") */
     const finerOf = (from: { c: Cand; q: Quantity }) =>
@@ -754,8 +907,21 @@ function factCheck(claim: string, auto: boolean): FactAnswer {
         (p) => p.c.unit.doc === from.c.unit.doc && p.q.unit === from.q.unit && isRoundingOf(from.q.value, p.q.value, p.q.unit),
       );
 
-    const exact = pairs.find((p) => p.rel === "exact");
-    const rounded = pairs.find((p) => p.rel === "rounded");
+    if (cq.unit !== "" && !pairs.some((p) => p.rel === "exact" || p.rel === "rounded")) {
+      // 주제가 가장 잘 맞는 기사의 제목·요약에 같은 수치가 있으면 확인에 쓴다
+      // (요약 문장은 주장의 낱말을 되풀이하지 않아도 그 기사의 핵심 수치를 담고 있다).
+      const home = cands[0].unit.doc;
+      for (const c of scored) {
+        if (c.unit.doc !== home || c.unit.kind === "body" || c.unit.kind === "heading" || cands.includes(c)) continue;
+        for (const q of quantitiesOf(c.unit)) {
+          if (q.unit !== cq.unit) continue;
+          const rel = relate(cq.value, q.value, q.unit);
+          if (rel === "exact" || rel === "rounded") pairs.push({ c, q, strong: false, rel });
+        }
+      }
+    }
+    const exact = pairs.find((p) => p.rel === "exact" && p.strong) ?? pairs.find((p) => p.rel === "exact");
+    const rounded = pairs.find((p) => p.rel === "rounded" && p.strong) ?? pairs.find((p) => p.rel === "rounded");
     if (exact) {
       matched += 1;
       pushEvidence(exact.c.unit);
@@ -774,21 +940,22 @@ function factCheck(claim: string, auto: boolean): FactAnswer {
       matched += 1;
       pushEvidence(rounded.c.unit);
       marks.push(rounded.q.raw);
-      details.push(`‘${cq.raw}’: 지면의 ‘${rounded.q.raw}’${/[가-힣]$/.test(rounded.q.raw) ? "" : " "}을 어림한 값으로, 지면과 맞아요.`);
+      details.push(`‘${cq.raw}’: 지면에 실린 ‘${rounded.q.raw}’에 가까운 어림값이라 지면과 맞아요.`);
       continue;
     }
     if (cq.unit === "") {
       details.push(`‘${cq.raw}’: 단위가 없어 견줄 수치를 정하지 못했어요. ‘명’, ‘원’처럼 단위를 함께 말씀해 주세요.`);
       continue;
     }
-    // 주제가 가장 잘 맞는 문장의 같은 단위 수치와 견준다. 한 문장에 여럿이면 주장과 가장 가까운 값.
-    const lead = pairs[0];
-    if (!lead || (lead.c.cov < 0.5 && lead.c.unit.kind === "body")) {
+    // 주제가 가장 잘 맞는 문장(들)의 같은 단위 수치와 견준다. 여럿이면 주장과 가장 가까운 값.
+    const usable = pairs.filter((p) => !(p.c.cov < 0.5 && p.c.unit.kind === "body"));
+    const lead = usable[0];
+    if (!lead) {
       details.push(`‘${cq.raw}’: 같은 주제의 문장에서 견줄 ‘${cq.unit}’ 수치를 찾지 못했어요.`);
       continue;
     }
-    const sameUnit = pairs.filter((p) => p.c === lead.c);
-    const closest = sameUnit.reduce((a, b) =>
+    const pool = usable.filter((p) => p.c.topic >= 0.85 * lead.c.topic);
+    const closest = pool.reduce((a, b) =>
       Math.abs(Math.log((b.q.value || 1) / (cq.value || 1))) < Math.abs(Math.log((a.q.value || 1) / (cq.value || 1))) ? b : a,
     );
     if (closest.rel === "finer") {
@@ -803,7 +970,7 @@ function factCheck(claim: string, auto: boolean): FactAnswer {
     if (finer) pushEvidence(finer.c.unit);
     pushEvidence(closest.c.unit);
     marks.push(shown.q.raw, closest.q.raw);
-    details.push(`‘${cq.raw}’: 지면과 달라요. 지면에는 ‘${shown.q.raw}’${/[가-힣]$/.test(shown.q.raw) ? "으로" : " (으)로"} 실려 있습니다.`);
+    details.push(`‘${cq.raw}’: 지면과 달라요. 아래 근거 문장에 실린 수치는 ‘${shown.q.raw}’입니다.`);
   }
 
   if (differed > 0) {
@@ -819,7 +986,7 @@ function factCheck(claim: string, auto: boolean): FactAnswer {
   if (matched === numbered.length) {
     return answer("match", "말씀하신 수치가 지면에 실린 문장과 맞아요.", details, "판정 근거 문장", evidence, marks);
   }
-  const shown = evidence.length > 0 ? evidence : cands.slice(0, 2).map((c) => c.unit);
+  const shown = evidence.length > 0 ? evidence : sentencesOf(cands);
   return answer(
     "unknown",
     "같은 주제의 기사는 있지만, 이 수치를 확인해 줄 문장은 지면에서 찾지 못했어요.",
@@ -865,7 +1032,11 @@ export function ask(input: string, mode: Mode): Answer {
 
 function shorten(title: string, max: number): string {
   const first = title.split(/…|\.\.\./)[0].trim() || title;
-  return first.length > max ? `${first.slice(0, max).trim()}…` : first;
+  if (first.length <= max) return first;
+  // 낱말 중간에서 끊지 않는다.
+  const cut = first.slice(0, max + 1);
+  const at = cut.lastIndexOf(" ");
+  return `${(at >= max / 2 ? cut.slice(0, at) : first.slice(0, max)).replace(/[,·\s]+$/, "")}…`;
 }
 
 const DEFAULT_CHIPS: Chip[] = [
@@ -886,15 +1057,17 @@ export function suggest(pathname: string): Chip[] {
         .map((k) => ({ label: `‘${k}’ 기사 찾아 줘`, query: `${k} 기사 찾아 줘`, mode: "search" as const }));
       // 이 기사에 실린 수치 한 문장을 팩트체크 예시로 권한다(지면 문장 그대로).
       const doc = INDEX.docs.findIndex((d) => d.id === article);
-      const sample = INDEX.units.find(
-        (u) =>
-          u.doc === doc &&
-          u.kind !== "title" &&
-          u.kind !== "heading" &&
-          u.text.length <= 90 &&
-          quantitiesOf(u).some((q) => ["명", "원", "석", "건", "%", "배"].includes(q.unit)),
+      const sentences = INDEX.units.filter(
+        (u) => u.doc === doc && u.kind !== "title" && u.kind !== "heading" && u.text.length <= 90,
       );
-      if (sample) chips.push({ label: `팩트체크: ${shorten(sample.text, 24)}`, query: sample.text, mode: "fact" });
+      const withUnit = (units: string[] | null) =>
+        sentences.filter((u) => quantitiesOf(u).some((q) => (units ? units.includes(q.unit) : q.unit !== "")));
+      // 사람·돈·비율처럼 견주기 쉬운 수치를 먼저, 없으면 단위가 붙은 아무 수치나 고른다.
+      const main = withUnit(["명", "원", "석", "건", "%", "배"]);
+      const samples = main.length > 0 ? main : withUnit(null);
+      // 칩에 통째로 들어가는 짧은 문장을 먼저 고른다.
+      const sample = samples.find((u) => u.text.length <= 36) ?? samples[0];
+      if (sample) chips.push({ label: `팩트체크: ${shorten(sample.text, 36)}`, query: sample.text, mode: "fact" });
       for (const ref of resolveRefs(meta.related).slice(0, 2)) {
         chips.push({ label: `관련: ${shorten(ref.title, 20)}`, query: ref.title, mode: "search" });
       }

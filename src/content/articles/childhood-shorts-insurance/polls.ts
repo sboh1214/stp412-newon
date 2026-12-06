@@ -8,6 +8,6 @@ export const childhoodRecordPoll: PollDef = {
     { key: "ban", label: "전부 금지", hint: "미성년 시기의 기록은 심사에 쓸 수 없게", base: 4870 },
     { key: "self", label: "내가 직접 남긴 기록만", hint: "부모 등 타인이 올린 기록은 제외", base: 1920 },
     { key: "consent", label: "미리 알리고 동의받으면 허용", hint: "어떤 기록을 보는지 밝히는 조건으로", base: 1140 },
-    { key: "public", label: "공개된 기록이면 허용", hint: "위험도에 맞는 보험료가 공정하다", base: 310 },
+    { key: "public", label: "공개된 기록이면 허용", hint: "위험도에 맞는 보험료가 공정하다", base: 540 },
   ],
 };

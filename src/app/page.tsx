@@ -40,6 +40,9 @@ export default function HomePage() {
         <section className={styles.subs} aria-label="주요 기사">
           {subs.map((a) => (
             <article key={a.slug} className={styles.sub}>
+              <Link href={articleHref(a.slug)} className={styles.subThumb} tabIndex={-1} aria-hidden="true">
+                <Thumb article={a} />
+              </Link>
               <div>
                 <div className={styles.cat}>{SECTIONS.find((s) => s.id === a.section)?.name}</div>
                 <h2>

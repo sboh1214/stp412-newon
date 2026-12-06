@@ -89,6 +89,9 @@ function cone(b: number, len: number, half: number): LngLat[] {
   return pts;
 }
 
+/** 화산재·피해 범위·해안선 위에 놓이는 글자가 선에 묻히지 않게 바탕색 테두리를 두른다. */
+const HALO = { paintOrder: "stroke", stroke: "var(--bg)", strokeWidth: 3, strokeLinejoin: "round" } as const;
+
 /** 그림 칸 밖으로 나가는 지도 요소(대륙 윤곽, 긴 화산재 원뿔)를 잘라 낸다. */
 function Clip({ id, size, children }: { id: string; size: Size; children: ReactNode }) {
   return (
@@ -103,7 +106,7 @@ function Clip({ id, size, children }: { id: string; size: Size; children: ReactN
   );
 }
 
-function MapBase({ size, P, labels = true }: { size: Size; P: Project; labels?: boolean }) {
+function MapBase({ size, P, labels = MAP_LABELS }: { size: Size; P: Project; labels?: [string, LngLat][] }) {
   const { width: W, height: H } = size;
   const j = P([126.55, 33.38]);
   const jr = Math.abs(P([126.95, 33.38])[0] - j[0]);
@@ -114,17 +117,25 @@ function MapBase({ size, P, labels = true }: { size: Size; P: Project; labels?: 
       <path d={poly(P, PEN)} fill="var(--bg)" stroke="var(--soft)" strokeWidth={1} />
       <ellipse cx={j[0]} cy={j[1]} rx={jr} ry={jr * 0.4} fill="var(--bg)" stroke="var(--soft)" />
       <path d={`M${DMZ.map((p) => P(p).join(" ")).join("L")}`} fill="none" stroke="var(--soft)" strokeDasharray="4 3" />
-      {labels
-        ? MAP_LABELS.map(([name, p]) => {
-            const q = P(p);
-            if (!(q[0] > 10 && q[0] < W - 20 && q[1] > 14 && q[1] < H - 4)) return null;
-            return (
-              <text key={name} x={q[0]} y={q[1]} textAnchor="middle" fontSize={12} fill="var(--soft)">
-                {name}
-              </text>
-            );
-          })
-        : null}
+      <MapLabels size={size} P={P} labels={labels} />
+    </>
+  );
+}
+
+/** 지명. 화산재 위에 따로 얹을 때는 halo 로 바탕색 테두리를 두른다. */
+function MapLabels({ size, P, labels = MAP_LABELS, halo = false }: { size: Size; P: Project; labels?: [string, LngLat][]; halo?: boolean }) {
+  const { width: W, height: H } = size;
+  return (
+    <>
+      {labels.map(([name, p]) => {
+        const q = P(p);
+        if (!(q[0] > 10 && q[0] < W - 20 && q[1] > 14 && q[1] < H - 4)) return null;
+        return (
+          <text key={name} x={q[0]} y={q[1]} textAnchor="middle" fontSize={12} fill="var(--soft)" pointerEvents="none" {...(halo ? HALO : null)}>
+            {name}
+          </text>
+        );
+      })}
     </>
   );
 }
@@ -134,7 +145,7 @@ function City({ P, p, name, hot = false, anchor = "start" }: { P: Project; p: Ln
   return (
     <>
       <circle cx={q[0]} cy={q[1]} r={hot ? 5 : 3.5} fill={hot ? LAVA : "var(--ink)"} />
-      <text x={q[0] + (anchor === "start" ? 7 : -7)} y={q[1] + 4} textAnchor={anchor} fontSize={12} fontWeight={hot ? 700 : 400} fill="var(--ink)">
+      <text x={q[0] + (anchor === "start" ? 7 : -7)} y={q[1] + 4} textAnchor={anchor} fontSize={12} fontWeight={hot ? 700 : 400} fill="var(--ink)" {...HALO}>
         {name}
       </text>
     </>
@@ -146,7 +157,7 @@ function Volcano({ P }: { P: Project }) {
   return (
     <>
       <path d={`M${q[0] - 7} ${q[1] + 5}L${q[0]} ${q[1] - 6}L${q[0] + 7} ${q[1] + 5}Z`} fill={LAVA} />
-      <text x={q[0] + 9} y={q[1] - 4} fontSize={12} fontWeight={700} fill="var(--ink)">
+      <text x={q[0] + 9} y={q[1] - 4} fontSize={12} fontWeight={700} fill="var(--ink)" {...HALO}>
         백두산
       </text>
     </>
@@ -236,7 +247,7 @@ function Quakes({ width: W, height: H }: Size) {
         return (
           <rect
             key={i}
-            data-tip={`${7 + Math.floor((i * 7 + 6) / 31)}월 ${i + 1}주차: 화산성 지진 ${v}회${hot ? " · 분화 직전 주" : ""} (가상)`}
+            data-tip={`${7 + Math.floor((i * 7 + 6) / 31)}월 · 관측 ${i + 1}주차(7월 첫 주 기준): 화산성 지진 ${v}회${hot ? " · 분화 직전 주" : ""} (가상)`}
             x={x}
             y={b - h}
             width={bw * 0.7}
@@ -270,9 +281,19 @@ const TRACK: { date: string; bearing: number; len: number; opacity: number; tip:
   { date: "10.16", bearing: 190, len: 470, opacity: 0.38, tip: "16일 화산재가 휴전선 이남 경기·강원 북부까지 도달했다(가상)." },
 ];
 
+/**
+ * 확산 지도의 지명 자리. 화산재가 지나는 길과 날짜 라벨을 피해 '북한'은 서쪽으로, '동해'는 남쪽으로 옮겼다
+ * (시안 자리 그대로면 좁은 화면에서 글자가 화산재·날짜와 겹친다).
+ */
+const TRACK_LABELS: [string, LngLat][] = [
+  ["중국", [126, 42.9]],
+  ["북한", [126, 39.5]],
+  ["한국", [128.1, 36.3]],
+  ["동해", [130.5, 36.9]],
+];
+
 function Track(size: Size) {
   const P = proj(size, DOM);
-  const seoul = P(SEOUL);
   /* 위도 1도의 화면 길이. 좁은 화면에서는 경기·강원 북부 표시를 지도 축척에 맞춰 줄인다. */
   const deg = Math.abs(P([BD[0], BD[1] + 1])[1] - P(BD)[1]);
   const q = P([127.6, 38.0]);
@@ -280,28 +301,18 @@ function Track(size: Size) {
   const ph = clamp(deg * 0.55, 18, 28);
   return (
     <Clip id="bd-clip-track" size={size}>
-      <MapBase size={size} P={P} />
-      {TRACK.map((t, i) => {
-        const e = P(offset(t.len, t.bearing));
-        /* 날짜 라벨은 원뿔 끝 아래에 둔다. 서울 표시와 겹치면 서울 아래로 내린다. */
-        let ly = e[1] + 16;
-        if (Math.abs(e[0] - seoul[0]) < 44 && Math.abs(ly - 4 - seoul[1]) < 16) ly = seoul[1] + 22;
-        return (
-          <g key={t.date}>
-            <path
-              data-tip={`${t.date} · ${t.tip}`}
-              d={poly(P, cone(t.bearing, t.len, 12))}
-              fill={ASH}
-              fillOpacity={t.opacity}
-              stroke={i === 2 ? "var(--teal)" : "none"}
-              strokeWidth={2}
-            />
-            <text x={e[0]} y={ly} textAnchor="middle" fontSize={12} fontWeight={i === 2 ? 700 : 400} fill="var(--ink)">
-              {t.date}
-            </text>
-          </g>
-        );
-      })}
+      <MapBase size={size} P={P} labels={TRACK_LABELS} />
+      {TRACK.map((t, i) => (
+        <path
+          key={t.date}
+          data-tip={`${t.date} · ${t.tip}`}
+          d={poly(P, cone(t.bearing, t.len, 12))}
+          fill={ASH}
+          fillOpacity={t.opacity}
+          stroke={i === 2 ? "var(--teal)" : "none"}
+          strokeWidth={2}
+        />
+      ))}
       <Volcano P={P} />
       <City P={P} p={SEOUL} name="서울" anchor="end" />
       <rect
@@ -315,6 +326,19 @@ function Track(size: Size) {
         fillOpacity={0.25}
         stroke="var(--teal)"
       />
+      {/*
+        날짜 라벨은 모두 동해 쪽에 둔다(시안은 원뿔 끝 아래였는데, 좁은 화면에서 지명·서울 표시와 겹쳤다).
+        10.14·10.15 는 원뿔 끝 동쪽 모서리 옆, 휴전선 이남에 닿은 10.16 은 경기·강원 북부 표시 옆 바다 위.
+      */}
+      {TRACK.map((t, i) => {
+        const tip = P(offset(t.len, t.bearing - 12));
+        const at = i === 2 ? [Math.max(q[0] + pw / 2 + 5, P([128.95, 38])[0]), q[1] + 4] : [tip[0] + 5, tip[1] + 4];
+        return (
+          <text key={t.date} x={at[0]} y={at[1]} fontSize={12} fontWeight={i === 2 ? 700 : 400} fill="var(--ink)" pointerEvents="none" {...HALO}>
+            {t.date}
+          </text>
+        );
+      })}
     </Clip>
   );
 }
@@ -431,7 +455,7 @@ function Rings(size: Size) {
       {RINGS.map((ring) => {
         const at = place(ring);
         return (
-          <text key={ring.km} x={at.x} y={at.y} textAnchor={at.anchor} fontSize={12} fontWeight={600} fill="var(--ink)">
+          <text key={ring.km} x={at.x} y={at.y} textAnchor={at.anchor} fontSize={12} fontWeight={600} fill="var(--ink)" pointerEvents="none" {...HALO}>
             {ring.label}
           </text>
         );
@@ -698,8 +722,10 @@ export function AshSimulator() {
             const P = proj(size, DOM);
             return (
               <Clip id="bd-clip-sim" size={size}>
-                <MapBase size={size} P={P} />
+                {/* 화산재가 어느 쪽으로 가든 지명이 가려지지 않게 지명은 화산재 위에 그린다. */}
+                <MapBase size={size} P={P} labels={[]} />
                 <path d={poly(P, cone(wind, len, half))} fill={ASH} fillOpacity={0.38} stroke={ASH} />
+                <MapLabels size={size} P={P} halo />
                 <Volcano P={P} />
                 <City P={P} p={SEOUL} name="서울" hot={hit} anchor="end" />
                 <City P={P} p={[129.07, 35.18]} name="부산" />

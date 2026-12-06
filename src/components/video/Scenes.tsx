@@ -229,11 +229,15 @@ const NEAR_BUILDINGS = Array.from({ length: 7 }, (_, i) => {
   return { x, w, h, windows };
 });
 
-/** 관제망과 연결된 차량: 장애 때 갓길(px, 530)에 멈춘다. 평소에는 가까운 차로(y 470)를 달린다. */
+/**
+ * 관제망과 연결된 차량: 장애 때 갓길(px, 530)에 멈춘다. 평소에는 가까운 차로(y 470)를 달린다.
+ * d1 평소 달리기의 어긋남, in 갓길로 들어가는 차례, out 복구 뒤 떠나는 차례, od 떠나는 데 걸리는 시간,
+ * d2 떠난 뒤 다시 화면 왼쪽에서 들어오는 때.
+ */
 const LINKED_CARS = [
-  { px: 60, lx: 80, paint: "#ffffff", tag: "안전모드", d1: "0s", d2: "1s", in: "0s", out: "1s" },
-  { px: 370, lx: 420, paint: "var(--wash)", tag: "운행 중단", d1: "-2.33s", d2: "3.33s", in: "0.3s", out: "0.5s" },
-  { px: 680, lx: 760, paint: "color-mix(in srgb, var(--teal) 62%, white)", tag: "안전모드", d1: "-4.66s", d2: "5.66s", in: "0.6s", out: "0s" },
+  { px: 60, lx: 80, paint: "var(--bg)", tag: "안전모드", d1: "-1.2s", d2: "7.26s", in: "0s", out: "1s", od: "5.4s" },
+  { px: 370, lx: 420, paint: "var(--wash)", tag: "운행 중단", d1: "-3.53s", d2: "4.93s", in: "0.3s", out: "0.5s", od: "3.6s" },
+  { px: 680, lx: 760, paint: "color-mix(in srgb, var(--teal) 62%, white)", tag: "안전모드", d1: "-5.86s", d2: "2.6s", in: "0.6s", out: "0s", od: "2.2s" },
 ];
 
 /** 그대로 달리는 차량(먼 차로, y 416). 멈춘 것은 '일부' 차량이다. */
@@ -266,8 +270,8 @@ function Car({ paint, tag }: { paint: string; tag?: string }) {
           <circle cx="138" cy="-24.5" r="7.5" className={s.hazard} />
           <circle cx="6.5" cy="-24.5" r="7.5" className={s.hazard} />
           <g className={s.carTag}>
-            <rect x="8" y="-104" width="128" height="34" rx="17" />
-            <text x="72" y="-79" textAnchor="middle">
+            <rect x="-6" y="-112" width="156" height="42" rx="21" />
+            <text x="72" y="-82" textAnchor="middle">
               {tag}
             </text>
           </g>
@@ -289,8 +293,18 @@ export function RoadScene({ moment, active }: SceneProps) {
       aria-hidden="true"
       focusable="false"
     >
+      <defs>
+        <linearGradient id="nv-glow-road" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" className={s.glowTop} />
+          <stop offset="1" className={s.glowBottom} />
+        </linearGradient>
+        <radialGradient id="nv-lamp">
+          <stop offset="0" className={s.lampGlowIn} />
+          <stop offset="1" className={s.lampGlowOut} />
+        </radialGradient>
+      </defs>
       <rect width={W} height={GROUND_Y + 4} className={s.sky} />
-      <rect y="210" width={W} height={GROUND_Y - 206} className={s.horizonGlow} />
+      <rect y="170" width={W} height={GROUND_Y - 166} fill="url(#nv-glow-road)" />
       {STARS.slice(0, 26).map((st, i) => (
         <circle key={i} cx={st.x} cy={(st.y * 0.46).toFixed(1)} r={st.r} className={s.dawnStar} />
       ))}
@@ -310,7 +324,7 @@ export function RoadScene({ moment, active }: SceneProps) {
       {/* 가로등 */}
       {[168, 548].map((x) => (
         <g key={x} transform={`translate(${x} 0)`}>
-          <circle cx="24" cy="262" r="46" className={s.lampGlow} />
+          <circle cx="24" cy="264" r="58" fill="url(#nv-lamp)" className={s.lampGlow} />
           <path d="M0,366 V268 Q0,258 10,258 H26" className={s.lampPole} />
           <rect x="16" y="255" width="18" height="6" rx="3" className={s.lampHead} />
         </g>
@@ -339,7 +353,7 @@ export function RoadScene({ moment, active }: SceneProps) {
       <rect y="372" width={W} height={H - 372} className={s.asphalt} />
       <line x1="0" x2={W} y1="424" y2="424" className={s.laneDash} />
       <line x1="0" x2={W} y1="480" y2="480" className={s.laneSolid} />
-      <text x="24" y="528" className={s.shoulderLabel}>
+      <text x="238" y="528" className={s.shoulderLabel}>
         갓길
       </text>
 
@@ -359,9 +373,12 @@ export function RoadScene({ moment, active }: SceneProps) {
             "--d2": c.d2,
             "--in": c.in,
             "--out": c.out,
+            "--od": c.od,
           })}
         >
-          <Car paint={c.paint} tag={c.tag} />
+          <g className={s.carX}>
+            <Car paint={c.paint} tag={c.tag} />
+          </g>
         </g>
       ))}
     </svg>
@@ -400,8 +417,14 @@ export function HomeScene({ moment, active }: SceneProps) {
 
       {/* 창문: 바깥 하늘은 시각에 따라 달라진다 */}
       <g>
+        <defs>
+          <linearGradient id="nv-glow-home" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" className={s.glowTop} />
+            <stop offset="1" className={s.glowBottom} />
+          </linearGradient>
+        </defs>
         <rect x="56" y="70" width="240" height="240" className={s.sky} />
-        <rect x="56" y="190" width="240" height="120" className={s.horizonGlow} />
+        <rect x="56" y="170" width="240" height="140" fill="url(#nv-glow-home)" />
         {WINDOW_SKYLINE.map((b, i) => (
           <g key={i}>
             <rect x={b.x} y={310 - b.h} width={b.w} height={b.h} className={s.nearBuilding} />

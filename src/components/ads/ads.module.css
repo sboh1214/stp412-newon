@@ -117,7 +117,7 @@
   margin: 8px 0 0;
   font-size: 14px;
   line-height: 1.65;
-  color: #2c373a;
+  color: var(--ink);
 }
 
 .foot {
@@ -140,6 +140,7 @@
 .points li {
   display: grid;
   grid-template-columns: 6.4em minmax(0, 1fr);
+  align-content: start;
   gap: 8px;
   font-size: 13px;
   line-height: 1.5;
@@ -207,16 +208,22 @@
     padding: 16px;
   }
 
-  .copy {
+  .copy,
+  .compact .copy {
     padding: 18px 56px 4px 22px;
   }
 
-  .headline {
+  .headline,
+  .compact .headline {
     font-size: 22px;
   }
 
   .compact .text {
     display: block;
+  }
+
+  .compact .art {
+    padding-block: 16px;
   }
 
   .compact .art svg {
@@ -237,7 +244,8 @@
     gap: 1px;
   }
 
-  .fine {
+  .fine,
+  .compact .fine {
     grid-column: 1 / -1;
     padding-inline: 22px;
   }
@@ -253,11 +261,13 @@
     grid-row: auto;
   }
 
-  .copy {
-    padding: 20px 26px 20px 26px;
+  .copy,
+  .compact .copy {
+    padding: 20px 26px;
   }
 
-  .headline {
+  .headline,
+  .compact .headline {
     font-size: 24px;
   }
 
