@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { Fragment, useEffect, useId, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 import { MOMENTS, NARRATION, VIEWS, answerFor, qaOf, type ViewId } from "./data";
-import { HomeScene, OrbitScene, RoadScene } from "./Scenes";
+import { SceneStage, type StageHandle } from "./SceneStage";
 import s from "./InteractiveVideo.module.css";
 
 /**
@@ -11,6 +11,8 @@ import s from "./InteractiveVideo.module.css";
  *
  * 편집회의에서 '숏폼'을 폐기하고 정한 형식이다. 영상의 길이가 아니라 구성 요소와 시청 방식이 달라진다고 보고,
  * ① 시청자가 직접 시점을 바꿔 원하는 장면을 살피고 ② AI 리포터와 질의응답한다.
+ * 시점은 단추로도 바꾸지만, 장면 자체를 만져서도 바꾼다(SceneStage.tsx, camera.ts): 끌면 시점이 옮겨지고,
+ * 확대하면 궤도 → 도심 도로 → 집 안으로 들어가며, 장면 속 대상을 누르면 설명이 뜬다.
  * 그래서 재생 막대(분량)가 없다. 대신 사건의 주요 시각을 고르는 눈금이 있고, 자동 진행은 끝없이 돈다.
  * 실사 영상이 없어 장면은 직접 그린 그래픽이다(Scenes.tsx). 글 자료는 data.ts 에 있다.
  */
@@ -78,6 +80,7 @@ export function InteractiveVideo({ variant }: { variant: "home" | "article" }) {
   const canSpeak = useSyncExternalStore(subscribeNever, canSpeakNow, never);
 
   const logRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<StageHandle>(null);
   const recRef = useRef<Recognition | null>(null);
 
   const viewDef = VIEWS.find((v) => v.id === view) ?? VIEWS[0];
@@ -185,8 +188,8 @@ export function InteractiveVideo({ variant }: { variant: "home" | "article" }) {
       )}
       <p className={s.desc}>
         {isHome
-          ? "보는 영상에서, 들어가 보는 영상으로. 시점을 바꾸고, 사건의 시각을 옮기고, AI 리포터에게 물어보세요."
-          : "시점을 바꾸고 사건의 시각을 옮겨 가며 살펴보세요. AI 리포터가 질문에 답합니다."}
+          ? "보는 영상에서, 들어가 보는 영상으로. 장면을 끌어 시점을 옮기고, 확대해 들어가고, AI 리포터에게 물어보세요."
+          : "장면을 끌어 시점을 옮기고 확대해 들어가 보세요. 사건의 시각을 옮길 수 있고, AI 리포터가 질문에 답합니다."}
       </p>
 
       <div className={s.layout}>
@@ -203,14 +206,31 @@ export function InteractiveVideo({ variant }: { variant: "home" | "article" }) {
               </span>
             </div>
 
-            <div
-              className={s.stage}
-              role="img"
-              aria-label={`${viewDef.place}에서 본 ${moment.time}(${moment.label})의 장면. 그래픽으로 재현했다.`}
-            >
-              <OrbitScene moment={moment.id} active={view === "orbit"} />
-              <RoadScene moment={moment.id} active={view === "road"} />
-              <HomeScene moment={moment.id} active={view === "home"} />
+            <SceneStage
+              ref={stageRef}
+              view={view}
+              moment={moment.id}
+              label={`${viewDef.place}에서 본 ${moment.time}(${moment.label})의 장면. 그래픽으로 재현했다.`}
+              describedBy={`${uid}-guide`}
+              onView={setView}
+            />
+
+            {/* 지금 어디를 보고 있는지와 조작법 */}
+            <div className={s.guide}>
+              <ol className={s.crumbs} aria-label="확대 단계">
+                {VIEWS.map((v) => (
+                  <li key={v.id} aria-current={v.id === view ? "step" : undefined}>
+                    {v.name}
+                  </li>
+                ))}
+              </ol>
+              <p id={`${uid}-guide`} className={s.hint}>
+                끌어서 시점 이동 · 확대해서 들어가기
+                <span className="sr-only">
+                  . 키보드: 왼쪽·오른쪽 화살표로 시점 이동, 더하기·빼기로 확대·축소, 엔터로 장면 속 대상 설명, Esc로 휠
+                  확대 끄기.
+                </span>
+              </p>
             </div>
 
             <div className={s.caption}>
@@ -230,7 +250,7 @@ export function InteractiveVideo({ variant }: { variant: "home" | "article" }) {
                 <span id={`${uid}-view`} className={s.ctrlLabel}>
                   시점
                 </span>
-                <span className={s.ctrlHint}>같은 사건을 다른 자리에서 봅니다</span>
+                <span className={s.ctrlHint}>장면을 확대·축소해도 바뀝니다</span>
               </div>
               <div className={s.views}>
                 {VIEWS.map((v) => (
@@ -240,7 +260,7 @@ export function InteractiveVideo({ variant }: { variant: "home" | "article" }) {
                     className={s.viewBtn}
                     aria-pressed={v.id === view}
                     data-view={v.id}
-                    onClick={() => setView(v.id)}
+                    onClick={() => stageRef.current?.goTo(v.id)}
                   >
                     {v.name}
                   </button>

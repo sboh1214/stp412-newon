@@ -11,33 +11,39 @@
   --alert: color-mix(in srgb, var(--warn) 48%, white);
 
   position: absolute;
-  inset: 0;
+  top: 0;
+  left: 0;
   display: block;
   width: 100%;
+  /* 전역 규칙(svg 는 부모 폭을 넘지 않는다)을 푼다: 도로·집 안은 화면보다 넓다 */
+  max-width: none;
   height: 100%;
-  opacity: 0;
-  visibility: hidden;
-  transform: scale(1.05);
-  transition:
-    opacity 0.6s ease,
-    transform 0.8s ease,
-    visibility 0s linear 0.6s;
   font-family: var(--font-sans);
 }
 
-.scene[data-active="true"] {
-  opacity: 1;
-  visibility: visible;
-  transform: none;
-  transition:
-    opacity 0.6s ease,
-    transform 0.8s ease,
-    visibility 0s;
+/* 도심 도로와 집 안은 화면보다 넓다(1600/960, 1440/960). 카메라가 가로로 옮긴다. */
+.road {
+  width: 166.6667%;
 }
 
-/* 보이지 않는 장면은 움직임을 쉬게 한다 */
-.scene[data-active="false"] * {
+.home {
+  width: 150%;
+}
+
+/* 보이지 않는 장면은 움직임을 쉬게 한다(카메라가 겹(layer)에 data-live 를 단다) */
+[data-live="false"] .scene * {
   animation-play-state: paused !important;
+}
+
+/* 누르면 설명이 뜨는 대상과 들어가는 표식 */
+.scene [data-spot],
+.scene [data-go] {
+  cursor: pointer;
+}
+
+.hit {
+  fill: transparent;
+  stroke: none;
 }
 
 .scene text {
@@ -223,7 +229,106 @@
 }
 
 .earth {
-  fill: color-mix(in srgb, var(--deep) 70%, var(--night));
+  fill: color-mix(in srgb, var(--teal) 38%, var(--deep));
+}
+
+/*
+ * 끌어서 시점을 돌릴 때: 지구와 위성은 끄는 만큼(--yaw 도), 태양은 그 절반, 별은 더 천천히 돈다.
+ * 모두 지구 중심(480, 1070)을 축으로 돈다. 폭풍 입자의 방향은 화면 가운데를 축으로 태양을 따라 돈다.
+ */
+.earthTurn {
+  transform: translate(480px, 1070px) rotate(calc(var(--yaw, 0) * 1deg)) translate(-480px, -1070px);
+}
+
+.sunTurn {
+  transform: translate(480px, 1070px) rotate(calc(var(--yaw, 0) * 0.5deg)) translate(-480px, -1070px);
+}
+
+.starTurn {
+  transform: translate(480px, 1070px) rotate(calc(var(--yaw, 0) * 0.28deg)) translate(-480px, -1070px);
+}
+
+.stormTurn {
+  transform: translate(480px, 270px) rotate(calc(var(--yaw, 0) * 0.75deg)) translate(-480px, -270px);
+}
+
+/* 낮과 밤의 경계. 사건 시각이 바뀌면 천천히 옮겨 간다. */
+.termTurn {
+  transform: translate(480px, 1070px) rotate(var(--term, 0deg)) translate(-480px, -1070px);
+  transition: transform 0.9s ease;
+}
+
+.shadeFrom {
+  stop-color: var(--night);
+  stop-opacity: 0;
+}
+
+.shadeTo {
+  stop-color: var(--night);
+  stop-opacity: 0.84;
+}
+
+/* 표식의 글자는 지구가 돌아도 바로 서 있다 */
+.upright {
+  transform: rotate(calc(var(--yaw, 0) * -1deg));
+}
+
+/* 표식은 도로 장면이 그 자리에 열리기 시작하면 물러난다(커다란 고리로 남아 장면을 가리지 않게) */
+.pin {
+  opacity: clamp(0, calc((0.6 - var(--zt, 0)) * 4), 1);
+}
+
+.pinRing {
+  fill: color-mix(in srgb, var(--night) 55%, transparent);
+  stroke: var(--bg);
+  stroke-width: 3;
+}
+
+.pinDot {
+  fill: var(--teal);
+}
+
+.pinPulse {
+  fill: none;
+  stroke: var(--bg);
+  stroke-width: 2.5;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ping 1.8s ease-out infinite;
+}
+
+/* 들어가는 표식에 붙는 이름표(궤도의 '도심 도로', 도로의 '집 안으로'). 확대가 시작되면 사라진다. */
+.goLabel,
+.outLabel {
+  opacity: calc(1 - var(--zt, 0) * 5);
+}
+
+.goLabel rect,
+.outLabel rect {
+  fill: var(--bg);
+  stroke: var(--deep);
+  stroke-width: 2;
+}
+
+.goLabel path,
+.outLabel path {
+  fill: none;
+  stroke: var(--deep);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
+.goLabel text,
+.outLabel text {
+  fill: var(--deep);
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.scene [data-go]:hover .goLabel rect,
+.scene [data-go]:hover .outLabel rect {
+  fill: var(--wash);
 }
 
 .air1 {
@@ -241,13 +346,13 @@
 }
 
 .land {
-  fill: color-mix(in srgb, var(--teal) 34%, var(--deep));
-  opacity: 0.6;
+  fill: color-mix(in srgb, var(--teal) 42%, var(--wash));
 }
 
 .cityLight {
-  fill: var(--flare);
-  opacity: 0.85;
+  fill: color-mix(in srgb, var(--flare) 80%, white);
+  /* 확대해 들어가는 동안에는 꺼진다(열 배로 커진 점이 도로 장면 둘레에 얼룩처럼 남지 않게) */
+  opacity: clamp(0, calc(1 - var(--zt, 0) * 2.2), 1);
 }
 
 .groundBase {
@@ -493,6 +598,7 @@
 
 .label,
 .labelAlert {
+  opacity: calc(1 - var(--zt, 0) * 5);
   font-size: 24px;
   font-weight: 700;
   letter-spacing: -0.01em;
@@ -642,6 +748,65 @@
   opacity: 0.55;
 }
 
+/* 둘러볼 때 먼 것은 천천히 움직인다(--pan 은 처음 자리에서 옮긴 거리) */
+.parallaxFar {
+  transform: translateX(calc(var(--pan, 0) * 0.3px));
+}
+
+.parallaxSky {
+  transform: translateX(calc(var(--pan, 0) * 0.6px));
+}
+
+/* 집 안으로 들어가는 창이 달린 건물 */
+.houseBody {
+  fill: color-mix(in srgb, var(--bld-near) 86%, var(--teal));
+  transition: fill 0.9s ease;
+}
+
+.houseRoof,
+.houseDoor {
+  fill: color-mix(in srgb, var(--bld-near) 70%, var(--night));
+  transition: fill 0.9s ease;
+}
+
+.winFrame {
+  fill: color-mix(in srgb, var(--deep) 50%, var(--soft));
+}
+
+.winGlass {
+  fill: color-mix(in srgb, var(--flare) 12%, transparent);
+  stroke: color-mix(in srgb, var(--deep) 50%, var(--soft));
+  stroke-width: 1;
+}
+
+.winRing {
+  fill: none;
+  stroke: var(--bg);
+  stroke-width: 3;
+  opacity: calc(1 - var(--zt, 0) * 5);
+  animation: ringBlink 1.8s ease-in-out infinite;
+}
+
+@keyframes ringBlink {
+  0%,
+  100% {
+    stroke-opacity: 0.35;
+  }
+  50% {
+    stroke-opacity: 1;
+  }
+}
+
+.miniPane {
+  fill: var(--sky);
+  stroke: color-mix(in srgb, var(--deep) 50%, var(--soft));
+  stroke-width: 10;
+}
+
+.miniScreen {
+  fill: var(--night);
+}
+
 /* 차량 */
 .carBody {
   stroke: color-mix(in srgb, var(--ink) 55%, transparent);
@@ -688,8 +853,10 @@
   opacity: 0;
 }
 
+/* 이름표는 보일 때에만 누를 수 있다(안 보이는 이름표가 먼 차로의 차를 가려 엉뚱한 설명이 뜨지 않게) */
 .carTag {
   opacity: 0;
+  pointer-events: none;
   transition: opacity 0.3s ease;
 }
 
@@ -708,7 +875,7 @@
 /* 그대로 달리는 차량(먼 차로) */
 .freeCar {
   transform: translate(var(--lx), 416px) scale(0.9);
-  animation: driveFar 9s linear var(--d) infinite;
+  animation: driveFar 14s linear var(--d) infinite;
 }
 
 @keyframes driveFar {
@@ -716,7 +883,7 @@
     transform: translate(-180px, 416px) scale(0.9);
   }
   to {
-    transform: translate(1000px, 416px) scale(0.9);
+    transform: translate(1640px, 416px) scale(0.9);
   }
 }
 
@@ -730,7 +897,7 @@
 }
 
 .road[data-moment="before"] .carX {
-  animation: drive 7s linear var(--d1) infinite;
+  animation: drive 11s linear var(--d1) infinite;
 }
 
 @keyframes drive {
@@ -738,7 +905,7 @@
     transform: translateX(-180px);
   }
   to {
-    transform: translateX(1000px);
+    transform: translateX(1640px);
   }
 }
 
@@ -774,6 +941,7 @@
 
 .road[data-moment="onset"] .carTag {
   opacity: 1;
+  pointer-events: auto;
   transition: opacity 0.4s ease calc(var(--in) + 1.5s);
 }
 
@@ -793,6 +961,7 @@
 
 .road[data-moment="rush"] .carTag {
   opacity: 1;
+  pointer-events: auto;
 }
 
 @keyframes hazardBlink {
@@ -817,7 +986,7 @@
 }
 
 .road[data-moment="restore"] .carX {
-  animation: drive 7s linear var(--d1) infinite;
+  animation: drive 11s linear var(--d1) infinite;
 }
 
 @keyframes carFadeIn {
@@ -987,6 +1156,53 @@
   fill: color-mix(in srgb, var(--warn) 52%, var(--bg));
 }
 
+.shelfBack {
+  fill: color-mix(in srgb, var(--amber) 22%, var(--bg));
+}
+
+.shelfFrame {
+  fill: none;
+  stroke: color-mix(in srgb, var(--amber) 60%, var(--ink));
+  stroke-width: 6;
+  stroke-linejoin: round;
+}
+
+.monitorStand {
+  fill: color-mix(in srgb, var(--ink) 60%, var(--soft));
+}
+
+.workTitle {
+  fill: var(--mute);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.workState,
+.workAlert {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.workState {
+  fill: var(--bg);
+}
+
+.workAlert {
+  fill: var(--alert);
+}
+
+.mug {
+  fill: var(--bg);
+  stroke: var(--mute);
+  stroke-width: 2;
+}
+
+/* 창밖으로 나가는 이름표는 가리키면 또렷해진다 */
+.roomWin .outLabel rect {
+  fill: color-mix(in srgb, var(--bg) 92%, transparent);
+}
+
 .personBody {
   fill: color-mix(in srgb, var(--deep) 78%, var(--ink));
 }
@@ -1047,5 +1263,29 @@
 
   .bubble text {
     font-size: 27px;
+  }
+
+  .goLabel text,
+  .outLabel text {
+    font-size: 21px;
+  }
+
+  /* 들어가고 나가는 이름표는 통째로 키운다(표식 쪽 모서리를 붙잡고 커진다) */
+  .labelGrow {
+    transform: scale(1.3);
+    transform-box: fill-box;
+    transform-origin: 0% 100%;
+  }
+
+  .houseWin .labelGrow {
+    transform-origin: 50% 100%;
+  }
+
+  .outLabel .labelGrow {
+    transform-origin: 50% 0%;
+  }
+
+  .workTitle {
+    font-size: 17px;
   }
 }

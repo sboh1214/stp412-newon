@@ -140,11 +140,45 @@
   color: color-mix(in srgb, var(--warn) 48%, white);
 }
 
-.stage {
-  position: relative;
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-  background: var(--ink);
+/* 장면 바로 아래: 확대 단계(지금 위치)와 조작 안내 */
+.guide {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 14px;
+  padding: 8px 14px;
+  border-bottom: 1px solid color-mix(in srgb, var(--bg) 16%, transparent);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--mute);
+  white-space: nowrap;
+}
+
+.crumbs li + li::before {
+  content: "›";
+  margin: 0 7px;
+  color: var(--soft);
+  font-weight: 400;
+}
+
+.crumbs li[aria-current] {
+  font-weight: 800;
+  color: var(--teal);
+}
+
+.hint {
+  margin: 0;
+  color: var(--mute);
 }
 
 .caption {
@@ -569,6 +603,11 @@
 @media (max-width: 600px) {
   .info {
     padding: 8px 12px;
+    font-size: 12.5px;
+  }
+
+  .guide {
+    padding: 7px 12px;
     font-size: 12.5px;
   }
 

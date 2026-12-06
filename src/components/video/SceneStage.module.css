@@ -1,0 +1,291 @@
+/* 직접 만지는 장면의 틀과 화면 위 단추. 장면 그림의 스타일은 scenes.module.css 에 있다. */
+
+.stage {
+  --night: #0b1d24;
+
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--night);
+  cursor: grab;
+  /* 한 손가락 세로 쓸기는 페이지 스크롤로 남기고, 가로 끌기와 핀치는 장면이 받는다 */
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+}
+
+.stage[data-drag="true"] {
+  cursor: grabbing;
+}
+
+/* 휠 확대가 켜졌거나 키보드 초점이 있으면 테두리로 알린다 */
+.stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  border: 3px solid transparent;
+  pointer-events: none;
+  transition: border-color 0.2s ease;
+}
+
+.stage[data-armed="true"]::after,
+.stage:focus-visible::after {
+  border-color: var(--teal);
+}
+
+/* 장면 한 겹. 카메라가 transform·opacity·visibility 를 직접 바꾼다. */
+.layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  transform-origin: 0 0;
+  /* 카메라가 주는 가림막(둥근 창 + 가로·세로 가장자리)은 겹치는 곳만 남긴다 */
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+.layer[data-layer="1"] {
+  z-index: 1;
+}
+
+.layer[data-layer="2"] {
+  z-index: 2;
+}
+
+/* ---------------------------------------------------------------- 화면 위 단추 */
+
+.nav,
+.zoom button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid color-mix(in srgb, var(--bg) 45%, transparent);
+  background: color-mix(in srgb, var(--night) 78%, transparent);
+  color: var(--bg);
+  cursor: pointer;
+}
+
+.nav svg,
+.zoom svg,
+.tag button svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.nav:hover,
+.zoom button:hover {
+  border-color: var(--teal);
+  background: var(--night);
+}
+
+.nav[aria-disabled="true"],
+.zoom button[aria-disabled="true"] {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.nav[aria-disabled="true"]:hover,
+.zoom button[aria-disabled="true"]:hover {
+  border-color: color-mix(in srgb, var(--bg) 45%, transparent);
+  background: color-mix(in srgb, var(--night) 78%, transparent);
+}
+
+.nav {
+  position: absolute;
+  top: 50%;
+  z-index: 4;
+  gap: 2px;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 8px;
+  border-radius: 20px;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  transform: translateY(-50%);
+}
+
+.navLeft {
+  left: 10px;
+}
+
+.navRight {
+  right: 10px;
+}
+
+.zoom {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 4;
+  display: grid;
+  gap: 4px;
+}
+
+.zoom button {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+/* ---------------------------------------------------------------- 알림 */
+
+.armed,
+.notice {
+  position: absolute;
+  z-index: 5;
+  margin: 0;
+  border-radius: 14px;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  pointer-events: none;
+}
+
+.armed {
+  top: 10px;
+  left: 10px;
+  padding: 4px 10px;
+  background: var(--teal);
+  color: var(--on-teal);
+}
+
+.armed span {
+  margin-left: 6px;
+  font-weight: 500;
+}
+
+.notice {
+  bottom: 12px;
+  left: 50%;
+  max-width: calc(100% - 120px);
+  padding: 6px 12px;
+  background: color-mix(in srgb, var(--night) 88%, transparent);
+  color: var(--bg);
+  text-align: center;
+  transform: translateX(-50%);
+}
+
+/* 휠이 없는 기기에서는 휠 확대 알림을 보이지 않는다 */
+@media (hover: none) {
+  .armed,
+  .notice {
+    display: none;
+  }
+}
+
+/* ---------------------------------------------------------------- 대상 설명 딱지 */
+
+.ping {
+  position: absolute;
+  z-index: 3;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  border: 3px solid var(--bg);
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--deep);
+  pointer-events: none;
+}
+
+.tag {
+  position: absolute;
+  z-index: 5;
+  width: max-content;
+  max-width: min(300px, calc(100% - 20px));
+  padding: 9px 38px 10px 12px;
+  border-radius: var(--radius);
+  background: var(--bg);
+  box-shadow: 0 4px 16px color-mix(in srgb, var(--night) 45%, transparent);
+  color: var(--ink);
+  cursor: default;
+}
+
+.tag strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.4;
+  color: var(--deep);
+}
+
+.tag p {
+  margin: 2px 0 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.tag button {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  background: none;
+  color: var(--soft);
+  cursor: pointer;
+}
+
+.tag button:hover {
+  color: var(--ink);
+}
+
+@media (max-width: 600px) {
+  .nav {
+    padding: 0;
+  }
+
+  /* 좁은 화면에서는 '낮 쪽·밤 쪽' 글자를 빼고 화살표만 둔다 */
+  .nav span {
+    display: none;
+  }
+
+  .navLeft {
+    left: 6px;
+  }
+
+  .navRight,
+  .zoom {
+    right: 6px;
+  }
+
+  /* 장면이 낮아 세로로 쌓으면 좌우 단추와 겹친다: 가로로 놓는다 */
+  .zoom {
+    bottom: 6px;
+    grid-auto-flow: column;
+  }
+
+  /* 설명 딱지는 화면 위쪽에 가로로 붙인다(장면이 작아 가리는 곳을 줄인다) */
+  .tag {
+    top: 6px !important;
+    right: 6px;
+    bottom: auto !important;
+    left: 6px !important;
+    width: auto;
+    max-width: none;
+    padding: 6px 38px 7px 10px;
+    transform: none !important;
+  }
+
+  .tag strong {
+    font-size: 12px;
+  }
+
+  .tag p {
+    font-size: 12.5px;
+    line-height: 1.45;
+  }
+}
