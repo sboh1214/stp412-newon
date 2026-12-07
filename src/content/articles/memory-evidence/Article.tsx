@@ -25,7 +25,7 @@ export default function Article() {
   const [lead, will, safe, heirs, dispute, ...rest] = splitAtHeadings(body.blocks);
   return (
     <>
-      <Prose blocks={[...lead, ...(will ?? []), ...(safe ?? [])]} footnotes />
+      <Prose blocks={[...lead, ...(will ?? []), ...(safe ?? [])]} />
 
       <Band
         id="timeline"
@@ -37,7 +37,7 @@ export default function Article() {
         <CaseTimeline />
       </Band>
 
-      <Prose blocks={heirs ?? []} footnotes />
+      <Prose blocks={heirs ?? []} />
 
       <Band
         id="estate"
@@ -48,7 +48,7 @@ export default function Article() {
         <EstateCompare />
       </Band>
 
-      <Prose blocks={dispute ?? []} footnotes />
+      <Prose blocks={dispute ?? []} />
 
       <Band
         id="match"
@@ -60,7 +60,7 @@ export default function Article() {
         <MemoryMatch />
       </Band>
 
-      <Prose blocks={rest.flat()} footnotes />
+      <Prose blocks={rest.flat()} />
 
       <Poll poll={memoryConsentPoll} />
     </>

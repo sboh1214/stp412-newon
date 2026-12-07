@@ -5,8 +5,6 @@ import styles from "./Prose.module.css";
 
 interface ProseProps {
   blocks: Block[];
-  /** 본문의 [n] 을 출처 각주 링크로 바꾼다 */
-  footnotes?: boolean;
   /** 오피니언은 명조(serif)로 구별한다 */
   serif?: boolean;
   /** 좁은 단(스크롤리 단계 등) 안에 넣을 때 폭 제한을 푼다 */
@@ -14,22 +12,22 @@ interface ProseProps {
 }
 
 /** Block[] 본문을 그리는 공용 컴포넌트. 기사 글은 모두 이 컴포넌트로 그린다. */
-export function Prose({ blocks, footnotes = false, serif = false, flush = false }: ProseProps) {
+export function Prose({ blocks, serif = false, flush = false }: ProseProps) {
   return (
     <div className={[styles.prose, serif ? styles.serif : "", flush ? styles.flush : ""].join(" ")}>
       {blocks.map((b, i) => (
-        <BlockView key={i} block={b} footnotes={footnotes} />
+        <BlockView key={i} block={b} />
       ))}
     </div>
   );
 }
 
-function BlockView({ block, footnotes }: { block: Block; footnotes: boolean }) {
+function BlockView({ block }: { block: Block }) {
   switch (block.type) {
     case "p":
       return (
         <p>
-          <RichText text={block.text} footnotes={footnotes} />
+          <RichText text={block.text} />
         </p>
       );
     case "h2":
@@ -40,7 +38,7 @@ function BlockView({ block, footnotes }: { block: Block; footnotes: boolean }) {
       return (
         <blockquote>
           <p>
-            <RichText text={block.text} footnotes={footnotes} />
+            <RichText text={block.text} />
           </p>
           {block.cite ? <cite>{block.cite}</cite> : null}
         </blockquote>
@@ -50,7 +48,7 @@ function BlockView({ block, footnotes }: { block: Block; footnotes: boolean }) {
         <ul>
           {block.items.map((it, i) => (
             <li key={i}>
-              <RichText text={it} footnotes={footnotes} />
+              <RichText text={it} />
             </li>
           ))}
         </ul>

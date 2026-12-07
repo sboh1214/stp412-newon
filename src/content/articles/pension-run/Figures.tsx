@@ -391,7 +391,7 @@ const FIGURES: ScrollyFigure[] = [
 ];
 
 export function PensionScrolly({ steps }: { steps: Block[][] }) {
-  return <Scrolly steps={steps} figures={FIGURES} footnotes />;
+  return <Scrolly steps={steps} figures={FIGURES} />;
 }
 
 /* ───────── 조기 수령 계산기 ───────── */

@@ -68,9 +68,5 @@ export const body: ArticleBody = {
     { label: "KoreaScience 논문 (koreascience.kr)", href: "https://www.koreascience.kr/article/JAKO202032254872771.page" },
     { label: "KoreaScholar 논문 (db.koreascholar.com)", href: "https://db.koreascholar.com/Article/Detail/449492" },
     { label: "뉴스토마토 기사 (newstomato.com)", href: "https://newstomato.com/ReadNews.aspx?no=190375" },
-  ],
-  dataNotes: [
-    "2040년 분화(10월 14일, VEI 5, 분연주 25km), 주간 지진 횟수, 화산재 경로, 피해 기간과 복구율은 2040년 지면을 위해 설정한 가상 값입니다. 대표 이미지는 생성형 AI로 만든 가상 장면이며, 지도는 단순화한 개념도입니다.",
-    "실제 자료: 946~947년 분화와 분출물 83~117㎦(기상청), 2003~2006년 미소지진 급증·지표 연 3mm 상승(기상청), 10세기 규모 재분화 시 용암류 15km·화쇄류 60km·이류 180km 이상 영향 및 북풍·북동풍 때 남한 영향(기상청 2011 분석), 농업·하수도·항공 분야 피해율이 가장 높다는 연구(한국풍공학회지).",
-  ],
+  ]
 };

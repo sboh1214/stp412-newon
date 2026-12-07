@@ -4,13 +4,13 @@ import type { ArticleBody, ArticleMeta } from "@/lib/types";
 import { getSection } from "@/content/sections";
 import { SITE, asset } from "@/lib/site";
 import { AdSlot } from "@/components/ads/AdSlot";
-import { Apparatus } from "./Apparatus";
+import { SourcesPopup } from "./SourcesPopup";
 import { RelatedList } from "./RelatedList";
 import styles from "./ArticleChrome.module.css";
 
 /**
  * 개별 기사 페이지의 공통 틀: 머리(분류·제목·부제·바이라인·대표 이미지) → 본문(children)
- * → 출처·데이터 주석 → 관련기사. 본문은 각 기사 폴더의 Article 컴포넌트가 그린다.
+ * → 출처·참고자료 버튼(팝업) → 관련기사. 본문은 각 기사 폴더의 Article 컴포넌트가 그린다.
  */
 export function ArticleChrome({ meta, body, children }: { meta: ArticleMeta; body: ArticleBody; children: ReactNode }) {
   const section = getSection(meta.section);
@@ -49,7 +49,7 @@ export function ArticleChrome({ meta, body, children }: { meta: ArticleMeta; bod
 
       <div className={`wrap ${styles.body}`}>
         {children}
-        <Apparatus body={body} />
+        <SourcesPopup body={body} />
         {meta.status === "published" ? (
           <div className={styles.ad}>
             <AdSlot slot="article" pageKey={meta.slug} />

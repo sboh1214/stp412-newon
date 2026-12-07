@@ -80,17 +80,6 @@
   margin-bottom: 0.5em;
 }
 
-.prose :global(.fn) {
-  font-size: 0.7em;
-  line-height: 0;
-}
-
-.prose :global(.fn) a {
-  padding: 0 2px;
-  color: var(--deep);
-  font-weight: 700;
-}
-
 .note {
   font-size: 14px;
   line-height: 1.6;

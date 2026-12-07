@@ -16,9 +16,9 @@ function textOf(b: Block): string {
 
 /**
  * 오피니언은 명조 본문. 본문 블록은 순서도 내용도 그대로 두고, 그 사이에
- * 큰 인용 두 개(본문 문장 그대로)와 고딕 삽화 구획 두 개를 끼운다. 칼럼 뒤에 참고 자료 표(고딕), 맨 끝에 독자 투표.
+ * 큰 인용 두 개(본문 문장 그대로)와 고딕 삽화 구획 두 개를 끼운다. 맨 끝에 독자 투표. 참고 자료 표는 기사 끝 ‘출처·참고자료’ 버튼으로 본다.
  *   리드 · 데이터베이스 안에서 태어난 아이들 · '지웠다'는 말의 진짜 의미 → [사진 한 장이 사는 곳]
- *   → 돌려받을 절차가 없다 · '유년 기록 반환제'를 제안한다 → [반환제 절차] → 맡아 둔 데이터에는 돌려줄 날이 있다 → 참고 자료 → 투표
+ *   → 돌려받을 절차가 없다 · '유년 기록 반환제'를 제안한다 → [반환제 절차] → 맡아 둔 데이터에는 돌려줄 날이 있다 → 투표
  */
 export default function Article() {
   const blocks = body.blocks;
@@ -85,9 +85,6 @@ export default function Article() {
           <Prose blocks={blocks.slice(start, cuts[i + 1])} serif />
         </div>
       ))}
-      <div className={styles.tail}>
-        <Prose blocks={body.tail ?? []} />
-      </div>
       <div className={styles.poll}>
         <Poll poll={returnPoll} />
       </div>

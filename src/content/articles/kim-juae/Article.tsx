@@ -26,7 +26,7 @@ export default function Article() {
   const parts = splitAtHeadings(body.blocks);
   return (
     <>
-      <Prose blocks={parts.slice(0, 4).flat()} footnotes />
+      <Prose blocks={parts.slice(0, 4).flat()} />
 
       <Band
         id="map"
@@ -38,7 +38,7 @@ export default function Article() {
         <DisasterMap />
       </Band>
 
-      <Prose blocks={parts.slice(4, 6).flat()} footnotes />
+      <Prose blocks={parts.slice(4, 6).flat()} />
 
       <Band
         id="steps"
@@ -49,7 +49,7 @@ export default function Article() {
         <SuccessionSteps />
       </Band>
 
-      <Prose blocks={parts.slice(6).flat()} footnotes />
+      <Prose blocks={parts.slice(6).flat()} />
 
       <SurveyBars />
 

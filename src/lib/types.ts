@@ -27,7 +27,7 @@ export interface SectionDef {
 /**
  * 본문 블록. text 안에서는 두 가지 인라인 표기만 쓴다.
  *   **굵게**      → <strong>
- *   [3]           → 출처 각주 3번 (sources 가 있는 기사에서만)
+ *   [3]           → 원고의 출처 각주 번호. 화면에는 그리지 않는다
  */
 export type Block =
   | { type: "p"; text: string }
@@ -69,8 +69,8 @@ export interface ArticleBody {
   sourceNotes?: Block[];
   /** 참고문헌(링크 목록) */
   references?: { label: string; href: string }[];
-  /** 하단 "데이터 주석": 무엇이 가상이고 무엇이 실제인지 */
-  dataNotes?: string[];
+  /** 출처·참고자료 팝업에 함께 보여 줄 블록(칼럼의 참고 자료 표 등) */
+  sourceBlocks?: Block[];
 }
 
 export type ArticleKind = "main" | "top10" | "opinion";

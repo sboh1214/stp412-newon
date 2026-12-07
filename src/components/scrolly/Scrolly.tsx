@@ -26,7 +26,6 @@ interface ScrollyProps {
   /** steps[i] 의 글이 화면 가운데에 오면 figures[i] 가 보인다. 길이가 같아야 한다. */
   steps: Block[][];
   figures: ScrollyFigure[];
-  footnotes?: boolean;
 }
 
 const TIP_IDLE = "그래프 요소를 누르면 자세한 내용이 여기에 나와요.";
@@ -35,7 +34,7 @@ const TIP_IDLE = "그래프 요소를 누르면 자세한 내용이 여기에 �
  * 스크롤 스토리 엔진: 왼쪽 글, 오른쪽 고정 그래프.
  * 글을 읽어 내려가면 그래프가 단계별로 바뀐다. 760px 아래에서는 그래프가 위에 붙는다.
  */
-export function Scrolly({ steps, figures, footnotes = false }: ScrollyProps) {
+export function Scrolly({ steps, figures }: ScrollyProps) {
   const [cur, setCur] = useState(0);
   const [tip, setTip] = useState("");
   const [figRef, size] = useElementSize<HTMLDivElement>();
@@ -111,7 +110,7 @@ export function Scrolly({ steps, figures, footnotes = false }: ScrollyProps) {
             className={`${styles.step} ${i === cur ? styles.on : ""}`}
             onClick={() => i !== cur && go(i, false)}
           >
-            <Prose blocks={blocks} footnotes={footnotes} flush />
+            <Prose blocks={blocks} flush />
           </section>
         ))}
       </div>
