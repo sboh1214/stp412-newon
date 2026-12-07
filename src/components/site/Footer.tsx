@@ -30,7 +30,7 @@ export function Footer() {
         <p className={styles.small}>
           {SITE.credit} · 제작 {SITE.team.join(", ")}
           <br />
-          사진·그림은 직접 만든 그래픽이거나 생성형 AI로 만든 가상 이미지이며, 각 이미지에 출처를 밝혔습니다.
+          사진·그림은 직접 만든 그래픽이거나 생성형 AI로 만든 가상 이미지이며, 그 밖의 사진은 각 이미지에 출처를 밝혔습니다.
         </p>
       </div>
     </footer>
