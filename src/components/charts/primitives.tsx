@@ -62,14 +62,17 @@ export function VTimeline({ size, events }: { size: Size; events: TimeEvent[] })
       <line x1={20} x2={20} y1={15} y2={H - 15} stroke="var(--line)" strokeWidth={2} />
       {events.map((e, i) => {
         const y = 15 + i * gap;
+        // 누르는 영역(강조 테두리)이 첫·마지막 항목에서 그림 밖으로 나가 제목이나 설명 글자를 덮지 않게 자른다.
+        const top = Math.max(1, y - gap / 2 + 2);
+        const bottom = Math.min(H - 1, y + gap / 2 - 2);
         return (
           <g key={i}>
             <rect
               data-tip={`${e.date} · ${e.tip}`}
               x={8}
-              y={y - gap / 2 + 2}
+              y={top}
               width={W - 16}
-              height={Math.max(4, gap - 4)}
+              height={Math.max(4, bottom - top)}
               rx={4}
               fill="var(--bg)"
               fillOpacity={0}

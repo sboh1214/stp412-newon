@@ -50,7 +50,7 @@ const MIX: [number, number[]][] = [
 
 const MIX_LABEL = ["자율심층평가", "학생부종합", "학생부교과", "논술", "수능 위주"];
 
-/* ───────── 스크롤리 그림 9장 ───────── */
+/* ───────── 스크롤리 그림 10장 ───────── */
 
 function Swap(size: Size) {
   return (
@@ -141,7 +141,7 @@ function Flow(size: Size) {
         { date: "2025.3", label: "고1부터 내신 5등급", tip: "2025년 고교 입학생부터 5등급 절대·상대평가 병기(실제)." },
         { date: "2027.11", label: "첫 통합형 수능", tip: "2028학년도 수능부터 국어·수학·탐구 선택과목 폐지(실제 계획)." },
         { date: "2028", label: "서울대 면접 강화", tip: "수시 개방형 면접, 정시 교과역량평가 40%(실제 발표)." },
-        { date: "2030년대", label: "AI 학습 보편화", tip: "개인 맞춤 문제풀이가 일상화되며 표준화 시험의 변별력 논쟁(가상)." },
+        { date: "2030년대", label: "AI 학습·노동시장 변화", tip: "맞춤 학습이 퍼지고 정형화된 지식 노동이 자동화되자 대학들이 표준화된 시험을 재검토(가상)." },
         { date: "2035", label: "자율심층평가 도입", hot: true, tip: "대학이 인재상에 맞춰 평가를 설계, 정부는 공통 기준만 마련(가상)." },
         { date: "2040", label: "수능 위주 7%", tip: "주요 16개 대학 수능 위주 선발 7%, 자율심층평가 63%(가상)." },
       ]}
@@ -356,6 +356,66 @@ function Consult(size: Size) {
   );
 }
 
+/** 고교 졸업 뒤의 세 갈래 길. 왼쪽 = 선택하는 교육 경로, 오른쪽 = 이어지는 진로. 내용은 모두 본문에서 옮겼다. */
+const PATHS: { from: string; fromTip: string; to: string; toTip: string; hot?: boolean }[] = [
+  {
+    from: "직업교육기관, 기업 연계 과정",
+    fromTip: "일부 학생들은 4년제 대학 대신 직업교육기관이나 기업 연계 교육과정을 선택한다.",
+    to: "설비 운영, 의료·돌봄, 현장 기술직",
+    toTip: "정형화된 사무 업무는 자동화되지만 첨단 설비 운영·유지보수, 의료·돌봄, 현장 기술직은 인력 수요가 이어진다.",
+  },
+  {
+    from: "온라인 공개강좌 (MOOC)",
+    fromTip: "교양 강좌 서비스에서 전문 역량을 인증하는 교육 플랫폼으로 발전했다.",
+    to: "학점 인정, 역량 인증서로 취업",
+    toTip: "여러 기관의 강좌를 조합해 학점을 인정받거나, 역량 인증서를 취득한 뒤 취업하는 사례가 늘고 있다.",
+  },
+  {
+    from: "주요 대학",
+    fromTip: "첨단 연구시설, 전문 교육과정, 산학협력 기회와 인적 네트워크 때문에 선호가 여전히 높다.",
+    to: "연구개발, 고도의 전문직",
+    toTip: "이런 직종을 목표로 하는 학생들에게 주요 대학의 학위는 여전히 중요하다. 입시 경쟁도 이들에게 집중된다.",
+    hot: true,
+  },
+];
+
+function Paths({ width: W, height: H }: Size) {
+  const head = 26; // 위쪽 제목 줄
+  const rh = (H - head) / PATHS.length;
+  const bh = Math.min(72, rh - 12);
+  const bw = Math.min(230, (W - 44) / 2);
+  const fs = W < 420 ? 13 : 15;
+  const x2 = W - bw;
+  return (
+    <>
+      <ArrowDef />
+      {(
+        [
+          ["교육 경로", bw / 2],
+          ["이어지는 진로", x2 + bw / 2],
+        ] as const
+      ).map(([label, x]) => (
+        <text key={label} x={x} y={14} textAnchor="middle" fontSize={13} fill="var(--soft)">
+          {label}
+        </text>
+      ))}
+      {PATHS.map((p, i) => {
+        const cy = head + rh * i + rh / 2;
+        const line = p.hot ? "var(--teal)" : "var(--soft)";
+        return (
+          <g key={p.from}>
+            <rect data-tip={p.fromTip} x={1} y={cy - bh / 2} width={bw - 2} height={bh} rx={6} fill={p.hot ? "var(--teal)" : "var(--bg)"} stroke={line} strokeWidth={1.5} />
+            <WrapText cx={bw / 2} cy={cy} text={p.from} width={bw - 16} fontSize={fs} fill={p.hot ? "var(--on-teal)" : "var(--ink)"} />
+            <line x1={bw + 4} y1={cy} x2={x2 - 4} y2={cy} stroke="var(--soft)" strokeWidth={1.5} markerEnd="url(#nw-arrow)" />
+            <rect data-tip={p.toTip} x={x2 + 1} y={cy - bh / 2} width={bw - 2} height={bh} rx={6} fill={p.hot ? "var(--wash)" : "var(--bg)"} stroke={line} strokeWidth={1.5} />
+            <WrapText cx={x2 + bw / 2} cy={cy} text={p.to} width={bw - 16} fontSize={fs} />
+          </g>
+        );
+      })}
+    </>
+  );
+}
+
 function Gap(size: Size) {
   return (
     <HBars
@@ -407,6 +467,7 @@ const FIGURES: ScrollyFigure[] = [
     render: (size) => <Matrix size={size} hot={[2, 3, 4]} />,
   },
   { label: "AI 컨설팅", caption: "AI가 대학별 부합도를 진단한다", sub: "2040년 AI 입시 컨설팅", source: "가상", render: Consult },
+  { label: "진로 분화", caption: "대학 밖 길은 늘고, 경쟁은 주요 대학에 몰린다", sub: "고교 졸업 뒤 갈라지는 교육 경로", source: "가상 · 기사 내용 정리", render: Paths },
   { label: "사교육 격차", caption: "고소득 가구 사교육비, 저소득의 3.4배", sub: "2025년 학생 1인당 월평균 사교육비(만 원)", source: "실제 · 2025년 초중고 사교육비조사", render: Gap },
   { label: "과제", caption: "자율성과 기회, 함께 지키려면", sub: "전문가들이 꼽는 과제", source: "기사 내용 정리", render: Tasks },
 ];

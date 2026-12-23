@@ -4,7 +4,7 @@ import { useState, type ReactNode } from "react";
 import type { Block } from "@/lib/types";
 import type { Size } from "@/lib/useElementSize";
 import { FigureFrame } from "@/components/charts/FigureFrame";
-import { HBars, VTimeline, type BarRow } from "@/components/charts/primitives";
+import { ArrowDef, HBars, VTimeline, WrapText, type BarRow } from "@/components/charts/primitives";
 import { Scrolly, type ScrollyFigure } from "@/components/scrolly/Scrolly";
 import styles from "./figures.module.css";
 
@@ -166,7 +166,7 @@ function Volcano({ P }: { P: Project }) {
 
 const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
 
-/* ───────── 스크롤리 그림 9장 ───────── */
+/* ───────── 스크롤리 그림 11장 ───────── */
 
 function Timeline(size: Size) {
   return (
@@ -340,6 +340,91 @@ function Track(size: Size) {
         );
       })}
     </Clip>
+  );
+}
+
+/** 분화 전 감시와 대비: 관측 자료(왼쪽) → AI 분석(가운데) → 대비(오른쪽). 내용은 모두 본문에서 옮겼다. */
+const WATCH_IN: [string, string][] = [
+  ["고해상도 레이더 위성", "2030년대 들어 관측 주기가 크게 단축돼 백두산 정상부의 미세한 지표 변화를 정밀하게 파악한다(가상)."],
+  ["지진 관측 자료", "8월 화산성 지진이 급증하자 기상청이 백두산 감시 수준을 높였다(가상)."],
+  ["과거 화산활동 기록", "AI 분석 시스템이 위성영상, 지진 관측 자료와 함께 종합한다(가상)."],
+];
+const WATCH_OUT: [string, string][] = [
+  ["부처 간 대응 회의", "정부는 분석 결과를 바탕으로 분화 이전부터 관계 부처 간 대응 회의를 진행했다(가상)."],
+  ["대체 운항 경로 검토", "항공업계가 화산재 확산에 대비한 대체 운항 경로를 검토했다(가상)."],
+  ["보호용품·제거 장비 확보", "접경지역 지방자치단체들이 보호용품과 화산재 제거 장비 등을 확보하기 시작했다(가상)."],
+];
+
+function Watch({ width: W, height: H }: Size) {
+  const head = 26; // 위쪽 제목 줄
+  const narrow = W < 420;
+  const gap = narrow ? 22 : 40;
+  const bw = Math.min(170, (W - gap * 2) / 3);
+  const rh = (H - head) / 3;
+  const bh = Math.min(64, rh - 12);
+  const fs = narrow ? 12 : 14;
+  const cx = W / 2;
+  const x3 = W - bw;
+  const mid = head + (H - head) / 2;
+  const hh = bh * 1.5;
+  const y = (i: number) => head + rh * i + rh / 2;
+  /* 화살표가 가운데 상자의 같은 점에 겹치지 않게 닿는 자리를 위아래로 나눈다. */
+  const port = (i: number) => mid + (i - 1) * hh * 0.28;
+  const box = (x: number, i: number, [label, tip]: [string, string]) => (
+    <g key={label}>
+      <rect data-tip={tip} x={x + 1} y={y(i) - bh / 2} width={bw - 2} height={bh} rx={6} fill="var(--bg)" stroke="var(--soft)" strokeWidth={1.5} />
+      <WrapText cx={x + bw / 2} cy={y(i)} text={label} width={bw - 12} fontSize={fs} />
+    </g>
+  );
+  return (
+    <>
+      <ArrowDef />
+      {(
+        [
+          ["관측 자료", bw / 2],
+          ["분석", cx],
+          ["대비", x3 + bw / 2],
+        ] as const
+      ).map(([label, x]) => (
+        <text key={label} x={x} y={14} textAnchor="middle" fontSize={13} fill="var(--soft)">
+          {label}
+        </text>
+      ))}
+      {[0, 1, 2].map((i) => (
+        <g key={i} stroke="var(--soft)" strokeWidth={1.5}>
+          <line x1={bw + 2} y1={y(i)} x2={cx - bw / 2 - 3} y2={port(i)} markerEnd="url(#nw-arrow)" />
+          <line x1={cx + bw / 2 + 2} y1={port(i)} x2={x3 - 3} y2={y(i)} markerEnd="url(#nw-arrow)" />
+        </g>
+      ))}
+      {WATCH_IN.map((d, i) => box(0, i, d))}
+      <rect
+        data-tip="AI 분석 시스템이 여러 자료를 종합해 이상 징후를 탐지하고 분화 가능성의 변화를 분석했다(가상)."
+        x={cx - bw / 2}
+        y={mid - hh / 2}
+        width={bw}
+        height={hh}
+        rx={8}
+        fill="var(--teal)"
+      />
+      <WrapText cx={cx} cy={mid} text="AI 분석 시스템" width={bw - 12} fontSize={narrow ? 13 : 15} fontWeight={700} fill="var(--on-teal)" />
+      {WATCH_OUT.map((d, i) => box(x3, i, d))}
+    </>
+  );
+}
+
+function Response(size: Size) {
+  return (
+    <VTimeline
+      size={size}
+      events={[
+        { date: "8월", label: "지진 급증, 감시 강화", tip: "화산성 지진이 급증하자 기상청이 감시 수준을 높이고 분화 가능성을 지속적으로 평가했다(가상)." },
+        { date: "9월", label: "정상부 지표 융기 확인", tip: "위성 관측으로 산 정상부 지표가 부풀어 오르는 현상을 확인했다(가상)." },
+        { date: "10.14 새벽", label: "분화", tip: "정확한 시점과 규모를 사전에 특정하는 데에는 한계가 있었다(가상)." },
+        { date: "10.14 당일", label: "화산재 유입 예측 보고", tip: "기상 당국이 경기·강원 북부로 화산재가 유입될 가능성을 예측해 정부에 보고했다(가상)." },
+        { date: "10.16", label: "화산재 남한 유입", tip: "분화 이틀 뒤 화산재가 휴전선 이남으로 유입됐다(가상)." },
+        { date: "유입 14시간 뒤", label: "실내 대피 명령", hot: true, tip: "국정조사 결과보고서는 유입 가능성이 사전에 보고됐는데도 명령이 늦었다고 지적했다(가상)." },
+      ]}
+    />
   );
 }
 
@@ -610,6 +695,8 @@ const FIGURES: ScrollyFigure[] = [
   { label: "규모", caption: "946년 분화의 70분의 1 규모", sub: "분출물 부피 비교(㎦)", source: "실제(946년 기상청 추정, 1980년 세인트헬렌스) + 가상(2040년)", render: Volume },
   { label: "전조", caption: "화산성 지진, 분화 직전 주 320회", sub: "주간 화산성 지진 횟수(회)", source: "가상 · 2040년 설정", render: Quakes },
   { label: "확산 경로", caption: "북풍 타고 이틀 만에 휴전선 이남으로", sub: "날짜별 화산재 확산 범위(개념도)", source: "가상 · 단순화한 경로", render: Track },
+  { label: "감시와 대비", caption: "위성과 AI가 분화 전 이상 징후를 잡아냈다", sub: "분화 전 감시 체계와 대비", source: "가상 · 기사 내용 정리", render: Watch },
+  { label: "예측과 대피", caption: "예측은 분화 당일, 대피 명령은 유입 14시간 뒤", sub: "전조 감지에서 실내 대피 명령까지", source: "가상 · 기사 내용 정리", render: Response },
   { label: "피해 기간", caption: "공항은 닷새, 관광은 두 달 넘게", sub: "피해·회복에 걸린 기간(일)", source: "가상 · 2040년 설정", render: Durations },
   { label: "피해 분야", caption: "화산재가 멈춰 세운 것들", sub: "남한의 주요 피해 분야", source: "농업·하수도·항공 취약성은 실제 연구 기반", render: Hazards },
   { label: "북·중 피해", caption: "용암 15km, 화쇄류 60km, 이류 180km", sub: "10세기 규모 분화 시 직접 피해 범위", source: "실제 · 기상청 시나리오(2011) / 지명 표시는 가상 피해", render: Rings },
