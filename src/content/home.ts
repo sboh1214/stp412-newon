@@ -62,7 +62,7 @@ export interface YearEvent {
 export const YEAR_EVENTS: YearEvent[] = [
   { date: "1월", order: 100, text: "경기북부경찰청, 지역화폐 ‘깡’ 조직 수사 중 ‘유령 국민’ 첫 단서 포착", slug: "ghost-citizens" },
   { date: "3월", order: 300, text: "정부 자문위원회, ‘신규 수급자 급여 조정 방안’ 공개… 연금런의 방아쇠", slug: "pension-run" },
-  { date: "3월 12일", order: 312, text: "행정안전부 전수조사 발표: 실존하지 않는 가상 인물 14만 2천여 명", slug: "ghost-citizens" },
+  { date: "3월 12일", order: 312, text: "행정안전부 전수조사 발표: 실제 거주와 생존이 확인되지 않은 인물 14만 2천여 명", slug: "ghost-citizens" },
   { date: "2월", order: 200, text: "A그룹 창업주 C 회장 별세… 사라진 자필 유언장을 둘러싼 상속 분쟁 시작", slug: "memory-evidence" },
   { date: "4월", order: 400, text: "총선에서 여당 118석 그쳐 여소야대… 야당 158석 단독 과반", slug: "reelection" },
   { date: "4월", order: 410, text: "김주애, 국무위원회 제1부위원장에 올라 첫 국가 공식 직함", slug: "kim-juae" },

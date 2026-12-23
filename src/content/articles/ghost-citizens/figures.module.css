@@ -338,7 +338,7 @@
 /* ───────── 1조 400억 원의 구성 ───────── */
 
 .mgrid {
-  /* 출산 지원금 칸에 쓰는 옅은 청록(시안의 #8fd3d7) */
+  /* 기본소득 칸에 쓰는 옅은 청록(시안의 #8fd3d7) */
   --teal-2: color-mix(in srgb, var(--teal) 65%, white);
 
   display: grid;
@@ -373,6 +373,13 @@
 .stack button span {
   font-size: 13px;
   font-weight: 500;
+}
+
+/* 비중이 8%뿐인 칸: 여백과 글자를 줄여 이름이 잘리지 않게 한다 */
+.stack .slim {
+  align-items: center;
+  padding: 0 2px;
+  font-size: 13px;
 }
 
 .stack button[aria-pressed="true"] {
@@ -585,6 +592,24 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(16px, 3vw, 32px);
   align-items: start;
+}
+
+@media (max-width: 900px) {
+  .stack button {
+    padding: 0 6px;
+  }
+
+  .stack button span {
+    font-size: 12px;
+  }
+
+  /* 칸이 이름보다 좁아지므로 '수/당'으로 줄을 바꿔 세로로 읽게 한다 */
+  .stack .slim {
+    padding: 0 5px;
+    text-align: center;
+    white-space: normal;
+    word-break: break-all;
+  }
 }
 
 @media (max-width: 760px) {

@@ -67,7 +67,7 @@ export function GhostHero() {
       <div className={styles.keys}>
         <div>
           <strong>14만 2천여 명</strong>
-          <span>실체 없는 주민등록</span>
+          <span>서류로만 살아 있던 명의</span>
         </div>
         <div>
           <strong>1조 400억 원</strong>
@@ -75,7 +75,7 @@ export function GhostHero() {
         </div>
         <div>
           <strong>3년</strong>
-          <span>2037.1~2040.1 등록</span>
+          <span>2037.1~2040.1 전입</span>
         </div>
       </div>
       <div
@@ -130,15 +130,15 @@ export function GhostHero() {
 const TL: { date: string; label: string; title: string; text: string }[] = [
   {
     date: "2037.1",
-    label: "첫 등록",
-    title: "첫 가상 인물 등록",
-    text: "재외국민 귀국 등록 절차를 통해 첫 가상 인물이 주민등록 전산망에 오른다. 이후 3년간 해마다 등록 건수가 늘었다.",
+    label: "첫 전입",
+    title: "첫 명의 도용 전입",
+    text: "해외로 떠난 뒤 연락이 끊긴 고령자 명의로 첫 온라인 전입신고가 이뤄진다. 이후 3년간 이런 전입이 해마다 늘었다.",
   },
   {
     date: "2039.6",
     label: "현 정부 출범",
     title: "정부 교체",
-    text: "현 정부가 출범한다. 가상 인물 등록은 이후에도 7개월가량 이어졌다.",
+    text: "현 정부가 출범한다. 도용된 명의의 전입은 이후에도 7개월가량 이어졌다.",
   },
   {
     date: "2039.12",
@@ -231,14 +231,14 @@ interface Resident {
 
 const RESIDENTS: Resident[] = [
   { n: "박○수", a: 63, h: "101호", r: "국내 전입 (2009)", m: "최근 1년 12회", x: "—", c: "교통카드 매일 사용", b: "기본소득", g: false },
-  { n: "이○은", a: 34, h: "102호", r: "재외국민 귀국 (2038.4)", m: "없음", x: "입국 기록 없음", c: "지역화폐만, 같은 가맹점 반복", b: "기본소득·부모급여", g: true },
-  { n: "이○준", a: 0, h: "102호", r: "해외 출생, 부모와 귀국 (2038.4)", m: "예방접종 0회", x: "입국 기록 없음", c: "—", b: "부모급여·출산 지원금", g: true },
+  { n: "이○자", a: 81, h: "102호", r: "온라인 전입 (2038.4), 거주불명 해제", m: "2031년 이후 없음", x: "2031.5 출국, 입국 기록 없음", c: "지역화폐만, 같은 가맹점 반복", b: "기초연금·기본소득", g: true },
+  { n: "김○옥", a: 74, h: "102호", r: "온라인 전입 (2038.4), 거주불명 해제", m: "2034년 이후 없음", x: "2034.9 출국, 입국 기록 없음", c: "지역화폐만, 같은 가맹점 반복", b: "기초연금·기본소득", g: true },
   { n: "최○희", a: 79, h: "103호", r: "국내 전입 (1998)", m: "최근 1년 31회", x: "—", c: "교통카드 주 2회", b: "기본소득·기초연금", g: false },
-  { n: "정○민", a: 41, h: "201호", r: "재외국민 귀국 (2039.11)", m: "최근 1년 1회", x: "2039.11 인천공항 입국", c: "카드·교통 다양", b: "기본소득", g: false },
-  { n: "강○훈", a: 38, h: "202호", r: "재외국민 귀국 (2037.9)", m: "없음", x: "입국 기록 없음", c: "지역화폐만, 가맹점 3곳 반복", b: "기본소득·아동수당", g: true },
-  { n: "강○아", a: 1, h: "202호", r: "해외 출생, 부모와 귀국 (2039.2)", m: "예방접종 0회", x: "입국 기록 없음", c: "—", b: "부모급여·출산 지원금", g: true },
+  { n: "정○민", a: 72, h: "201호", r: "온라인 전입 (2039.11), 거주불명 해제", m: "최근 1년 1회", x: "2033.2 출국, 2039.11 인천공항 입국", c: "카드·교통 다양", b: "기초연금·기본소득", g: false },
+  { n: "강○훈", a: 68, h: "202호", r: "온라인 전입 (2037.9), 거주불명 해제", m: "2030년 이후 없음", x: "2030.3 출국, 입국 기록 없음", c: "지역화폐만, 가맹점 3곳 반복", b: "기초연금·기본소득", g: true },
+  { n: "강○례", a: 66, h: "202호", r: "온라인 전입 (2039.2), 거주불명 해제", m: "2029년 이후 없음", x: "2029.7 출국, 입국 기록 없음", c: "지역화폐만, 가맹점 3곳 반복", b: "기초연금·기본소득", g: true },
   { n: "윤○호", a: 27, h: "203호", r: "국내 전입 (2036)", m: "최근 1년 3회", x: "2040.1 출국·입국", c: "교통카드 매일 사용", b: "기본소득", g: false },
-  { n: "한○진", a: 45, h: "301호", r: "재외국민 귀국 (2038.12)", m: "없음", x: "입국 기록 없음", c: "지역화폐만", b: "기본소득", g: true },
+  { n: "한○진", a: 85, h: "301호", r: "온라인 전입 (2038.12), 거주불명 해제", m: "2032년 이후 없음", x: "2032.4 출국, 입국 기록 없음", c: "지역화폐만", b: "기초연금·기본소득", g: true },
 ];
 
 const VERDICT_IDLE = "아직 대조 전입니다.";
@@ -252,10 +252,10 @@ function verdictOf(marked: number[]) {
   if (wrong.length) {
     msg += ` 실존 주민 ${wrong.map((i) => RESIDENTS[i].n).join(", ")} 님을 잘못 의심했습니다.`;
     if (wrong.some((i) => RESIDENTS[i].n === "정○민")) {
-      msg += " 정○민 님처럼 최근 귀국해 기록이 적은 실존 주민도 있어, 기록이 적다는 것만으로는 유령이라 단정할 수 없습니다.";
+      msg += " 정○민 님처럼 오래 해외에 있다가 최근 돌아와 거주불명을 푼 실존 주민도 있어, 기록이 적다는 것만으로는 유령이라 단정할 수 없습니다. 정○민 님에게는 입국 기록이 있습니다.";
     }
   } else if (hit === ghosts) {
-    msg += " 귀국 등록인데 입국 기록이 없고, 진료 없이 지역화폐로만 결제한 사람들이 유령이었습니다.";
+    msg += " 출국한 뒤 돌아온 기록이 없는데 국내 주소로 전입하고, 수년째 진료 없이 지역화폐로만 결제한 사람들이 유령이었습니다.";
   }
   return msg;
 }
@@ -350,24 +350,26 @@ export function ResidentCheck() {
 
 /* ───────── 인포그래픽 2: 1조 400억 원의 구성 ───────── */
 
-const MONEY: { k: string; v: number; c: string; d: string }[] = [
+/** s = 칸이 좁아 막대 위에는 줄여 적는 이름(금액은 아래 설명 칸과 aria-label 에서 읽힌다) */
+const MONEY: { k: string; s?: string; v: number; c: string; d: string }[] = [
   {
-    k: "부모급여·아동수당",
-    v: 4700,
+    k: "기초연금",
+    v: 6900,
     c: "var(--teal)",
-    d: "가상 영아에게 매달 지급된 부모급여(0세 월 100만 원, 1세 월 50만 원 가정)와 아동수당. 현금으로 지급돼 차명 계좌를 거쳐 빠져나갔다.",
-  },
-  {
-    k: "출산 지원금",
-    v: 3000,
-    c: "var(--teal-2)",
-    d: "해외 출생 영아 약 3만 명 명의로 받은 출산 지원금. 1인당 약 1,000만 원으로, 등록 직후 한꺼번에 들어오는 목돈이었다.",
+    d: "65세 이상 명의 약 10만 개로 매달 받은 기초연금(월 40만 원 안팎 가정). 현금으로 지급돼 차명 계좌를 거쳐 빠져나갔다.",
   },
   {
     k: "기본소득",
     v: 2700,
+    c: "var(--teal-2)",
+    d: "되살린 명의 14만여 개로 매달 지역화폐로 받은 기본소득. 위장 가맹점 수십 곳에서 결제하는 방식으로 현금화됐다.",
+  },
+  {
+    k: "각종 수당",
+    s: "수당",
+    v: 800,
     c: "var(--mute)",
-    d: "14만여 명 전원에게 매달 지역화폐로 지급된 기본소득. 위장 가맹점 수십 곳에서 결제하는 방식으로 현금화됐다.",
+    d: "에너지 바우처, 노인 교통비 등 고령자에게 지급되는 각종 수당. 명의마다 금액은 작았지만 3년간 쌓였다.",
   },
 ];
 const MONEY_TOTAL = MONEY.reduce((s, x) => s + x.v, 0);
@@ -387,13 +389,16 @@ export function MoneyBreakdown() {
             <button
               key={x.k}
               type="button"
+              className={x.s ? styles.slim : undefined}
               aria-pressed={i === cur}
+              aria-label={x.s ? `${x.k} ${eok(x.v)} 원, ${share(x.v)}%` : undefined}
               style={{ flex: `${x.v} 1 0`, background: x.c }}
               onClick={() => setCur(i)}
             >
-              {x.k}
+              {x.s ?? x.k}
               <span>
-                {eok(x.v)} 원 · {share(x.v)}%
+                {x.s ? null : `${eok(x.v)} 원 · `}
+                {share(x.v)}%
               </span>
             </button>
           ))}
@@ -412,16 +417,16 @@ export function MoneyBreakdown() {
       </div>
       <div className={styles.kp}>
         <div>
-          <strong>74%</strong>
-          <span>영아 관련 급여(부모급여·아동수당·출산 지원금) 비중</span>
+          <strong>66%</strong>
+          <span>65세 이상 명의로 받아 간 기초연금 비중</span>
         </div>
         <div>
           <strong>약 2,040만 원</strong>
-          <span>가상 가구 1곳당 평균 수급액 (1조 400억 원 ÷ 5만 1천여 가구)</span>
+          <span>유령 가구 1곳당 평균 수급액 (1조 400억 원 ÷ 5만 1천여 가구)</span>
         </div>
         <div>
-          <strong>약 3만 명</strong>
-          <span>해외 출생으로 등록된 가상 영아</span>
+          <strong>약 10만 명</strong>
+          <span>기초연금을 받아 간 65세 이상 명의</span>
         </div>
       </div>
     </div>
@@ -443,9 +448,12 @@ const EVIDENCE: { id: string; title: string; arrows: boolean; nodes: EvidenceNod
     title: "근거 1 · 돈의 흐름",
     arrows: true,
     nodes: [
-      { label: "가상 인물 명의 계좌", text: "부모급여와 출산 지원금이 들어온 계좌. 가상 인물 명의로 개설됐다." },
+      { label: "도용된 명의의 계좌", text: "기초연금이 들어온 계좌. 되살린 명의로 비대면 개설됐다." },
       { label: "차명 계좌", text: "급여는 곧바로 여러 차명 계좌로 나뉘어 옮겨졌다." },
-      { label: "해외 가상자산 거래소", text: "차명 계좌의 돈 일부가 가상자산으로 바뀌어 해외 거래소로 넘어갔다." },
+      {
+        label: "해외 장외거래 업자",
+        text: "차명 계좌의 돈 일부가 해외 장외거래 업자를 거쳐, 발행사가 동결할 수 없는 역외 디지털자산으로 바뀌었다.",
+      },
       {
         label: "북한 연계 조직 세탁 경로",
         text: "국정원은 이 자금이 북한 연계 조직이 써 온 세탁 경로와 겹친다고 보고했다.",
@@ -458,7 +466,7 @@ const EVIDENCE: { id: string; title: string; arrows: boolean; nodes: EvidenceNod
     title: "근거 2 · 민간인통제선 출입",
     arrows: true,
     nodes: [
-      { label: "접경지역 가상 인물 2천여 명", text: "경기 북부와 강원 접경지역에 주소를 둔 가상 인물." },
+      { label: "접경지역 주소 2천여 명", text: "경기 북부와 강원 접경지역 주소로 되살아난 명의." },
       { label: "민통선 출입 허가 신청", text: "이들 명의로 민간인통제선 출입 허가가 신청됐다." },
       {
         label: "출입증 실제 사용",
@@ -525,7 +533,7 @@ export function EvidenceBoard() {
 
 /* ───────── 인포그래픽 4: 같은 그래프, 다른 책임 ───────── */
 
-/** 2037년 1월~2040년 1월, 37개월. 월 등록 수가 첫 달의 3배까지 고르게 늘었다고 가정한 추정(시안의 계산식). */
+/** 2037년 1월~2040년 1월, 37개월. 월 전입 수가 첫 달의 3배까지 고르게 늘었다고 가정한 추정(시안의 계산식). */
 const MONTH_WEIGHTS = Array.from({ length: 37 }, (_, i) => 1 + (2 * i) / 36);
 const WEIGHT_SUM = MONTH_WEIGHTS.reduce((s, x) => s + x, 0);
 const REG = MONTH_WEIGHTS.map((w) => (w / WEIGHT_SUM) * 142000);
@@ -545,8 +553,8 @@ const LENSES: { key: LensKey; name: string; big: string; who: string; quote: str
     name: "전체",
     big: "14만 2천여 명",
     who: "2037년 1월~2040년 1월",
-    quote: "3년 동안 등록은 해마다 늘었다",
-    text: "월 등록 수는 첫 달 2천 명 안팎에서 마지막 달 5천 명대로 늘었다. 정부는 이를 해외 동포의 귀국 증가로 판단했다.",
+    quote: "3년 동안 도용 전입은 해마다 늘었다",
+    text: "월 전입 수는 첫 달 2천 명 안팎에서 마지막 달 5천 명대로 늘었다. 정부는 이를 장기 거주불명자의 재등록이 늘어난 것으로 판단했다.",
   },
   {
     key: "gov",
@@ -554,7 +562,7 @@ const LENSES: { key: LensKey; name: string; big: string; who: string; quote: str
     big: `${100 - AFTER_PCT}%`,
     who: "여당",
     quote: '"전 정부의 관리 부실이 낳은 사태"',
-    text: `가상 인물 ${man(142000 - AFTER)}이 현 정부 출범 전에 등록됐다. 비대면 자동심사 체계도 당시 확대됐다.`,
+    text: `도용된 명의 ${man(142000 - AFTER)}이 현 정부 출범 전에 되살아났다. 비대면 본인확인 기준도 당시 완화됐다.`,
   },
   {
     key: "opp",
@@ -562,7 +570,7 @@ const LENSES: { key: LensKey; name: string; big: string; who: string; quote: str
     big: `${AFTER_PCT}%`,
     who: "야당",
     quote: '"이상 징후를 방치한 책임은 현 정부에 있다"',
-    text: `현 정부 출범 이후에도 ${man(AFTER)}이 더 등록됐다. 그사이 첫 예산에서 행정망 보안 예산이 삭감됐다.`,
+    text: `현 정부 출범 이후에도 ${man(AFTER)}이 더 되살아났다. 그사이 첫 예산에서 행정망 보안 예산이 삭감됐다.`,
   },
 ];
 
@@ -641,7 +649,7 @@ export function BlameLens() {
         <FigureFrame
           height={320}
           tips={false}
-          ariaLabel="2037년 1월부터 2040년 1월까지 월별 가상 인물 등록 수 막대 그래프"
+          ariaLabel="2037년 1월부터 2040년 1월까지 도용된 명의의 월별 전입 수 막대 그래프"
           render={(size) => <LensChart size={size} lens={lens} />}
         />
         <div className={styles.read} aria-live="polite">

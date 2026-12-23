@@ -18,8 +18,8 @@ export const blamePoll: PollDef = {
   id: "ghost-citizens-blame",
   question: "이번 사태의 가장 큰 책임은 어디에 있나요?",
   options: [
-    { key: "former", label: "전 정부", hint: "가상 인물 대부분이 등록된 시기의 관리 책임", base: 1930 },
+    { key: "former", label: "전 정부", hint: "도용된 명의 대부분이 되살아난 시기의 관리 책임", base: 1930 },
     { key: "current", label: "현 정부", hint: "출범 뒤에도 이상 징후를 놓친 책임", base: 2210 },
-    { key: "system", label: "제도 자체", hint: "누가 집권했어도 막기 어려웠던 비대면 자동심사의 허점", base: 2580 },
+    { key: "system", label: "제도 자체", hint: "누가 집권했어도 막기 어려웠던 비대면 본인확인의 허점", base: 2580 },
   ],
 };

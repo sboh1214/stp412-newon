@@ -4,6 +4,11 @@
     <clipPath id="vessel">
       <rect x="964" y="224" width="172" height="262" rx="36"/>
     </clipPath>
+    <!-- 배양액: 청록 바탕에 보라 사선(AI가 설계한 의약품) -->
+    <pattern id="ai" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="18" height="18" fill="#58BFC5"/>
+      <rect width="7" height="18" fill="#6B46C9" opacity="0.55"/>
+    </pattern>
   </defs>
 
   <rect width="1600" height="900" fill="#F6F8F9"/>
@@ -74,7 +79,7 @@
   <rect x="1103" y="482" width="12" height="38" fill="#12191B"/>
   <rect x="960" y="220" width="180" height="270" rx="40" fill="#F6F8F9"/>
   <g clip-path="url(#vessel)">
-    <rect x="960" y="332" width="180" height="160" fill="#58BFC5"/>
+    <rect x="960" y="332" width="180" height="160" fill="url(#ai)"/>
     <circle cx="1008" cy="442" r="10" fill="#E6F6F7"/>
     <circle cx="1092" cy="452" r="12" fill="#E6F6F7"/>
     <circle cx="1084" cy="372" r="6" fill="#E6F6F7"/>
@@ -103,7 +108,7 @@
     <line x1="1181" y1="520" x2="1249" y2="520"/>
   </g>
   <path d="M1249 250 C1249 283 1181 307 1181 340 C1181 373 1249 397 1249 430 C1249 463 1181 487 1181 520" fill="none" stroke="#58BFC5" stroke-width="9" stroke-linecap="round"/>
-  <path d="M1181 250 C1181 283 1249 307 1249 340 C1249 373 1181 397 1181 430 C1181 463 1249 487 1249 520" fill="none" stroke="#0E5A5F" stroke-width="9" stroke-linecap="round"/>
+  <path d="M1181 250 C1181 283 1249 307 1249 340 C1249 373 1181 397 1181 430 C1181 463 1249 487 1249 520" fill="none" stroke="#6B46C9" stroke-width="9" stroke-linecap="round"/>
 
   <!-- 올라가는 화살표 -->
   <g stroke="#0E5A5F" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none">
